@@ -70,7 +70,9 @@ sun.shadow.mapSize.set(smap, smap);
   // fit the shadow camera round the building, the trees and the street, as seen from the sun
   const look = new THREE.Matrix4().lookAt(sun.position, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)).invert();
   const lo = new THREE.Vector3(Infinity, Infinity, Infinity), hi = lo.clone().negate(), p = new THREE.Vector3();
-  for (const x of [-75, 70]) for (const y of [-1, 42]) for (const z of [-35, 60]) {
+  // the config's `extent` ([x0, x1, y0, y1, z0, z1]) for a landmark that this box does not hold
+  const [x0, x1, y0, y1, z0, z1] = config.extent ?? [-75, 70, -1, 42, -35, 60];
+  for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) {
     p.set(x, y, z).sub(sun.position).applyMatrix4(look); lo.min(p); hi.max(p);
   }
   Object.assign(sun.shadow.camera, { left: lo.x, right: hi.x, bottom: lo.y, top: hi.y, near: Math.max(1, -hi.z - 5), far: -lo.z + 5 });

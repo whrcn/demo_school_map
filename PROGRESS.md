@@ -98,9 +98,34 @@ second route (a port of their own) and this work follows it.
   read, show the port's page and the Xianlin campus in 3D with its building names. Checked on a
   desktop viewport only; not on a phone.
 
+### In progress: Du Xia Library drawn in detail (started 2026-12-13)
+
+The person put the timetable off and asked for the detailed 3D drawing of the buildings first
+(`landmark-from-code`), starting with 杜厦图书馆. It is `landmarks/duxia-library/`; read its
+`docs/CONTRACT.md` and `docs/ART_BIBLE.md` first.
+
+- **Done, round 0 (2026-12-13):** the rough model, the first landmark with `"school": "nju"`: three
+  blocks to OpenStreetMap's outline, about 24 m high, stone faces with slit windows, fin walls,
+  three glass links, the grand steps and the court. 41,336 triangles, 10 draw calls. Evidence:
+  the viewer's screenshots from the south, west, east and above, opened and read beside the
+  references: the massing and each face's kind match; `npm run typecheck` and `npm test` (762)
+  pass. `"site": false`: the map does not draw it yet.
+- **Next:** (1) the words: a card and an About paragraph for a landmark that is not measured,
+  in `src/schools/nju/locales/en.json`, in place of "measured by LiDAR" and the LINZ credit; make
+  the test "the site finds every landmark whose placement says site: true" (`tests/landmarks.test.ts`)
+  compare by school; then `"site": true` in the config and `placement.json`, a look at it on the
+  local map from above and from a walker's height, and the person's yes before it is pushed.
+  (2) Round 1: the list at the end of `docs/ART_BIBLE.md`. (3) The next buildings by the number of
+  references within 150 m: 基础实验楼 80, 化学化工学院 53, 大气科学学院 45, 生命科学学院 45,
+  公共教学楼一区 30.
+- **References** are outside the repository, in `../nju-refs/` (97 photo spheres from Street View,
+  90 Commons photographs; `library/` holds the views cut toward this building; `tools/` the
+  scripts: `gcj.py`, `sv_fix_gcj.py`, `sv_cut.py`, `sv_angle.py`). Nothing of it is committed. The
+  person stopped the downloads on 2026-12-13: fetch no more without being asked.
+
 ### Next step
 
-In order: the timetable and room codes (the "Rooms by code" form: a PDF reader, the parser, the
+After the landmark: the timetable and room codes (the "Rooms by code" form: a PDF reader, the parser, the
 prefix table); the rest of Identity (remove the New Zealand schools and Auckland's content, this
 file included; `package.json`'s name; the words of the original's root page under `picker.*`; the
 globe and the worlds made by others, which the app still links to); the acceptance tests in `e2e/`,
@@ -145,7 +170,29 @@ which still name Auckland's places and which the workflow does not run.
 - **The clock has one zone for the whole repository** (`ZONE` in `src/shared/time.ts`), so the New
   Zealand schools still in the tree would show Nanjing time. They are removed in the Identity step.
 
+- **A landmark of this school is not measured, and says so.** There is no LiDAR of Nanjing that
+  anyone can open, so a landmark's plan is OpenStreetMap's outline and its heights are estimated
+  from photographs (angles in panoramas and distances on the map, within about 2 m). Its frame is
+  the map's own, moved to the building's centre (x east, z south, no turn): `place.py` fits a
+  frame in NZTM and needs the LiDAR's ground at the door, so `placement.json` is written by hand
+  by its rules and its `note` says so. The pipeline's `data`, `refs`, `refine`, `compare` and
+  `metrics` stages are not run (they need the LINZ sets and Python packages not installed here);
+  the model is compared with the references by eye. No Python package was installed for this.
+- **The viewer's shadow box takes the config's `extent`** (`landmarks/pipeline/viewer/main.js`;
+  the default is the box as it was, so the other landmarks' pictures are the same): the library
+  is 150 m wide and stood half outside it.
+- **Du Xia Library has five storeys of 4.8 m, not OpenStreetMap's four levels.** Counted on the
+  west and east faces; the parapets stand about 24 m above the plaza by the angles in four
+  panoramas. The map's block keeps OpenStreetMap's 18 m until the landmark stands in its place.
+
 ### Tried and did not work (port)
+
+- **The Street View photo spheres' recorded positions are in GCJ-02, not WGS-84.** Read as WGS-84
+  they lie about 540 m from where they were taken (at Xianlin 482 m too far east, 240 m too far
+  south), so the panoramas "near" a building showed other places. `../nju-refs/tools/sv_fix_gcj.py`
+  converts them; after it the library's interior panoramas fall inside its outline. Converted, a
+  position is a phone's (several metres) and a heading can be several degrees off: heights taken
+  from two panoramas disagree by a few metres.
 
 - **Node's fetch to hosts in Europe times out on this machine** (`ETIMEDOUT` to all three Overpass
   instances while `curl` answers in under a second): Node gives each address 250 ms. Every fetch
@@ -167,6 +214,8 @@ which still name Auckland's places and which the workflow does not run.
 - Whether `demo_school_map` stays the repository for good or a repository with the site's name
   replaces it later; `REPO`, `SITE` and the workflow's path follow the name.
 - Whether the interface should be in Chinese as well.
+- To look at the rough model of Du Xia Library and say whether it goes on the public map now
+  (with a card that says its heights are estimated) or after another round.
 - The maintainer's answer on issue #194.
 
 ## Now working on
