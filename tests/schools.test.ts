@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { School, Words } from "../src/shared/school.ts";
 import type { CampusData } from "../src/shared/types.ts";
-import { SCHOOL_KEYS, TERM_KEYS, lookupWords, overlayWords, wordKeys } from "../src/shared/words.ts";
+import { PLACE_KEYS, SCHOOL_KEYS, TERM_KEYS, lookupWords, overlayWords, wordKeys } from "../src/shared/words.ts";
 import { Vector3 } from "three";
 import { ownShadow, shadowCampus } from "../src/scene/CampusScene.ts";
 
@@ -31,18 +31,19 @@ describe("the schools", () => {
 
   it("give every field of the descriptor", () => {
     for (const { school } of schools) {
-      // New Zealand: every school keeps Pacific/Auckland time and is in the southern hemisphere.
+      // Nanjing University stands in Nanjing; the schools the code came with stand in New Zealand.
+      const [south, west, north, east] = school.id === "nju" ? [31.9, 118.5, 32.3, 119.1] : [-48, 166, -34, 179];
       for (const at of [school.origin, school.sun]) {
-        expect(at.lat, school.id).toBeGreaterThan(-48);
-        expect(at.lat, school.id).toBeLessThan(-34);
-        expect(at.lon, school.id).toBeGreaterThan(166);
-        expect(at.lon, school.id).toBeLessThan(179);
+        expect(at.lat, school.id).toBeGreaterThan(south);
+        expect(at.lat, school.id).toBeLessThan(north);
+        expect(at.lon, school.id).toBeGreaterThan(west);
+        expect(at.lon, school.id).toBeLessThan(east);
       }
       const weather = new URL(school.weather);
       expect(weather.origin, school.id).toBe("https://api.open-meteo.com");
       expect(Number(weather.searchParams.get("latitude")), school.id).toBeCloseTo(school.sun.lat, 2);
       expect(Number(weather.searchParams.get("longitude")), school.id).toBeCloseTo(school.sun.lon, 2);
-      expect(weather.searchParams.get("timezone"), school.id).toBe("Pacific/Auckland");
+      expect(weather.searchParams.get("timezone"), school.id).toBe(school.id === "nju" ? "Asia/Shanghai" : "Pacific/Auckland");
       for (const [campus, span] of Object.entries(school.campusSpan)) expect(span, `${school.id} ${campus}`).toBeGreaterThan(0);
 
       const areas = [school.areas.central, ...school.areas.remote];
@@ -134,7 +135,7 @@ describe("the school's words", () => {
   });
 
   it("replace only the keys SCHOOL_KEYS and TERM_KEYS name", () => {
-    const allowed = new Set([...schoolKeys(), ...TERM_KEYS]);
+    const allowed = new Set([...schoolKeys(), ...TERM_KEYS, ...PLACE_KEYS]);
     for (const { school } of schools) {
       for (const [lang, words] of Object.entries(school.words)) {
         for (const key of wordKeys(words)) expect(allowed.has(key), `${school.id} (${lang}): ${key}`).toBe(true);

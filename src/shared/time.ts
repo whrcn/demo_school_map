@@ -1,13 +1,19 @@
-// Wall-clock time in Pacific/Auckland, independent of the viewer's own time zone.
+// Wall-clock time in Asia/Shanghai, the zone of Nanjing University's campuses, independent of the
+// viewer's own time zone.
 //
 // Dates are ISO strings ("2026-10-13"), times of day are minutes after local midnight.
 // Date arithmetic is done on calendar dates (UTC noon anchors), never by adding
-// 24-hour blocks to instants, so daylight-saving changes cannot shift a date.
+// 24-hour blocks to instants, so a change of the zone's offset cannot shift a date.
 
-export const AUCKLAND = "Pacific/Auckland";
+export const ZONE = "Asia/Shanghai";
+/**
+ * The zone's offsets from UTC, minutes. China keeps one, UTC+8, all year: it has had no daylight
+ * saving since 1991 (tests/time.test.ts asserts it for the years of the calendar).
+ */
+const OFFSETS = [480] as const;
 
 export interface WallTime {
-  /** ISO calendar date in Auckland. */
+  /** ISO calendar date on campus. */
   date: string;
   /** Minutes after local midnight. */
   minutes: number;
@@ -16,7 +22,7 @@ export interface WallTime {
 }
 
 const partsFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: AUCKLAND,
+  timeZone: ZONE,
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
@@ -79,38 +85,35 @@ export function mondayOf(date: string): string {
   return addDays(date, 1 - isoWeekday(date));
 }
 
-/** The Auckland wall-clock reading of an instant. */
-export function aucklandWallTime(instant: Date = new Date()): WallTime {
+/** The campus wall-clock reading of an instant. */
+export function campusWallTime(instant: Date = new Date()): WallTime {
   const p = wallParts(instant);
   const date = isoDate(p.y, p.mo, p.d);
   return { date, minutes: p.h * 60 + p.mi, weekday: isoWeekday(date) };
 }
 
-/** Auckland's offset from UTC at an instant, in minutes (+720 in winter, +780 during daylight saving). */
-export function aucklandOffsetMinutes(instant: Date): number {
+/** The campus zone's offset from UTC at an instant, in minutes (+480 all year). */
+export function campusOffsetMinutes(instant: Date): number {
   const p = wallParts(instant);
   const asUtc = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s);
   return Math.round((asUtc - Math.floor(instant.getTime() / 1000) * 1000) / 60000);
 }
 
 /**
- * The instant at which Auckland clocks show the given date and time.
- * A time skipped by the spring-forward change (02:00-02:59 on the last Sunday of September)
- * is shifted forward by the skipped hour, as most date libraries do (02:30 becomes 03:30).
- * A time repeated by the autumn change maps to its first occurrence.
+ * The instant at which campus clocks show the given date and time. The zone has one offset, so
+ * every wall time is one instant: no hour is skipped or repeated. Should the zone ever gain a
+ * second offset, a wall time that matches none of OFFSETS takes the offset in force at that instant.
  */
-export function aucklandInstant(date: string, minutes: number): Date {
+export function campusInstant(date: string, minutes: number): Date {
   const p = parseIsoDate(date);
   if (!p) throw new Error(`bad date: ${date}`);
   const naive = Date.UTC(p.y, p.m - 1, p.d, 0, minutes);
-  // Try both possible offsets; keep the earliest instant whose wall time matches.
-  const candidates = [780, 720].map((off) => new Date(naive - off * 60000));
-  for (const c of candidates) {
-    const w = aucklandWallTime(c);
+  for (const off of OFFSETS) {
+    const c = new Date(naive - off * 60000);
+    const w = campusWallTime(c);
     if (w.date === date && w.minutes === minutes) return c;
   }
-  // Skipped time: apply the offset in force just before the gap, which lands one hour later on the clock.
-  return new Date(naive - aucklandOffsetMinutes(new Date(naive - 780 * 60000 - 3600000)) * 60000);
+  return new Date(naive - campusOffsetMinutes(new Date(naive - OFFSETS[0] * 60000)) * 60000);
 }
 
 export function formatMinutes(minutes: number): string {

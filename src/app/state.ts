@@ -10,7 +10,7 @@ import { weather, type Weather } from "../ui/weather.ts";
 import { groundLevel } from "../shared/massing.ts";
 import { codeKey, inferFloor, parseRoomCode } from "../shared/roomcode.ts";
 import { sessionsAt } from "../shared/schedule.ts";
-import { aucklandWallTime, formatMinutes, isoWeekday, parseIsoDate, parseTimeOfDay, type WallTime } from "../shared/time.ts";
+import { campusWallTime, formatMinutes, isoWeekday, parseIsoDate, parseTimeOfDay, type WallTime } from "../shared/time.ts";
 import type { Building, FloorPlans, Session, SpaceType } from "../shared/types.ts";
 import { findIndexedRoom, loadRoomIndex, type AppData } from "./data.ts";
 import { DEFAULT_LANG, lang, languages, setLang } from "./i18n.ts";
@@ -58,7 +58,7 @@ export const timeMode = signal<"now" | "preview">("now");
 export const previewDate = signal("");
 export const previewMinutes = signal(600);
 export const lightMode = signal<LightMode>("auto");
-export const clock = signal<WallTime>(aucklandWallTime());
+export const clock = signal<WallTime>(campusWallTime());
 
 /** The date and time the map is showing: the Auckland clock in Now mode, the chosen moment in Preview. */
 export const shown = computed<WallTime>(() => {
@@ -350,7 +350,7 @@ export function startUrlSync(): void {
 /** Keeps the Auckland clock current while the page is open. */
 export function startClock(): void {
   const tick = () => {
-    const now = aucklandWallTime();
+    const now = campusWallTime();
     const cur = clock.value;
     if (now.date !== cur.date || now.minutes !== cur.minutes) clock.value = now;
   };

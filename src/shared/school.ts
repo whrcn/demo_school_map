@@ -47,9 +47,12 @@ export interface OsmBuildingRule {
   /**
    * The school's campuses, one for each area of its map that holds one (`area`, an id in its
    * `areas`), with the name the school's own page gives it. A building belongs to the campus of
-   * the area it stands in.
+   * the area it stands in. `grounds` is the element OpenStreetMap maps as the campus's grounds
+   * (amenity=university), as `${type}/${id}`: where a school's campuses give theirs, an element is
+   * considered only when its middle lies inside the grounds of the campus of its area, and its tags
+   * pass `candidates`.
    */
-  campuses: readonly { id: string; name: string; area: string }[];
+  campuses: readonly { id: string; name: string; area: string; grounds?: string }[];
   /**
    * An element is considered when it is a building or a building part and one of these holds for
    * its tags. Every other element is surroundings, which buildContext draws.
@@ -123,6 +126,11 @@ export interface School {
    * school whose own campus map gives its buildings: the University of Auckland's.
    */
   osmBuildings?: OsmBuildingRule;
+  /**
+   * The source of the ground's heights, where it is not Land Information New Zealand's: the name and
+   * the licence line About shows for the elevation tiles under this school's areas.
+   */
+  terrain?: { name: string; licence: string };
   /**
    * Each layer's verdict, from the school's research report (docs/schools/<id>.md); the pipeline
    * writes it into meta.json. Absent for the University of Auckland, whose meta.json has none.

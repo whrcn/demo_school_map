@@ -4,7 +4,7 @@
 // those two only the school's own files count: another school's fetch never moves this school's
 // date. A school's own sources take the latest record of the whole source, so a refetch of one
 // file of it moves the date too.
-import { aucklandWallTime } from "../../src/shared/time.ts";
+import { campusWallTime } from "../../src/shared/time.ts";
 import type { SceneArea } from "../../src/shared/school.ts";
 import type { SnapshotRecord } from "./snapshot.ts";
 import { TERRAIN_ZOOM, terrainBox, terrainFile, tilesFor } from "./terrain.ts";
@@ -32,5 +32,5 @@ export function snapshotDate(records: readonly SnapshotRecord[], source: string,
     .map((s) => s.fetchedAt)
     .sort();
   const latest = times[times.length - 1];
-  return latest ? aucklandWallTime(new Date(latest)).date : "";
+  return latest ? campusWallTime(new Date(latest)).date : "";
 }

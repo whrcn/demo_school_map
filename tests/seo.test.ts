@@ -14,7 +14,7 @@ import { loadSchoolAbout } from "../scripts/lib/about.ts";
 import { type PickerSchool, faq, llmsTxt, pickerPages, schoolLine, schoolWords, sitemapEntries } from "../scripts/lib/picker.ts";
 import { schoolPage } from "../scripts/lib/school-page.ts";
 import { parseSchoolList } from "../scripts/lib/school-list.ts";
-import { OG_IMAGE, headTags, isoDate, jsonLd, robotsTxt, sitemapXml, siteUrl } from "../scripts/lib/seo.ts";
+import { OG_IMAGE, SITE_NAME, headTags, isoDate, jsonLd, robotsTxt, sitemapXml, siteUrl } from "../scripts/lib/seo.ts";
 
 const root = process.cwd();
 const shared = JSON.parse(fs.readFileSync("src/i18n/locales/en.json", "utf8")) as Words;
@@ -45,16 +45,16 @@ function jpegSize(file: string): { width: number; height: number } {
 }
 
 describe("the head tags and structured data", () => {
-  it("name the page's one address on campusworldmodel.com and its picture", () => {
+  it("name the page's one address on SITE and its picture", () => {
     const html = headTags({ url: siteUrl("uoa/"), image: siteUrl("uoa/og.jpg"), imageAlt: 'A "map" <of> & more' });
-    expect(SITE).toBe("https://campusworldmodel.com/");
-    expect(canonical(html)).toBe("https://campusworldmodel.com/uoa/");
-    expect(meta(html, "og:url")).toBe("https://campusworldmodel.com/uoa/");
-    expect(meta(html, "og:image")).toBe("https://campusworldmodel.com/uoa/og.jpg");
+    expect(SITE).toBe("https://whrcn.github.io/demo_school_map/");
+    expect(canonical(html)).toBe(`${SITE}uoa/`);
+    expect(meta(html, "og:url")).toBe(`${SITE}uoa/`);
+    expect(meta(html, "og:image")).toBe(`${SITE}uoa/og.jpg`);
     expect(meta(html, "og:image:width")).toBe(String(OG_IMAGE.width));
     expect(meta(html, "og:image:height")).toBe(String(OG_IMAGE.height));
     expect(meta(html, "og:image:alt")).toBe("A &quot;map&quot; &lt;of&gt; &amp; more");
-    expect(meta(html, "og:site_name")).toBe("Campus World Model");
+    expect(meta(html, "og:site_name")).toBe(SITE_NAME);
     expect(meta(html, "twitter:card")).toBe("summary_large_image");
   });
 
@@ -84,7 +84,7 @@ describe("the picker at the site's root", () => {
     const graph = data!["@graph"] as Record<string, unknown>[];
     // the questions left the page on 2026-11-21 (the maintainer), so they left its structured data too
     expect(graph.map((x) => x["@type"])).toEqual(["WebSite", "ItemList"]);
-    expect(graph[0]).toMatchObject({ name: "Campus World Model", url: SITE, description: lookupWords(shared, "picker.description") });
+    expect(graph[0]).toMatchObject({ name: SITE_NAME, url: SITE, description: lookupWords(shared, "picker.description") });
     const items = graph[1]!.itemListElement as { position: number; name: string; url: string }[];
     expect(items.map((x) => x.url)).toEqual(ids.map((id) => `${SITE}${id}/`));
     expect(items.map((x) => x.position)).toEqual(ids.map((_, i) => i + 1));
@@ -93,7 +93,8 @@ describe("the picker at the site's root", () => {
   });
 
   it("says how to add a campus world, under the list, with a link to suggest one on GitHub", () => {
-    expect(pages.index).toMatch(/<p class="add-note">Made a 3D world of a real university campus\?[^<]*<a href="https:\/\/github\.com\/pengqianhan\/campus-world-model\/issues\/new\?template=campus-world\.yml" rel="noopener noreferrer">Suggest it on GitHub<\/a><\/p>\n<\/section>/);
+    expect(pages.index).toMatch(/<p class="add-note">Made a 3D world of a real university campus\?[^<]*<a href="([^"]*)" rel="noopener noreferrer">Suggest it on GitHub<\/a><\/p>\n<\/section>/);
+    expect(pages.index).toContain(`<a href="${REPO}/issues/new?template=campus-world.yml" rel="noopener noreferrer">Suggest it on GitHub</a>`);
     expect(pages.notFound).not.toContain('class="add-note"');
   });
 
@@ -190,7 +191,7 @@ describe("the files at the site's root", () => {
     expect(dates).toHaveLength(locs.length);
     for (const d of dates) expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(dates[0]).toBe([...dates.slice(1)].sort().at(-1));
-    expect(sitemapXml([{ url: `${SITE}?a=1&b=2` }])).toContain("<loc>https://campusworldmodel.com/?a=1&amp;b=2</loc>");
+    expect(sitemapXml([{ url: `${SITE}?a=1&b=2` }])).toContain(`<loc>${SITE}?a=1&amp;b=2</loc>`);
   });
 
   it("robots.txt lets every crawler read every page for search and AI answers, not for AI training, and names the sitemap", () => {

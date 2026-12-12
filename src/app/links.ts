@@ -1,5 +1,5 @@
 // Addresses outside this site that the interface links to.
-export const REPO = "https://github.com/pengqianhan/campus-world-model";
+export const REPO = "https://github.com/whrcn/demo_school_map";
 
 /** The point cloud the landmarks are measured from: Auckland Part 1, New Zealand 2024, on OpenTopography. */
 export const LANDMARK_LIDAR = "https://doi.org/10.5069/G9HH6H8T";
@@ -29,8 +29,14 @@ export const OWN_LINEAGE = {
   url: "https://github.com/pengqianhan/campus-world-model#inspiration",
 };
 
-/** The site whose root carries About, one section a school (scripts/lib/about.ts). */
-export const SITE = "https://campusworldmodel.com/";
+/**
+ * The site whose root carries About (scripts/lib/about.ts). This port is served by GitHub Pages under its
+ * repository's name: the root page is written by scripts/build-port-root.ts and the school's map is at <SITE>nju/.
+ */
+export const SITE = "https://whrcn.github.io/demo_school_map/";
+
+/** The project this one is a port of (the campus-world-model skill, "Credit"): the root page names it and links to it. */
+export const PORT_OF = { name: "Campus World Model", url: "https://github.com/pengqianhan/campus-world-model" };
 
 /**
  * The address of a school's section of About. Served at /<id>/, as on the Cloudflare site and its

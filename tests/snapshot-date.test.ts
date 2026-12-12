@@ -42,9 +42,9 @@ describe("snapshot dates for each school", () => {
   });
 
   it("does not let another school's OpenStreetMap or terrain fetch move the University of Auckland's dates", () => {
-    // In New Zealand time: 2026-10-14T12:20Z is 01:20 on 15 October.
-    expect(snapshotDate(records, "osm", uoaFiles)).toBe("2026-10-15");
-    expect(snapshotDate(records, "terrain", uoaFiles)).toBe("2026-10-15");
+    // In Nanjing time, which this port's dates are in: 2026-10-14T12:20Z is 20:20 on 14 October.
+    expect(snapshotDate(records, "osm", uoaFiles)).toBe("2026-10-14");
+    expect(snapshotDate(records, "terrain", uoaFiles)).toBe("2026-10-14");
   });
 
   it("gives the other school the dates of its own files", () => {
@@ -54,9 +54,9 @@ describe("snapshot dates for each school", () => {
   });
 
   it("takes a school's own source from its latest record, whatever the file", () => {
-    expect(snapshotDate(records, "mapsindoors", uoaFiles)).toBe("2026-10-13");
+    expect(snapshotDate(records, "mapsindoors", uoaFiles)).toBe("2026-10-12");
     expect(snapshotDate([...records, record("mapsindoors", "mapsindoors/new.json", "2026-12-01T00:00:00.000Z")], "mapsindoors", uoaFiles)).toBe("2026-12-01");
-    expect(snapshotDate(records, "uoa-calendar", new Set())).toBe("2026-10-13");
+    expect(snapshotDate(records, "uoa-calendar", new Set())).toBe("2026-10-12");
   });
 
   it("gives no date for a source without a record", () => {

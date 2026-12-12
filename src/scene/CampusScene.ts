@@ -1331,7 +1331,8 @@ export class CampusScene {
   /** Crowns of deciduous trees through a southern-hemisphere year. */
   private deciduousColour(p: Palette): number {
     const m = this.month;
-    const colour = m === 4 || m === 5 ? AUTUMN_LEAVES : m >= 6 && m <= 8 ? BARE_BRANCHES : m === 9 || m === 10 ? SPRING_LEAVES : p.tree;
+    // The northern hemisphere's months, as leafState has them (street/crowns.ts).
+    const colour = m === 10 || m === 11 ? AUTUMN_LEAVES : m === 12 || m <= 2 ? BARE_BRANCHES : m === 3 || m === 4 ? SPRING_LEAVES : p.tree;
     return lerpColour(colour, p.tree, this.night * 0.7);
   }
 

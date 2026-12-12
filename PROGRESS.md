@@ -13,6 +13,156 @@ after. Notes on "this machine" are about the maintainer's Windows computer.
 
 Last updated: 2026-10-21 NZDT
 
+## Port to Nanjing University (in progress, started 2026-12-12)
+
+This repository is a port of `pengqianhan/campus-world-model` to Nanjing University (南京大学),
+made with the `campus-world-model` skill. **Everything below this section is still the University
+of Auckland's handover** and is replaced in the Identity step; until then this section is the
+handover of the port.
+
+### Brief
+
+| Field | Value |
+| --- | --- |
+| School | Nanjing University (南京大学, NJU), id `nju` |
+| Campuses in 3D | Xianlin (仙林, the central area), Gulou (鼓楼) and Pukou (浦口) as remote areas. Suzhou (苏州) is not drawn: OpenStreetMap maps its grounds with no building inside |
+| Time zone | Asia/Shanghai (UTC+8 all year) |
+| Site's name | NJU World Model |
+| Repository and public URL | `whrcn/demo_school_map`, public, created on 2026-12-13 when the user asked for a link others can open and gave the name. The site: https://whrcn.github.io/demo_school_map/ (the page at the root: the door to the map, and About) and https://whrcn.github.io/demo_school_map/nju/ (the map) |
+| Interface languages | English, with building names in Chinese as OpenStreetMap gives them. A Chinese interface is not started |
+| The person | Reachable. They asked to be told when the local 3D map is ready |
+
+The maintainer of the original was asked on 2026-12-12 whether a school outside New Zealand belongs
+on their site or in a repository of its own listed in `src/worlds/worlds.json`:
+https://github.com/pengqianhan/campus-world-model/issues/194. No answer yet. The user chose the
+second route (a port of their own) and this work follows it.
+
+### Recon verdicts (2026-12-11 UTC; the full report with every route and request is outside this repository, in `../nju-recon/nju.md`)
+
+| Layer | Verdict | Source |
+| --- | --- | --- |
+| 1. Footprints | usable | OpenStreetMap (ODbL): 336 buildings inside the grounds of Xianlin `way/89910837`, Gulou `way/88779953` and Pukou `way/89782182`; 244 named, in Chinese; no `operator` or `ref` on any |
+| 2. Indoor | not published | The campus map is a panorama tour with no building or room data; no room directory or floor plans found; the service hall (`ehall`) redirects every path to a login |
+| 3. Timetable | usable, not read in yet | 64 PDFs per semester at `https://jw.nju.edu.cn/cd/51/c26263a838993/page.htm`, with room codes (`仙Ⅱ-306`, `逸A-117`, `新教-204`). Needs a PDF reader (a new dependency) and a hand-made table from code prefix to building. Teacher names and class sizes must be dropped at parse time |
+| 4. Calendar | usable, done | "南京大学2026-2027学年校历" (PDF of images), transcribed by hand to `data/nju/academic-calendar.json`; snapshot by `scripts/schools/nju/fetch-calendar.ts` |
+| 5. Subjects | usable, not read in yet | 43 programme PDFs; the timetable PDFs name their courses too |
+| 6. Ground heights | usable, coarse | AWS Terrain Tiles, built from SRTM (about 30 m, a surface model) with GMTED2010 beside it on some tiles |
+
+### Done, with evidence (2026-12-12, all local, nothing committed)
+
+- **Pipeline for the Buildings form.** `SCHOOL=nju npx tsx scripts/fetch-osm.ts`, `scripts/fetch-terrain.ts`
+  and `scripts/schools/nju/fetch-calendar.ts` took the snapshots (3 OpenStreetMap areas, 16 terrain
+  tiles, the calendar PDF); `SCHOOL=nju npx tsx scripts/build-data.ts` writes `public/data/nju/`.
+  Coverage from `meta.json`: `{"buildings": 174, "buildingsOnMap": 174, "rooms": 0, "indexedRooms": 0, "planShapes": 0, "subjects": 0, "courses": 0, "sessions": 0, "sessionsLocatedToRoom": 0, "sessionsLocatedToFloor": 0, "sessionsLocatedToBuilding": 0, "sessionsExcluded": 0, "buildingsExcluded": 162}`.
+  Of 336 candidates, 174 are taken (Xianlin 86, Gulou 78, Pukou 10) and 162 are left in the
+  surroundings with a reason: 79 homes or guest houses, 79 with no name, 3 that start above the
+  ground, 1 with an outline in two rings. Heights: 2 from a `height` tag, 42 from levels, 130 at a
+  default.
+- **Shared code made to work outside New Zealand.** `src/shared/time.ts` keeps Asia/Shanghai (the
+  functions are now `campusWallTime`, `campusInstant`, `campusOffsetMinutes`); deciduous trees follow
+  the northern seasons (`CampusScene.ts`, `street/crowns.ts`); `School.terrain` names the ground's
+  source and licence; `fold` in `src/shared/search.ts` keeps Chinese characters; the picker's words
+  name the school (`picker.schools.nju`).
+- **Checks.** `npm run typecheck` passes; `npm test` passes, 762 tests in 57 files, after the tests
+  of the clock, the sun, the seasons and the snapshot dates were rewritten for Nanjing
+  (`tests/time.test.ts`, `daylight.test.ts`, `trees.test.ts`, `snapshot-date.test.ts`,
+  `schools.test.ts`). The end-to-end tests (`e2e/`) were not run and still point at Auckland.
+- **Seen in the browser.** `SCHOOL=nju npx vite --port 5180` serves `http://localhost:5180/nju/`.
+  Screenshots taken with this machine's Chrome (software WebGL) and read: Xianlin, Gulou and Pukou
+  with Chinese labels; the card of 杜厦图书馆 (18 m, from 5 levels); a search for 图书馆 finds the
+  three libraries; 北大楼 at 17:20 on 20 December is at dusk, as Nanjing's sunset of about 17:04 makes it.
+- **A private preview, for the user to open from another device (2026-12-13).** The user asked to
+  see the current version and whether a link can be put up. `SCHOOL=nju BASE_PATH=./ npx vite build`
+  into a folder outside the repository gives a site that runs from any folder (checked in this
+  machine's Chrome from `http://localhost:5191/dist-rel/test.html`: the Xianlin campus draws, no
+  request fails but the weather, which the test browser blocks). Its script, style and data files
+  were published as a private page on the user's own claude.ai account; only the user can open it
+  until they share it. Not checked inside claude.ai. The three `.glb` figures are not there (that host serves no
+  `.glb`), so the walker has no body in the preview. It is not the public site.
+- **Reference photographs for landmarks (2026-12-13), outside this repository** in
+  `../nju-refs/` (its `README.md` has the sources, counts and terms): Street View photo spheres of
+  Xianlin and Gulou and Wikimedia Commons photographs of Gulou and Pukou. They are compared with,
+  never traced, sampled or published, and nothing of them is in this tree.
+
+- **Published as a demo (2026-12-13).** The user asked for a public repository named
+  `demo_school_map` with the map on a link. What changed for it: `REPO` and `SITE` in
+  `src/app/links.ts` name the repository and its Pages address, and `PORT_OF` the original;
+  `SITE_NAME` in `scripts/lib/seo.ts` is "NJU World Model"; `docs/og/nju.jpg` is the picture for
+  link previews (the Xianlin campus, 1200 × 630, taken from the local site); `README.md` is the
+  port's; `.github/workflows/deploy.yml` builds only this school and publishes it. `npm run
+  typecheck` and `npm test` (762 tests, with no `SCHOOL` set) pass.
+
+### Next step
+
+In order: the timetable and room codes (the "Rooms by code" form: a PDF reader, the parser, the
+prefix table); the rest of Identity (remove the New Zealand schools and Auckland's content, this
+file included; `package.json`'s name; the words of the original's root page under `picker.*`; the
+globe and the worlds made by others, which the app still links to); the acceptance tests in `e2e/`,
+which still name Auckland's places and which the workflow does not run.
+
+### Decisions of the port (and why)
+
+- **A building is the University's when its middle lies inside the grounds OpenStreetMap maps for
+  the campus and it has a name.** No building carries an `operator` or a `ref`, so tags cannot say
+  whose a building is. The rule's `campuses` gained a `grounds` field (the `amenity=university`
+  element) and `scripts/lib/osm-buildings.ts` tests the building's centroid against it; the
+  Overpass query fetches the grounds. Unnamed buildings stay in the surroundings.
+- **Homes, guest houses and childcare stay unnamed in the surroundings** (AGENTS.md, "Places, not
+  people"): by `building` value, by `tourism`, and by name (宿舍, 公寓, numbered 舍 and 幢, 招待所,
+  宾馆, 幼儿园). This also drops the staff housing inside the Gulou grounds (南秀村, 华龙楼).
+- **Timetable and subjects are marked `needs-permission` for now**, with the school's own words
+  ("Published by the University, not on this map yet"). The contract has three verdicts and none
+  says "published, not read in yet"; `PLACE_KEYS` in `src/shared/words.ts` lets a school replace
+  those status texts and the time zone's name.
+- **A building with no `ref` gets the id `WAY-<id>` or `RELATION-<id>`**, as the adapter already did.
+- **An Overpass instance that answers 200 with an error page is a busy instance, not a snapshot.**
+  `scripts/fetch-osm.ts` now refuses a body that is not JSON, deletes it and records nothing.
+- **The site has a root page of its own, written by `scripts/build-port-root.ts`**, not by
+  `scripts/build-root.ts`. The original's root page is its hub: every school of New Zealand, the
+  campus worlds made by others, a globe, and questions and answers about the University of
+  Auckland. None of that is this site's, and publishing it under another name would say things
+  that are not true of it. The port's page has the door to the map, the credit to the original
+  (`PORT_OF`) and to the Tsinghua World Model, and the school's About from the same
+  `schoolAboutHtml` the original uses. Its words are under `picker.port.*`.
+- **GitHub Pages serves the site under `/demo_school_map/`, the map at `/demo_school_map/nju/`.**
+  The map's About link goes to `SITE#about-nju` (`aboutHref`), so the root page and the map are
+  two folders of one site, as on the original's Cloudflare copy, and the build takes
+  `BASE_PATH=/<repository>/nju/`. `404.html` starts its links at the path of `SITE`.
+- **The workflow builds one school and runs no end-to-end tests yet.** The original's workflow
+  builds the University of Auckland into `dist/` and holds the deploy until `e2e/` passes; those
+  tests name Auckland's places. `claude-conflicts.yml` and `pr-form.yml`, the original maintainer's
+  process for pull requests, are removed. The unit tests run with no `SCHOOL` set, since many still
+  read the original schools' data; with `SCHOOL=nju` eleven of them fail on Auckland's landmarks
+  and ground.
+- **`public/photos/` is left out of the published site** (the workflow removes it): its one
+  photograph is of a building of the University of Auckland.
+- **The clock has one zone for the whole repository** (`ZONE` in `src/shared/time.ts`), so the New
+  Zealand schools still in the tree would show Nanjing time. They are removed in the Identity step.
+
+### Tried and did not work (port)
+
+- **Node's fetch to hosts in Europe times out on this machine** (`ETIMEDOUT` to all three Overpass
+  instances while `curl` answers in under a second): Node gives each address 250 ms. Every fetch
+  script runs with `NODE_OPTIONS="--network-family-autoselection-attempt-timeout=8000"`.
+- **`overpass.private.coffee` and `overpass.kumi.systems`** answered 200 with an XHTML error ("open64:
+  2 No such file or directory … osm3s_osm_base") on 2026-12-11 and 12. `overpass-api.de` answered.
+- **`ehall.nju.edu.cn`** redirects every path to a login: closed, looked at once, left alone.
+  `xk.nju.edu.cn` and `elite.nju.edu.cn` gave no connection.
+- **`npm install` rewrote `package-lock.json`** and npm blocked esbuild's install script; the lock
+  file was restored with `git checkout` and `tsx` and `vite` run all the same.
+- **`vite build` for `SCHOOL=nju` stops at the end** with "no picture for link previews … at
+  docs/og/nju.jpg": the bundle, the page and the data are written before it, the school's page and
+  the building pages are not. The picture (1200 × 630) is part of the Identity step.
+
+### Needs the user (port)
+
+- To look at the public site and say whether to go on with the timetable, which needs a PDF
+  reader (a new dependency).
+- Whether `demo_school_map` stays the repository for good or a repository with the site's name
+  replaces it later; `REPO`, `SITE` and the workflow's path follow the name.
+- Whether the interface should be in Chinese as well.
+- The maintainer's answer on issue #194.
+
 ## Now working on
 
 The build is finished: everything in GOAL §2 that can be done without a timetable source is done and

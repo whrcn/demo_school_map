@@ -952,7 +952,7 @@
       "heading": "{school}: an unofficial 3D map",
       "buildings": "Buildings on the map: {count}.",
       "campuses": "Campuses: {campuses}.",
-      "allSchools": "Maps of every university in New Zealand, on Campus World Model",
+      "allSchools": "About this map: its sources, their licences and its limits",
       "buildingList": "Every building on the map, campus by campus",
       "imageAlt": "{site}: {school} on a 3D map",
       "requirements": "Needs JavaScript and WebGL."
@@ -1022,7 +1022,20 @@
       "lincoln": {
         "name": "Lincoln University",
         "city": "Lincoln"
+      },
+      "nju": {
+        "name": "Nanjing University",
+        "city": "Nanjing"
       }
+    },
+    "port": {
+      "open": "Open the 3D map",
+      "notice": "An unofficial student project, not affiliated with any university. A demo, still in progress.",
+      "creditTitle": "Where it comes from",
+      "credit": "This map is a port of {name}, an open-source project of unofficial 3D campus maps of New Zealand's universities. Its code is used under the MIT licence. The data and the words about this school are this port's own.",
+      "inspiration": "{name} was itself inspired by the Tsinghua World Model, an independent student project that lets you walk through Tsinghua University's campus.",
+      "notFoundLead": "This address is not on the site.",
+      "home": "Back to the map's front page"
     },
     "worlds": {
       "ownMark": "Map on this site",

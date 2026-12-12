@@ -70,9 +70,9 @@ describe("street trees by rule", () => {
     expect(leafVariant(treeSeed(3, 4))).toBe(leafVariant(treeSeed(3, 4)));
   });
 
-  it("turns deciduous trees through a southern year and keeps the rest evergreen", () => {
+  it("turns deciduous trees through a northern year and keeps the rest evergreen", () => {
     const year = Array.from({ length: 12 }, (_, k) => leafState(k + 1, true));
-    expect(year).toEqual(["summer", "summer", "summer", "autumn", "autumn", "bare", "bare", "bare", "spring", "spring", "summer", "summer"]);
+    expect(year).toEqual(["bare", "bare", "spring", "spring", "summer", "summer", "summer", "summer", "summer", "autumn", "autumn", "bare"]);
     for (let m = 1; m <= 12; m++) expect(leafState(m, false)).toBe("evergreen");
     // Before the month is known, a deciduous tree is in leaf.
     expect(leafState(0, true)).toBe("summer");

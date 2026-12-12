@@ -89,14 +89,14 @@ export function leafVariant(seed: number): 0 | 1 {
 
 /**
  * A tree's leaves in a month, 1-12, through a southern-hemisphere year: trees OpenStreetMap tags as
- * deciduous turn in April and May, stand bare from June to August and come into leaf in September
- * and October, as the map colours them; the rest are evergreen.
+ * deciduous turn in October and November, stand bare from December to February and come into leaf
+ * in March and April, the northern hemisphere's seasons, as the map colours them; the rest are evergreen.
  */
 export function leafState(month: number, deciduous: boolean): LeafState {
   if (!deciduous) return "evergreen";
-  if (month === 4 || month === 5) return "autumn";
-  if (month >= 6 && month <= 8) return "bare";
-  if (month === 9 || month === 10) return "spring";
+  if (month === 10 || month === 11) return "autumn";
+  if (month === 12 || (month >= 1 && month <= 2)) return "bare";
+  if (month === 3 || month === 4) return "spring";
   return "summer";
 }
 

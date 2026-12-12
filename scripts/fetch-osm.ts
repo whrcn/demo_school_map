@@ -1,12 +1,15 @@
 // Snapshot OpenStreetMap context geometry (surrounding buildings, streets, parks, trees) with one
 // Overpass query for each area the map draws (scripts/lib/areas.ts): the City / Grafton /
-// Newmarket area, and each campus or building away from it.
+// Newmarket area, and each campus or building away from it. The grounds of a university
+// (amenity=university) come too: a school's rule may take the buildings that stand inside its own
+// (OsmBuildingRule.campuses[].grounds).
 // OSM data is © OpenStreetMap contributors, ODbL 1.0, so these snapshots are committed.
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { AREAS, type SceneArea } from "./lib/areas.ts";
 import { askOverpass, closedOnDisk } from "./lib/overpass.ts";
-import { RAW_DIR, snapshot } from "./lib/snapshot.ts";
+import { HttpError, RAW_DIR, recordSnapshot, snapshot } from "./lib/snapshot.ts";
 
 const query = (area: SceneArea) => `
 [out:json][timeout:180][bbox:${area.bbox.join(",")}];
@@ -23,6 +26,8 @@ const query = (area: SceneArea) => `
   relation["natural"~"^(wood|water)$"];
   way["waterway"];
   node["natural"="tree"];
+  way["amenity"="university"];
+  relation["amenity"="university"];
 );
 out body geom qt;
 `;
@@ -43,8 +48,8 @@ for (const area of AREAS) {
   const file = path.join(RAW_DIR, area.osm);
   const buf = await askOverpass(ENDPOINTS, {
     cached: () => (!refresh && fs.existsSync(file) ? fs.readFileSync(file) : undefined),
-    get: (url) =>
-      snapshot({
+    get: async (url) => {
+      const buf = await snapshot({
         source: "osm",
         file: area.osm,
         url,
@@ -54,7 +59,24 @@ for (const area of AREAS) {
         // An API has no reason to send the query elsewhere: a redirect is a failure, never followed.
         redirect: "error",
         refresh,
-      }),
+        record: false,
+      });
+      // An instance whose database is down answers 200 with an error page (seen 2026-12-11 on two of
+      // them): that is a busy instance, not a snapshot, and nothing of it is kept or recorded.
+      if (buf.subarray(0, 64).toString("utf8").trimStart()[0] !== "{") {
+        fs.rmSync(file);
+        throw new HttpError(`${url} -> HTTP 200 with an error page, not JSON`, 503);
+      }
+      recordSnapshot({
+        file: area.osm,
+        url,
+        fetchedAt: new Date().toISOString(),
+        bytes: buf.length,
+        sha256: createHash("sha256").update(buf).digest("hex"),
+        source: "osm",
+      });
+      return buf;
+    },
     ...closedOnDisk,
     wait: (ms) => new Promise((r) => setTimeout(r, ms)),
     warn: (message) => console.warn(message),

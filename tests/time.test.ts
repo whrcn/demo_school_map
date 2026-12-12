@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   addDays,
-  aucklandInstant,
-  aucklandOffsetMinutes,
-  aucklandWallTime,
+  campusInstant,
+  campusOffsetMinutes,
+  campusWallTime,
   daysBetween,
   formatMinutes,
   isoWeekday,
@@ -13,17 +13,18 @@ import {
   weekdayFromKey,
 } from "../src/shared/time.ts";
 
-describe("Auckland wall time", () => {
-  it("is UTC+13 in summer and UTC+12 in winter", () => {
-    expect(aucklandOffsetMinutes(new Date("2026-01-15T00:00:00Z"))).toBe(780);
-    expect(aucklandOffsetMinutes(new Date("2026-07-15T00:00:00Z"))).toBe(720);
+describe("Nanjing wall time", () => {
+  it("is UTC+8 all year: China keeps one time and no daylight saving", () => {
+    expect(campusOffsetMinutes(new Date("2026-01-15T00:00:00Z"))).toBe(480);
+    expect(campusOffsetMinutes(new Date("2026-07-15T00:00:00Z"))).toBe(480);
+    for (let m = 1; m <= 12; m++) expect(campusOffsetMinutes(campusInstant(`2026-${String(m).padStart(2, "0")}-15`, 12 * 60))).toBe(480);
   });
 
   it("converts instants to the local date, time and weekday", () => {
-    // 11:30 UTC on Mon 12 Oct 2026 is 00:30 on Tue 13 Oct in Auckland (NZDT).
-    expect(aucklandWallTime(new Date("2026-10-12T11:30:00Z"))).toEqual({ date: "2026-10-13", minutes: 30, weekday: 2 });
-    // Winter: 22:15 UTC on Sun 19 Jul is 10:15 on Mon 20 Jul (NZST), the first day of Semester Two.
-    expect(aucklandWallTime(new Date("2026-07-19T22:15:00Z"))).toEqual({ date: "2026-07-20", minutes: 615, weekday: 1 });
+    // 16:30 UTC on Sun 23 Aug 2026 is 00:30 on Mon 24 Aug in Nanjing, the first day of the first semester.
+    expect(campusWallTime(new Date("2026-08-23T16:30:00Z"))).toEqual({ date: "2026-08-24", minutes: 30, weekday: 1 });
+    // 02:15 UTC on Mon 22 Feb 2027 is 10:15 that day, the first day of the second semester.
+    expect(campusWallTime(new Date("2027-02-22T02:15:00Z"))).toEqual({ date: "2027-02-22", minutes: 615, weekday: 1 });
   });
 
   it("round-trips ordinary times", () => {
@@ -33,54 +34,31 @@ describe("Auckland wall time", () => {
       ["2026-10-13", 23 * 60 + 59],
       ["2026-12-31", 0],
     ] as const) {
-      const w = aucklandWallTime(aucklandInstant(date, minutes));
+      const w = campusWallTime(campusInstant(date, minutes));
       expect(w.date).toBe(date);
       expect(w.minutes).toBe(minutes);
     }
   });
 });
 
-describe("daylight saving changes", () => {
-  // Daylight saving ends Sunday 5 April 2026 (03:00 NZDT -> 02:00 NZST)
-  // and starts Sunday 27 September 2026 (02:00 NZST -> 03:00 NZDT), in the middle of Semester Two.
-  it("switches offset on the right days in 2026", () => {
-    expect(aucklandOffsetMinutes(aucklandInstant("2026-04-04", 12 * 60))).toBe(780);
-    expect(aucklandOffsetMinutes(aucklandInstant("2026-04-05", 12 * 60))).toBe(720);
-    expect(aucklandOffsetMinutes(aucklandInstant("2026-09-26", 12 * 60))).toBe(720);
-    expect(aucklandOffsetMinutes(aucklandInstant("2026-09-27", 12 * 60))).toBe(780);
+describe("a year with no clock change", () => {
+  it("keeps a 10:00 class at 10:00, whole days apart, through the year", () => {
+    const before = campusInstant("2026-09-25", 600);
+    const after = campusInstant("2026-09-28", 600);
+    expect(campusWallTime(before).minutes).toBe(600);
+    expect(campusWallTime(after).minutes).toBe(600);
+    expect((after.getTime() - before.getTime()) / 3600000).toBe(72);
+    expect(campusInstant("2026-10-15", 600).toISOString()).toBe("2026-10-15T02:00:00.000Z");
   });
 
-  it("keeps a 10:00 class at 10:00 on both sides of the September change", () => {
-    const before = aucklandInstant("2026-09-25", 600);
-    const after = aucklandInstant("2026-09-28", 600);
-    expect(aucklandWallTime(before).minutes).toBe(600);
-    expect(aucklandWallTime(after).minutes).toBe(600);
-    // Three calendar days apart, but only 71 hours of elapsed time because an hour was skipped.
-    expect((after.getTime() - before.getTime()) / 3600000).toBe(71);
+  it("gives every day 24 hours", () => {
+    const len = (d: string) => (campusInstant(addDays(d, 1), 0).getTime() - campusInstant(d, 0).getTime()) / 3600000;
+    for (let d = "2026-01-01"; d <= "2026-12-31"; d = addDays(d, 1)) expect(len(d), d).toBe(24);
   });
 
-  it("the spring-forward day has 23 hours and the autumn day has 25", () => {
-    const len = (d: string) => (aucklandInstant(addDays(d, 1), 0).getTime() - aucklandInstant(d, 0).getTime()) / 3600000;
-    expect(len("2026-09-27")).toBe(23);
-    expect(len("2026-04-05")).toBe(25);
-    expect(len("2026-10-13")).toBe(24);
-  });
-
-  it("shifts a time inside the skipped hour forward by that hour", () => {
-    const shifted = aucklandInstant("2026-09-27", 2 * 60 + 30);
-    expect(aucklandWallTime(shifted)).toEqual({ date: "2026-09-27", minutes: 210, weekday: 7 });
-    expect(shifted.toISOString()).toBe("2026-09-26T14:30:00.000Z");
-  });
-
-  it("maps the repeated hour to its first occurrence", () => {
-    const first = aucklandInstant("2026-04-05", 2 * 60 + 30);
-    expect(aucklandWallTime(first).minutes).toBe(150);
-    expect(aucklandOffsetMinutes(first)).toBe(780);
-  });
-
-  it("date arithmetic is unaffected by the changes", () => {
+  it("date arithmetic crosses months and years", () => {
     expect(addDays("2026-09-26", 1)).toBe("2026-09-27");
-    expect(addDays("2026-09-27", 1)).toBe("2026-09-28");
+    expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
     expect(addDays("2026-04-04", 2)).toBe("2026-04-06");
     expect(daysBetween("2026-09-20", "2026-10-04")).toBe(14);
     expect(isoWeekday("2026-09-27")).toBe(7);

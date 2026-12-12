@@ -8,7 +8,7 @@
 import { SITE } from "../../src/app/links.ts";
 
 /** The name of the site as a whole, as the picker's heading gives it. */
-export const SITE_NAME = "Campus World Model";
+export const SITE_NAME = "NJU World Model";
 
 /** The size of each page's picture for link previews (docs/og/), in pixels. */
 export const OG_IMAGE = { width: 1200, height: 630 } as const;

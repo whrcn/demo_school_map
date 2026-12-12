@@ -413,7 +413,7 @@ export interface AcademicCalendar {
    * `holidays: []` and `terms: []`, because src/shared/calendar.ts reads both.
    */
   available?: false;
-  timezone: "Pacific/Auckland";
+  timezone: "Asia/Shanghai";
   source: { name: string; url: string; checked: string };
   notes: string[];
   holidays: { date: string; name: LocalizedText }[];

@@ -246,7 +246,7 @@ describe("About, at the site's root since 2026-11-10", () => {
       expect(html).toContain(`<h1>${escapeHtml(w.title)}</h1>`);
       expect(html).toContain(`<p class="about">${escapeHtml(w.about)}</p>`);
       expect(html).toMatch(/<title>[^<]*unofficial[^<]*<\/title>/);
-      expect(html).toContain(`<link rel="canonical" href="https://campusworldmodel.com/worlds/${w.id}/">`);
+      expect(html).toContain(`<link rel="canonical" href="${SITE}worlds/${w.id}/">`);
       expect(html).toContain("is made by others, not by this site.");
       if (w.screenshot) {
         expect(html).toContain('<img class="shot" src="screenshot.jpg" width="960" height="540"');
@@ -385,12 +385,12 @@ describe("About, at the site's root since 2026-11-10", () => {
     expect(html).toMatch(/<p class="built">[^<]*soon/);
   });
 
-  it("a school's page links to its section on the root it is served from, or on campusworldmodel.com from any other copy", () => {
+  it("a school's page links to its section on the root it is served from, or on SITE from any other copy", () => {
     expect(aboutHref("/uoa/", "uoa")).toBe("/#about-uoa");
     expect(aboutHref("/aut/", "aut")).toBe("/#about-aut");
     // The GitHub Pages copy, at /campus-world-model/, has no page at its root.
     expect(aboutHref("/campus-world-model/", "uoa")).toBe(`${SITE}#about-uoa`);
-    expect(SITE).toBe("https://campusworldmodel.com/");
+    expect(SITE).toBe("https://whrcn.github.io/demo_school_map/");
     for (const id of ids) expect(pages.index).toContain(`id="about-${id}"`);
   });
 
