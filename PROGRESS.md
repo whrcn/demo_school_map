@@ -90,7 +90,13 @@ second route (a port of their own) and this work follows it.
   `SITE_NAME` in `scripts/lib/seo.ts` is "NJU World Model"; `docs/og/nju.jpg` is the picture for
   link previews (the Xianlin campus, 1200 × 630, taken from the local site); `README.md` is the
   port's; `.github/workflows/deploy.yml` builds only this school and publishes it. `npm run
-  typecheck` and `npm test` (762 tests, with no `SCHOOL` set) pass.
+  typecheck` and `npm test` (762 tests, with no `SCHOOL` set) pass. Evidence: run 48970612464 of
+  "CI and deploy" is green (build 37 s, deploy 15 s); it was started by hand, because the push
+  that created the repository started no run. From the public address, `/`, `/nju/`,
+  `/nju/data/meta.json` and `/og.jpg` answer 200 and `/nju/photos/uoa/405.jpg` 404; a screenshot of
+  the root page and one of the map reached through its "Open the 3D map" link, both opened and
+  read, show the port's page and the Xianlin campus in 3D with its building names. Checked on a
+  desktop viewport only; not on a phone.
 
 ### Next step
 
