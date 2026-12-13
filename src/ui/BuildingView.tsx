@@ -247,6 +247,8 @@ export function BuildingView() {
   const plan = hasPlan ? plansLoaded.value.get(b.id) : undefined;
   const typeOf = plan && floor ? (plan.typeOf[floor.i] ?? []) : [];
   const spaceKinds = SPACE_KINDS.filter((k) => typeOf.some((i) => plan!.types[i]?.kind === k));
+  // A landmark with estimated heights is drawn to its own: the block's rule-of-thumb height would contradict it.
+  const ownHeights = !!landmarkOf(b.id)?.placement.estimated && !landmarkOf(b.id)?.placement.measuredBy;
 
   return (
     <>
@@ -259,10 +261,12 @@ export function BuildingView() {
             {buildingCode(b) && <b>{buildingCode(b)}</b>}
             <span class="building-name">{title || t("building.number", { id: buildingCode(b) })}</span>
             <small>
-              {campusName(d, b.campus)} ·{" "}
+              {campusName(d, b.campus)}
               {b.floors.length === 0 && !b.offMap
-                ? t("building.height", { height: b.height })
-                : `${tn("building.floors", b.floors.length)} · ${tn("building.rooms", rooms.length)}`}
+                ? ownHeights
+                  ? ""
+                  : ` · ${t("building.height", { height: b.height })}`
+                : ` · ${tn("building.floors", b.floors.length)} · ${tn("building.rooms", rooms.length)}`}
             </small>
             {!b.offMap && (
               <small id="height-note" class={landmarkOf(b.id) || measuredOf(b.id) ? "landmark" : undefined}>
