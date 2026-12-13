@@ -1,0 +1,59 @@
+{
+  "name": "zuodijiang",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building and every height is estimated from photographs. Five storeys were counted on Street View photo spheres (panorama 11, north; panorama 88, south); the heights (ground storey 5.0 m, upper storeys 3.3 m, parapet top 18.9 m) were read from angles in panorama 11 and checked by drawing the model from its place. The entrance block's size and place are read from panorama 11 at about 34 m; the outline leaves it out and it is drawn standing 4.5 m out of the inner corner. The south face's set-back ground storey with fins and piers is drawn along the whole face, though panorama 88 shows only its middle; the east wing's north face (hidden by the neighbouring building), the east face and the west face are seen in no photograph and are drawn by the same rule as the faces seen. Window panels behind the louvres are placed by rule. The roof is not seen and is drawn flat. Panorama 88 shows no full-height wall at the outline's south-west part (west of about x -14), where trees hide the lower storeys; the outline is kept.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-187964913",
+    "also": [],
+    "title": "Zuo Dijiang Building (左涤江楼), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        124.5,
+        -762.7
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -55,
+    65,
+    -1,
+    38,
+    -45,
+    40
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": -10.1,
+    "z": -7.8,
+    "map": [
+      114.4,
+      -754.9
+    ],
+    "note": "the foot of the steps before the main entrance, the dark block in the inner corner of the L facing north onto the road (panorama 11). The model's y = 0 is the ground here. pack.py ground: the map's ground here is 13.0 m; under the outline it is 0.4 m lower at the lowest and 0.5 m higher at the highest, so no wall is buried and FOOT is -1.0."
+  },
+  "estimated_card": "The east wing's north and east faces and the west face, which no photograph shows, are drawn by the rule of the faces seen; the window panels behind the louvres are placed by rule."
+}
