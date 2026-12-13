@@ -90,6 +90,7 @@ const LIGHT_ROLE: Record<string, keyof LightMaterials> = {
   roofGreen: "roof",
   roofTile: "roof",
   roofPlum: "roof",
+  roofDark: "roof",
   glass: "glass",
   glassPale: "glass",
   glassGreen: "glass",

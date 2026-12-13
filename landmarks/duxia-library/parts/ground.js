@@ -1,9 +1,12 @@
 // What the building stands on between its blocks: the platform at the top of the grand steps, the entrance box's
 // floor and the court's (one floor, a storey above the plaza), the grand flight down to the plaza on the south,
 // the terraces before the east block's fin wall, and the flight down the court's west stem to the passage under
-// the west link. All of it is estimated from photographs (common.js).
-import { FOOT, PLAT, PT, STEM, STEPS, TERRACES } from "./common.js";
+// the west link. The court's north arm is open to a sunk garden a storey below, with a railing along the
+// floor's edge. All of it is estimated from photographs (common.js).
+import { PLAT, PT, RAIL, STEM, STEPS, TERRACES, VOID_EDGE, footOf } from "./common.js";
 import { Boxes, curve, frameOf, inset, prism } from "./shapes.js";
+
+const FOOT = footOf("grey");
 
 /** x on the line through the points where it crosses z (the points' z rising or falling one way). */
 function xAt(line, z) {
@@ -31,15 +34,26 @@ const WEST_WALL = pts("o10", "o9", "o8", "o7", "o6");
 /** How far the floor and the steps go under the walls beside them. */
 const UNDER = 0.6;
 
-/** The platform, the entrance box's floor and the court's, as one floor a storey above the plaza. */
+/** The platform, the entrance box's floor and the court's, as one floor a storey above the plaza; the sunk
+ * garden's floor at the plaza's level (its plants are not drawn); and the railing between the two: steel posts
+ * and a rail (the glass between the posts is not drawn). */
 export function floor(b) {
-  const top = STEPS.top - UNDER, cut = STEM.top + UNDER;
+  const top = STEPS.top - UNDER, cut = STEM.top + UNDER, [v0, v1, v2] = VOID_EDGE;
+  const garden = [...pts("i0", "i1", "i2"), v2, v1, v0, ...pts("i13", "i14", "i15", "i16")];
+  prism(b, inset(garden.reverse(), -UNDER), FOOT, 0, "grey");
+  const boxes = new Boxes();
+  for (const [p, q] of [[v0, v1], [v1, v2]]) {
+    const f = frameOf(p, q), n = Math.round(f.l / 1.5);
+    for (let k = 0; k <= n; k++) boxes.add("screenSilver", p, f, (k * f.l) / n - 0.03, (k * f.l) / n + 0.03, -0.28, -0.22, PLAT - 0.04, PLAT + RAIL);
+    boxes.add("screenSilver", p, f, -0.03, f.l + 0.03, -0.29, -0.21, PLAT + RAIL, PLAT + RAIL + 0.05);
+  }
+  boxes.flush(b);
   const plan = [
-    ...pts("i0", "i1", "i2", "i3", "i4", "o11"),
+    v2, ...pts("i3", "i4", "o11"),
     [STEPS.right0 - UNDER, top], [xAt(WEST_WALL, top), top],
     ...pts("o10", "i5", "i6", "i7"),
     [cut, zAt(pts("i7", "i8", "i9"), cut)], [cut, zAt(pts("i11", "i12"), cut)],
-    ...pts("i12", "i13", "i14", "i15", "i16"),
+    ...pts("i12"), v0, v1,
   ];
   // inset() takes a plan that goes anticlockwise on the map; this one goes the other way round the court
   prism(b, inset(plan.reverse(), -UNDER), FOOT, PLAT, "grey");
@@ -54,6 +68,9 @@ export function steps(b) {
   }
   boxes.flush(b);
   const wall = curve(pts("o11", "o12", "o13", "o14", "o15", "o16")).slice(1).flatMap((line, k) => (k ? line.slice(1) : line));
+  // the terraces stop half a metre short of the east face's corner, so that their ends are not in its plane
+  const [w0, w1] = wall.slice(-2), back = 0.5 / frameOf(w0, w1).l;
+  wall[wall.length - 1] = [w1[0] + (w0[0] - w1[0]) * back, w1[1] + (w0[1] - w1[1]) * back];
   const inner = offset(wall, -UNDER);
   for (const [out, height] of TERRACES) prism(b, [...inner, ...offset(wall, out).reverse()], FOOT, height, "grey");
 }

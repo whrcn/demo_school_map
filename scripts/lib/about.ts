@@ -145,7 +145,15 @@ export function schoolAboutHtml(id: string, site: string, words: Words, a: Schoo
           `<p class="landmarks">${e(word(words, "about.landmarks", { buildings: list(words, L.detailed) }))}</p>` +
             L.credits.map((x) => `<p class="landmark-credit">${e(word(words, "about.landmarksOtherSource", { buildings: list(words, x.buildings), credit: x.credit }))}</p>`).join("") +
             (L.measured.length ? `<p class="measured">${e(word(words, "about.measured", { buildings: list(words, L.measured) }))}</p>` : "") +
-            `<p class="landmark-links">${link(links.landmarkLidar, word(words, "about.landmarksLidar"))} · ${link(links.linzElevationCredit, word(words, "about.landmarksCredit"))} · ${link(`${links.repo}/tree/main/landmarks`, word(words, "about.landmarksLink"))}</p>`,
+            // A school whose landmarks no LiDAR measures gives the LiDAR's two links no words, and they are left out.
+            `<p class="landmark-links">${[
+              [links.landmarkLidar, word(words, "about.landmarksLidar")],
+              [links.linzElevationCredit, word(words, "about.landmarksCredit")],
+              [`${links.repo}/tree/main/landmarks`, word(words, "about.landmarksLink")],
+            ]
+              .filter(([, text]) => text)
+              .map(([href, text]) => link(href!, text!))
+              .join(" · ")}</p>`,
         )
       : "";
   const row = (key: string, value: string, sub = false) => `<tr${sub ? ' class="sub"' : ""}><th>${e(word(words, key))}</th><td>${e(value)}</td></tr>`;

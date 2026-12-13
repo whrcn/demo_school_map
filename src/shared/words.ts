@@ -37,9 +37,20 @@ export const TERM_KEYS: readonly string[] = ["time.noCalendar", "status.layer.ca
  * The keys a school replaces when the shared text is not true of it: the name of its time zone, for
  * a school that does not keep the shared text's zone, and the notes on a timetable that is not
  * shown, for a school whose timetable is published but not read in yet (Nanjing University on both
- * counts). tests/schools.test.ts allows these beside SCHOOL_KEYS and TERM_KEYS.
+ * counts), and the words for its landmarks, for a school whose landmarks no LiDAR measures (Nanjing
+ * University again). tests/schools.test.ts allows these beside SCHOOL_KEYS and TERM_KEYS.
  */
-export const PLACE_KEYS: readonly string[] = ["time.nowHelp", "time.auckland", "status.noTimetable", "status.absent.needs-permission"];
+export const PLACE_KEYS: readonly string[] = [
+  "time.nowHelp",
+  "time.auckland",
+  "status.noTimetable",
+  "status.absent.needs-permission",
+  "building.landmark",
+  "building.landmarkEstimated",
+  "about.landmarks",
+  "about.landmarksLidar",
+  "about.landmarksCredit",
+];
 
 /** A copy of `base` with every string of `overlay` in its place; keys only in `overlay` are added. */
 export function overlayWords(base: Words, overlay: Words | undefined): Words {

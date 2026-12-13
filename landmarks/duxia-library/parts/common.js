@@ -28,6 +28,10 @@ export const PT = Object.fromEntries([...OUTER.map((p, k) => [`o${k}`, P(p)]), .
 // ---- heights, metres above the plaza at the foot of the grand steps (y = 0); all estimated ---------------
 /** The walls go down to here: the map's ground (SRTM, about 30 m between its points) is coarse. */
 export const FOOT = -2;
+/** Each material's solids end a little lower than the last one's, so that no two materials' bottoms share a
+ * plane under the ground (the faces check counts those too). */
+const FEET = ["glass", "screenGrey", "grey", "claddingPale", "screenSilver", "glassGreen", "glassPale", "screenBlack"];
+export const footOf = (material) => FOOT - 0.03 * FEET.indexOf(material);
 /** Five storeys, counted on the west and east faces (the pale band at the top of each). */
 export const STOREYS = 5;
 /** A storey's height: the parapets stand about 24 m above the plaza (angles in four panoramas, ±2 m). */
@@ -50,6 +54,14 @@ export const BAND = 0.55, BAND_PROUD = 0.03;
 export const SLIT = { glass: 0.85, panel: 0.45, foot: 0.7, head: 3.7 };
 /** The fins of the curved walls: spacing, width along the wall, depth. Estimated (under a metre apart). */
 export const FIN = { step: 0.6, width: 0.1, depth: 0.32 };
+/** The funnel's two walls lean: at the funnel's mouth each stands this far further south for every metre down
+ * from the parapet, and not at all where it meets the west link (the west view: the right wall's near edge
+ * moves 3.7 degrees at 42 m over about 17 m of height). The outline is taken as the parapets'. */
+export const FUNNEL_LEAN = 0.16;
+/** The funnel walls' level lines: the height of a course (about twenty lines a storey are seen from the west). */
+export const COURSE = 0.3;
+/** The pale wall's upright panels: their width, and the joint between two. Estimated (fine upright joints). */
+export const PANEL = { width: 0.75, joint: 0.03 };
 
 // ---- the three blocks and the three links ---------------------------------------------------------------
 // Each block is a list of runs round its plan, anticlockwise on the map (so that outward is to the right of
@@ -57,22 +69,30 @@ export const FIN = { step: 0.6, width: 0.1, depth: 0.32 };
 //   "stone": grey stone with a pale band a storey and slit windows;   "blank": the same with no window (the
 //   funnel's slanting walls, and where a link meets the block);   "fins": upright fins before glass, on a
 //   curve through the run's points;   "pale": the plain pale wall that carries the building's name.
-// `kinds` gives a kind to each stretch of a curved run; `recess` leaves the stone off a stretch of the top
-// storeys (metres along the run's first stretch, storeys counted from 0).
+// `kinds` gives a kind to each stretch of a curved run. `recess` sets a stretch of the top storeys back from the
+// face (metres along the run's first stretch, storeys counted from 0, `depth` into the block). `funnel` marks a
+// funnel wall and says which of its ends is at the funnel's mouth; `mouth` marks the end of a west face that
+// meets it there: both move with FUNNEL_LEAN. `lean` makes the fins of a curved run lean along it (metres along
+// the wall for each metre up, the tops toward the run's start), and `stone` covers the run's start with stone
+// up to an edge that leans the same way (metres along the run at the plaza's level).
 export const BLOCKS = {
   // north-west
   nw: [
-    { kind: "stone", pts: ["o0", "o1"] },
-    { kind: "blank", pts: ["o1", "o2", "i10"] },
+    { kind: "stone", pts: ["o0", "o1"], mouth: "end" },
+    { kind: "blank", pts: ["o1", "o2"], funnel: "start" },
+    { kind: "blank", pts: ["o2", "i10"] },
     { kind: "fins", pts: ["i10", "i11", "i12", "i13", "i14", "i15", "i16"] },
     { kind: "blank", pts: ["i16", "o20"] },
     { kind: "stone", pts: ["o20", "o21", "o0"] },
   ],
   // south-west
   sw: [
-    { kind: "blank", pts: ["o3", "o4"] },
-    { kind: "stone", pts: ["o4", "o5", "o6"] },
-    { kind: "fins", pts: ["o6", "o7", "o8", "o9", "o10"] },
+    { kind: "blank", pts: ["o3", "o4"], funnel: "end" },
+    { kind: "stone", pts: ["o4", "o5"], mouth: "start" },
+    { kind: "stone", pts: ["o5", "o6"] },
+    // from the south: the stone goes on past o6 to an edge that leans (about 9.5 m along at the plaza, 3 m at
+    // the parapet, read from 155 m away), and the fins lean with it
+    { kind: "fins", pts: ["o6", "o7", "o8", "o9", "o10"], lean: 0.27, stone: 9.5 },
     { kind: "blank", pts: ["o10", "i5"] },
     { kind: "fins", pts: ["i5", "i6", "i7", "i8", "i9"] },
     { kind: "blank", pts: ["i9", "o3"] },
@@ -80,8 +100,9 @@ export const BLOCKS = {
   // east
   e: [
     { kinds: ["fins", "fins", "fins", "fins", "pale"], pts: ["o11", "o12", "o13", "o14", "o15", "o16"] },
-    // the recess in the east face: about N -376 to -357 on the map, its top two storeys glass (seen from the east)
-    { kind: "stone", pts: ["o16", "o17"], recess: { from: 39.9, to: 59.1, storeys: [3, 4] } },
+    // the recess in the east face: about N -376 to -357 on the map, its top two storeys a glass wall set back
+    // behind a terrace (seen from the east: the side wall's width against the recess's gives about 8 m)
+    { kind: "stone", pts: ["o16", "o17"], recess: { from: 39.9, to: 59.1, storeys: [3, 4], depth: 8 } },
     { kind: "stone", pts: ["o17", "o18", "o19"] },
     { kind: "blank", pts: ["o19", "i0"] },
     { kind: "fins", pts: ["i0", "i1", "i2", "i3", "i4"] },
@@ -103,3 +124,12 @@ export const STEPS = { rise: 0.15, tread: 0.35, top: 37.5, right0: 28, spread: 1
 export const TERRACES = [[3.5, PLAT], [7, (PLAT * 2) / 3], [10.5, PLAT / 3]];
 /** The court's west stem goes down to the passage under the west link: the flight's top and foot (x). */
 export const STEM = { top: -24, foot: -24 - (PLAT / 0.15) * 0.35 };
+/** The entrance box stands this far out of the line o10 to o11, between the two wings' curved walls (from the
+ * plaza it is about 24 m wide, wider than the 19 m between o10 and o11), and its doors stand in a white
+ * portal this wide, high and deep at the middle of its front. */
+export const ENTRANCE = { out: 3, door: { width: 8.5, height: 3.2, depth: 1.5 } };
+/** The court's north arm is open to the storey below (a sunk garden with trees, seen from inside the court);
+ * its floor stops at this line, from the north-west block's wall to the east block's (model x, z; estimated). */
+export const VOID_EDGE = [[-14, -7.6], [-14, -1], [8.3, 1.5]];
+/** A balustrade's height (glass with a steel rail, round the sunk garden and beside the stem's flight). */
+export const RAIL = 1.1;

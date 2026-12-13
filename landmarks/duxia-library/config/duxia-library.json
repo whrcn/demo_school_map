@@ -1,7 +1,7 @@
 {
   "name": "duxia-library",
   "school": "nju",
-  "site": false,
+  "site": true,
   "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building and every height (the parapets about 24 m above the plaza, five storeys, the platform, the entrance box and the links) is estimated from photographs, within about 2 m; the windows' places, the fins' spacing, the steps and the terraces are drawn by rule with the photographs as a reference, and the north faces and the north link, which no photograph shows, are drawn as the others",
   "refs": "none",
   "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model was compared by eye with Street View panoramas (June 2018, contributed photo spheres) and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published. The panoramas' recorded positions are in GCJ-02 and were converted to WGS-84 before use; converted, they are a phone's positions, good to several metres.",
@@ -11,14 +11,34 @@
     "title": "Du Xia Library (杜厦图书馆), Nanjing University, Xianlin campus",
     "note": "outline: the building's outer ring and the ring round its court from public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the block by its id."
   },
-  "origin": { "lat": 32.1197, "lon": 118.9531, "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north" },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
   "frame": {
     "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, and the building's walls run every way (it is turned about 9.5 deg and two walls are curved), so the model is drawn with x east and z south and stands on the map with no turn",
     "units": "map metres (east, north of the campus origin), not NZTM",
     "street_side": "west",
-    "expected": { "centre": [178.2, -375.3], "axis": [-1, 0] }
+    "expected": {
+      "centre": [
+        178.2,
+        -375.3
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
   },
-  "extent": [-95, 95, -1, 30, -80, 80],
+  "extent": [
+    -95,
+    95,
+    -1,
+    30,
+    -80,
+    80
+  ],
   "light": {
     "sunaz": 150,
     "sunel": 60,
@@ -29,7 +49,11 @@
   "door": {
     "x": 10,
     "z": 50,
-    "map": [188.2, -425.3],
+    "map": [
+      188.2,
+      -425.3
+    ],
     "note": "the foot of the grand steps on the plaza south of the building, which the model's y = 0 is: the entrance box stands at the steps' top. OpenStreetMap maps no entrance."
-  }
+  },
+  "estimated_card": "What no photograph shows, the north faces and the north link, is drawn after the faces that are shown; the name on the south-east wall is not drawn"
 }

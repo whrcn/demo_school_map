@@ -1,7 +1,9 @@
 import fs from "node:fs";
+import path from "node:path";
 import { Box3, Vector3, type Mesh, type Object3D } from "three";
 import { describe, expect, it } from "vitest";
 import { LANDMARKS, landmarkBuildings, landmarkOf } from "../src/app/landmarks.ts";
+import { school } from "@school";
 import { Landmark, SHARED_GROUND, SHARED_SPREAD, standHeights, type LandmarkRequest, type Standing } from "../src/scene/landmarks.ts";
 import { decodeRing, type Ring } from "../src/shared/geo.ts";
 import { Terrain } from "../src/scene/terrain.ts";
@@ -26,8 +28,10 @@ describe("landmarks on the map", () => {
 
   it("the site finds every landmark whose placement says site: true, and only those, each with its model", () => {
     const folders = fs.readdirSync("landmarks", { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(`landmarks/${d.name}/placement.json`));
-    const onSite = folders.filter((d) => JSON.parse(fs.readFileSync(`landmarks/${d.name}/placement.json`, "utf8")).site === true).map((d) => d.name);
-    expect(onSite).toContain("clocktower");
+    // Those of the school the tests run as: a placement without `school` is the University of Auckland's.
+    const placed = (name: string) => JSON.parse(fs.readFileSync(`landmarks/${name}/placement.json`, "utf8")) as { site?: boolean; school?: string };
+    const onSite = folders.filter((d) => placed(d.name).site === true && (placed(d.name).school ?? "uoa") === school.id).map((d) => d.name);
+    if (school.id === "uoa") expect(onSite).toContain("clocktower");
     expect(LANDMARKS.map((l) => l.name)).toEqual(onSite.sort());
     // The worker loads landmarks/<name>/model.js by the same name.
     for (const name of onSite) expect(fs.existsSync(`landmarks/${name}/model.js`), name).toBe(true);
@@ -467,8 +471,14 @@ function coinciding(model: Object3D, sep: number): Map<string, { area: number; a
 describe("each landmark on the site's faces", () => {
   it("has no two faces of different materials that face the same way, overlap and lie closer than the depth buffer can tell apart", async () => {
     const wrong: string[] = [];
-    for (const entry of LANDMARKS) {
-      const { build } = (await import(`../landmarks/${entry.name}/model.js`)) as { build: (m: unknown, only?: string[]) => Object3D };
+    // LANDMARK=<folder> checks that one model alone, whether the site draws it yet or not.
+    const names = process.env.LANDMARK ? [process.env.LANDMARK] : LANDMARKS.map((l) => l.name);
+    for (const name of names) {
+      const entry = { name };
+      // By its path, not by a pattern: a pattern's folders are listed when this file is first read, and a
+      // folder made since (LANDMARK names one) would not be among them.
+      const file = path.resolve(`landmarks/${entry.name}/model.js`);
+      const { build } = (await import(/* @vite-ignore */ file)) as { build: (m: unknown, only?: string[]) => Object3D };
       const log = console.log;
       console.log = () => {};
       const model = build(geometryMaterials());

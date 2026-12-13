@@ -350,6 +350,16 @@ export function makeMaterials(quality = "high", textures = makeTextures(quality)
     // 58 Symonds Street: the pale roof's shader in a dull plum, the roof of its core on the 2023 aerial (about RGB
     // 121, 103, 127 there, where its other roofs are a neutral light grey)
     roofPlum: roofPale(0x79677f, space),
+    // Nanjing University (its photographs; none of its buildings is measured): the brick's shader in the
+    // grey-blue brick of the Gulou campus's old buildings and in the dark grey brick of the Xianlin campus's;
+    // the pale roof's shader in the dark grey of the old buildings' clay tiles; and the paint's shader in the
+    // dark red of their columns, doors and window frames, in a warm beige stone and in a beige render
+    brickGrey: brick(space, { lo: "0.13, 0.135, 0.135", hi: "0.20, 0.205, 0.20", key: "brick-grey-v1" }),
+    brickDark: brick(space, { lo: "0.07, 0.072, 0.076", hi: "0.11, 0.112, 0.118", key: "brick-dark-v1" }),
+    roofDark: roofPale(0x4a4e52, space),
+    paintRed: painted(0x8c2f27, 0.6, space),
+    stoneWarm: painted(0xb9ad9a, 0.75, space),
+    renderBeige: painted(0xd8cdb8, 0.7, space),
   };
   return m;
 }
