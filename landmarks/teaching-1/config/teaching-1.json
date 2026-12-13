@@ -1,0 +1,61 @@
+{
+  "name": "teaching-1",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's two outlines and every height is estimated from photographs: A, the ring, has five storeys, a pale base of two to 7.9 m and a brick box of three with its parapet at 24.8 m above the door's ground (24.5 m read as angles from panorama 2 at 30 m, 25.0 m from panorama 26 and 24.8 m from panorama 42; panorama 24 reads 20.6 m, but its place is uncertain), within about 1.5 m; its three rows of recesses have their feet at 9.4, 13.85 and 18.3 m and are 3.45 m tall (panorama 2); the court's deck is one storey up at 4.45 m. B, the pale block on the north side: the low wing's parapet at 11.2 m and the east bar's at 10.0 m with the hall's wall set back over it to 13.0 m (panorama 4), the tower at its north end 21 m with its glass box from 5.0 to 15.8 m (panorama 35, about 40 m away), each within about 2 m. The window places in the brick box are by rule (bays of 4.2 m holding recesses of the kinds the photographs show: wide and narrow by turns on the west, south and east faces, mixed on the north face and on the court); the narrow windows of the pale storeys are at an even pitch. The south face and its portal (panorama 11), the west face (panorama 2), the south-east corner and the east face's south end (panoramas 24, 42), the north face (panorama 4, from the bridge) and B's west face, tower and the low wing's north face (panoramas 4, 35) are seen near; the court and its galleries only from one place on its deck (panorama 67), so the deck's shape and the sunk court beside it are read from where its parapets run; the north end of the east face, B's east face, the tower's east and south faces and the low wing's south face are seen only in part or not at all and are drawn by the same rules. The bridge from Teaching Building 2 and the stair and terrace north of the low wing stand outside both outlines and are not drawn; the names on the walls are not drawn.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "RELATION-2531860",
+    "also": [
+      "WAY-189263726"
+    ],
+    "title": "Teaching Building 1 (公共教学楼一区), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        131.9,
+        -662.9
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -72,
+    72,
+    -4,
+    38,
+    -112,
+    62
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": -16.0,
+    "z": 33.9,
+    "map": [
+      115.9,
+      -696.8
+    ],
+    "note": "the foot of the stair in the south portal, 1 m outside the south face, at the portal's middle (the main way in, panorama 11). pack.py ground here: the map's ground (SRTM) under the outlines is 2.7 m below the door's at the lowest (the south-west corner) and 0.5 m above it at the highest (B's north end), so nothing is buried and FOOT is -3.5. The model's y = 0 is the ground here."
+  },
+  "estimated_card": "The north face and the court are seen in part, the bar's east face and the tower's back not at all; these are drawn by the same rules, and window places in the brick are by rule."
+}
