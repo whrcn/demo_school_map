@@ -356,6 +356,8 @@ export function makeMaterials(quality = "high", textures = makeTextures(quality)
     // dark red of their columns, doors and window frames, in a warm beige stone and in a beige render
     brickGrey: brick(space, { lo: "0.13, 0.135, 0.135", hi: "0.20, 0.205, 0.20", key: "brick-grey-v1" }),
     brickDark: brick(space, { lo: "0.07, 0.072, 0.076", hi: "0.11, 0.112, 0.118", key: "brick-dark-v1" }),
+    // the Xianlin campus's brick as most photographs show it: a warm mid grey, lighter than brickDark
+    brickTaupe: brick(space, { lo: "0.115, 0.105, 0.098", hi: "0.175, 0.158, 0.145", key: "brick-taupe-v1" }),
     roofDark: roofPale(0x4a4e52, space),
     paintRed: painted(0x8c2f27, 0.6, space),
     stoneWarm: painted(0xb9ad9a, 0.75, space),

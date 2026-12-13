@@ -1,0 +1,59 @@
+{
+  "name": "yifu-xianlin",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan. Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building and every height is estimated from Street View photo spheres: five storeys of 3.75 m counted and checked by angles from panos 57, 11 and 24 (parapet 20.3 m, about 2 m either way). The east face (the main front, pano 57) and the north face and west end (panos 11 and 24) are drawn from what they show; the window places along each wall are by rule (whole bays of about 4.3 m, every other row a third of a bay along). The court's two faces and the south end of the east wing, seen only above the trees (pano 23), are drawn with the same rule, and their base (ground and first storeys, which nothing shows) as plain brick with windows. The lengths of the base's stretches on the north face are read against the windows above, about one bay either way. The flat roof behind the parapet is not seen and is drawn plain. The sign on the entrance's pier and the name at the parapet are not drawn.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-187964910",
+    "also": [],
+    "title": "Shaw Building (逸夫楼), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        167.6,
+        -756.1
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -72,
+    53,
+    -1,
+    38,
+    -50,
+    69
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 24.6,
+    "z": 20.2,
+    "map": [
+      192.2,
+      -776.3
+    ],
+    "note": "the foot of the five steps of the main entrance, in the middle of the recess on the east face (pano 57). The model's y = 0 is the ground here. pack.py ground: the map's ground under the outline is 0.1 m below to 1.0 m above the door's, so the door stays at the entrance and FOOT is -1."
+  },
+  "estimated_card": "The court's faces and the south end, seen only in part, are drawn by the east face's rule, and their base as plain brick with windows; the roof is not seen."
+}
