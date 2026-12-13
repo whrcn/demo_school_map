@@ -1,0 +1,59 @@
+{
+  "name": "philosophy",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline (a ring of wings round a five-sided court) and every height is estimated from one Street View photo sphere, panorama 40 (2018), on the south-east front: four storeys counted, 3.9 m a storey and a ground storey of 4.5 m, the parapet at 17.4 m over the road; the tower on the east stub at 23 m, read against the front's top from the same sphere. The windows' sizes and spacing are read as parts of a storey and of the portal's width. No photograph shows the east wing's outer face, the north, north-west and south-west faces, the court's faces, the tower's north and west faces or any roof: they are drawn by the rule of the front (pairs of windows, the same storeys), the roofs flat. Panorama 39 shows the top of a tall dark block over trees from the north, which could not be placed; nothing is drawn for it.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "RELATION-2531766",
+    "also": [],
+    "title": "Department of Philosophy (哲学系), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        70,
+        -103.4
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -65,
+    57,
+    -5,
+    30,
+    -58,
+    63
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 21.5,
+    "z": -17.0,
+    "map": [
+      91.5,
+      -86.4
+    ],
+    "note": "an anchor point in the east wing, not the entrance. The entrance is the portal on the south-east front (the foot of its steps at about (27.4, 19.2)), and the model's y = 0 is the road's level there. The map's ground (SRTM) rises about 7 m from the front to the north-west corner (A5): with y = 0 at the steps' foot the north-west wing would be buried by 7 m. Here the map's ground is 2.9 m over the front's south end (A0) and 2.6 m over its east end (A1), so on the map the front stands under 3 m over the ground, and the north-west corner is covered by up to 4.4 m. FOOT is -3.5."
+  },
+  "estimated_card": "Only the south-east front, its portal and the tower beside it are seen in a photograph; the other faces and the court are drawn by the same rule, window places by rule."
+}
