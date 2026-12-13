@@ -1,0 +1,61 @@
+{
+  "name": "jingwen",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan. The plan is OpenStreetMap's outlines A and B, which are coarse: A is one polygon over the student centre and, most likely, a theatre beside it (恩玲剧场 by a report to the lead); the masses inside it are read from Street View photo spheres (2018): the ten-storey glass tower with its sloping dark band, the fan-roofed hall west of it, the dark grey wedge and framed cube east of it, all seen from the south, south-east and east. Every height is estimated from storeys counted and from angles in the photo spheres (parts/common.js). The block behind on the north (BACK), and every north and west face, no photograph shows near: they are drawn plainly, 10 m high, in the same dark grey stone, with slit windows placed by rule; that part of the outline may be a court or open ground. Window, pane and rib places are by rule. The tower's upper storeys may overhang the outline on the south (panorama 68); they are kept inside it.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-99814435",
+    "also": [
+      "WAY-1584012239"
+    ],
+    "title": "Jingwen Student Centre (敬文学生活动中心), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -47.5,
+        -407.1
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -97,
+    101,
+    -5,
+    56,
+    -78,
+    73
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 1.0,
+    "z": 33.5,
+    "map": [
+      -46.5,
+      -440.6
+    ],
+    "note": "the foot of the tower's main entrance, under its colonnade on the A4-A5 front (panorama 68). pack.py ground: the map's ground here is 14.1 m; under the outlines it is 3.0 m lower at the lowest (A1) and 1.3 m higher at the highest (A9), so no wall is buried by more than 2 m; FOOT -4.0. The model's y = 0 is the ground here."
+  },
+  "estimated_card": "The outline is coarse and may hold a theatre too; the masses in it are read from photos of the south and east. The north block and all north and west faces are unseen and drawn plainly."
+}
