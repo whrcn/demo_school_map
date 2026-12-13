@@ -1,0 +1,61 @@
+{
+  "name": "teaching-2",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's two outlines and every height is estimated from photographs: the brick box from 8.4 m to the parapet at 20.9 m above the door's ground and its three storeys of 3.55 m, read as angles from panorama 2 at 45 m, the deck at 4.2 m (half the pale base, two storeys counted), within about 1.5 m; the court's galleries take the same floors. The windows' places in the brick box are by rule (bays of 4 m holding recesses of the kinds the photographs show, mixed by hash), and the narrow windows of the pale storeys are at an even pitch. The south face (panoramas 2 and 4) and the east face (panorama 35) are seen near; the court, its galleries and the north wing's brick face on it, from its deck (panorama 73); the north face (panorama 45) and the west face (panorama 93) only far off over trees, and they are drawn by the same rules; the low block's walls on the wells, which no photograph shows, are drawn plainly. The bridge from Teaching Building 1 is not part of this unit and is not drawn; the names on the walls are not drawn.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "RELATION-2531861",
+    "also": [
+      "WAY-1518270556"
+    ],
+    "title": "Teaching Building 2 (公共教学楼二区), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        80.4,
+        -582.5
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -68,
+    68,
+    -3,
+    38,
+    -61,
+    61
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 6.9,
+    "z": 30.6,
+    "map": [
+      87.3,
+      -613.1
+    ],
+    "note": "the foot of the south face where the ground storey stands open behind piers, 1 m outside them. The main stair up to the deck, 22 m farther west, is lower on the map's ground (SRTM): with the door there the map would have covered the court by 3.1 m, so the door was moved east to where the ground is 1.5 m higher; pack.py ground here: 1.7 m below to 1.5 m above under the outline, FOOT -2.5. The model's y = 0 is the ground here."
+  },
+  "estimated_card": "The north and west faces, seen only far off over trees, are drawn after the south face, and the window places are by rule."
+}
