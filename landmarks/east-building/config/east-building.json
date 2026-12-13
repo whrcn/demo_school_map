@@ -1,0 +1,59 @@
+{
+  "name": "east-building",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building and every height is estimated from photographs. Three storeys are counted in Commons 168 and 101 and panorama 91; the eave (12.2 m) is read from Commons 168, whose scale comes from the 53 m west wall, and checked in panorama 91 (13.3 degrees up at about 45 m, its place fitted to the door's axis: the recorded place is about 20 m off). The lower ridges (18.6 m) and the middle roof's ridge (23.6 m) are read from Commons 168 and 101 and panorama 91, which agree within about a metre. Only the west front is seen (Commons 168, 101; panorama 91 at a slant); the north and south ends, the east face and the back of the roof are seen in no reference and follow the west front's rule: grey brick, three rows of windows in bays of 3.5 m, the same stone bands, lintels and sills. The middle roof is set over the door, as the photographs show, not over the outline's deeper middle block; at the back a small plain roof covers the rest of that block (estimated). The eaves' overhang, the windows' depth in the wall and the ridge ornaments' form (drawn as plain blocks) are estimated; the plaque on the porch is not drawn.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-88778615",
+    "also": [],
+    "title": "East Building (东大楼), Gulou campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -16678.4,
+        -6764.3
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -39,
+    41,
+    -3.6,
+    30,
+    -53,
+    53
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": -10.4,
+    "z": 0.98,
+    "map": [
+      -16688.8,
+      -6765.3
+    ],
+    "note": "the foot of the main entrance: the white porch in the middle of the west front (Commons 168, 101). pack.py ground: the map's ground under the outline's corners is +0.6 to -2.8 m against the door's, so the door is the entrance itself and FOOT is -3.5."
+  },
+  "estimated_card": "The east face, the ends and the back roofs, which no photograph shows, are drawn by the west front's rule; the ridge ornaments are plain blocks and the plaque is not drawn."
+}
