@@ -1,0 +1,59 @@
+{
+  "name": "pearl-buck",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building and every height is estimated from Wikimedia Commons photographs (no Street View panorama stands within 250 m): two storeys over a stone base, the floor 1.25 m over the ground at the porch's steps, the band between the storeys 3.9 m over the floor and the eaves 7.05 m over it, read by scale from the entrance front's door (taken as 2.1 m wide) in a photograph taken nearly square on; the roof's pitch (about 24 degrees) and its overhang read by eye; the chimneys' and dormers' sizes and places read by eye. The east front faces east: shown by the south end's shape in two photographs, against the outline. The north wall is seen in no photograph and is drawn with windows by the west front's rule; the west front's openings are placed from a photograph of 2011, before the restoration of 2012, and one of 2012 that shows them obliquely; the two dormers on the west slope are seen only in 2011. The porch, its steps and the two small doors' steps stand outside OpenStreetMap's outline.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-156050920",
+    "also": [],
+    "title": "Former Residence of Pearl S. Buck (赛珍珠故居), Gulou campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -16989.2,
+        -6928.3
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -32,
+    32,
+    -1,
+    27,
+    -34,
+    35
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 9.95,
+    "z": -0.94,
+    "map": [
+      -16979.25,
+      -6927.36
+    ],
+    "note": "the foot of the main entrance's steps, before the porch in the middle of the east front (Commons 5, 6, 131). The model's y = 0 is the ground here. pack.py ground: the map's ground here 26.3 m; under the outline's points 0.0 to 0.7 m below it, so the door is not moved; FOOT -1.5."
+  },
+  "estimated_card": "The north wall, which no photograph shows, is drawn with windows by the west front's rule; the roof's pitch and the two west dormers, seen only in 2011, are estimated."
+}
