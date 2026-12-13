@@ -1,0 +1,28 @@
+{
+ "note": "Where the landmark stands on the campus map. Written by hand from the config's frame, door and building, by the rules of landmarks/pipeline/tools/data/place.py, which was not run: it fits a frame in NZTM and needs the LiDAR's ground at the door, and Nanjing has neither (the model's frame is the map's own, about the building's centre).",
+ "site": true,
+ "school": "nju",
+ "building": "WAY-88779169",
+ "also": [],
+ "centre": [
+  -16821,
+  -6963.1
+ ],
+ "bearing": {
+  "x": 90,
+  "z": 180
+ },
+ "rotationY": 0,
+ "scale": 1,
+ "door": {
+  "model": [
+   0.41,
+   7.81
+  ],
+  "map": [
+   -16820.6,
+   -6970.9
+  ]
+ },
+ "estimated": "No photograph shows the north or east sides or the low back block: they are drawn plainly by the front's rules. The blue tiles and the yellow walls are drawn paler than the real ones."
+}
