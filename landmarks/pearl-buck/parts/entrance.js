@@ -6,7 +6,7 @@
 import { Boxes } from "../../kit/plan.js";
 import { BALC, BEAM_TOP, COL_R, COL_TOP, DEPTH, DOOR_S, FLOOR, FOOT, LEN, P1, PD, PORCH_D, PORCH_W, cylinder } from "./common.js";
 
-const STONE = "smooth", BASE = "ashlar", BRICK = "brickGrey";
+const STONE = "smooth", BASE = "stoneGreyBuff", BRICK = "brickGreyLight";
 /** The steps: eight risers from the ground at the door to the porch's floor, 0.3 m treads (5, 6). */
 const RISERS = 8, TREAD = 0.3;
 

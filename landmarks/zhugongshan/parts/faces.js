@@ -8,7 +8,7 @@ import { CORE, COURT, ENTRY, FLOORS, FOOT, GRILLE, HEAD, NARROW, NORTH, OPEN, OU
 
 /** The wall's colour: a warm grey-brown in panorama 71 (lit), darker grey in panorama 24 (in shade): Xianlin's
  * warm mid-grey, the nearest of the kit's colours. */
-export const WALL = "concrete";
+export const WALL = "renderTaupe";
 
 const same = (w, v) => Math.hypot(w.p[0] - v.p[0], w.p[1] - v.p[1]) < 0.01;
 

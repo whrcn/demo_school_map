@@ -5,7 +5,7 @@
 // courtyard and a dark roof in squares (93). None of their faces is seen well enough to draw it otherwise.
 import { NORTH, NW, PENT, SOUTH, WEST, SW, OLD_STOREY, A6, W1, FOOT, Boxes, box, facesOf, fbox, openWall, xz } from "./common.js";
 
-const WALLM = "renderBeige", GREEN = "roofGreen", ROOFM = "roofDark", GLASS = "glass", FRAME = "paint";
+const WALLM = "renderBeige", GREEN = "roofJade", ROOFM = "roofDark", GLASS = "glass", FRAME = "paint";
 const WALL = -0.4;
 
 /** A solid of eight corners [u, d, y] on a face, bottom four then top four, each four going round the same way:

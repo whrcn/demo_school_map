@@ -129,4 +129,4 @@ export function insetBy(plan, d) {
 }
 
 /** The pale wall's material. */
-export const WALL_MAT = "renderGrey"; // the nearest the kit has to the pale warm grey tiles
+export const WALL_MAT = "tileWarmGrey"; // the pale warm grey tiles

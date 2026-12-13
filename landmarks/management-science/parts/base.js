@@ -5,7 +5,7 @@
 // windows a storey under each of the tower's bays and a wide one under its middle strip.
 import { Boxes, A, B, BASE_TOP, END, FL, FOOT, LONG, MID, TOWER, box, fbox } from "./common.js";
 
-const STONE = "grey", GLASS = "glass";
+const STONE = "granite", GLASS = "glass";
 /** The base's faces, (u along, d out) to (a, b), as the tower's (common.js, FACES), on the outline. */
 const PF = {
   south: { len: 2 * A, ab: (u, d) => [-A + u, B + d] },

@@ -13,7 +13,7 @@ export function entrance(b) {
   F(-0.32, -0.22, MID - 0.05, MID + 0.05, y0, 2.6);
   F(-0.32, -0.22, b0, b1, 2.6, 2.72); F(-0.32, -0.22, b0, b1, y1 - 0.12, y1);
   // two low steps before it
-  box(x, "grey", A - 0.1, A + 1.35, b0 - 0.6, b1 + 0.6, -0.4, -0.15);
-  box(x, "grey", A - 0.1, A + 0.7, b0 - 0.6, b1 + 0.6, -0.4, 0.0);
+  box(x, "granite", A - 0.1, A + 1.35, b0 - 0.6, b1 + 0.6, -0.4, -0.15);
+  box(x, "granite", A - 0.1, A + 0.7, b0 - 0.6, b1 + 0.6, -0.4, 0.0);
   x.flush(b);
 }

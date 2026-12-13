@@ -116,9 +116,9 @@ export const BACK_EAVE = 3.9, BACK_RISE = 1.5;
  * the gabled block's apex seen 4 m nearer; its cornice about 55 px under it there, at about 40 px a metre. */
 export const TOWER_TOP = A_APEX + 0.4, TOWER_RISE = 0.8;
 /** The walls' render: a pale butter yellow in every photograph. The kit's nearest (see the report). */
-export const RENDER = "renderBeige";
+export const RENDER = "renderButter";
 /** The glazed tiles of every roof: a deep cobalt blue in every photograph; the kit's nearest is a grey blue. */
-export const TILES = "steelBlue";
+export const TILES = "roofBlue";
 /** Wall thickness and the windows' depth in it. */
 export const SKIN = 0.35, REVEAL = 0.16;
 

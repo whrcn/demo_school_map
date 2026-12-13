@@ -39,7 +39,7 @@ CC BY-SA 3.0, taken on one walk with 064, 065 and 067), and facts from the unive
 
 ## Colours (the kit's)
 `brickGrey` walls; `claddingPale` plinth, band, cornice, door surround and steps; `paintRed` columns, frames and
-door; `frameRed` the 歇山 gables; `steelBlue` the painted beams and brackets (the nearest to their blue-green);
+door; `frameRed` the 歇山 gables; `paintTeal` the painted beams and brackets (blue-green);
 `roofDark` tiles; `screenBlack` ridges and ornaments; `glass`.
 
 ## Light

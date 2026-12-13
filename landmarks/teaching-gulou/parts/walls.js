@@ -5,7 +5,7 @@
 import { Boxes } from "../../kit/plan.js";
 import { BAND, BASE_W, BASEWIN, FLOOR, FOOT, PLINTH, ROWS, SKIN, TOP, WALLS, WIN_W, pieces, reach, runs } from "./common.js";
 
-const BRICK = "brickTaupe", BASE = "renderGrey", PALE = "claddingPale";
+const BRICK = "brickGreyWarm", BASE = "renderGrey", PALE = "claddingPale";
 /** How far the base, its band, the band over the top row and the coping stand out of the brick. */
 const BASE_OUT = 0.06, CAP_OUT = 0.1, BAND_OUT = 0.05, COPE_OUT = 0.07;
 

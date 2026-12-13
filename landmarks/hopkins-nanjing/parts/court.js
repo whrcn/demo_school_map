@@ -7,7 +7,7 @@
 import { Boxes, FL, LFL, LINK, LOW, LOW_PARAPET, TOWER, FOOT, box, facesOf, fbox, openWall, xz } from "./common.js";
 import { frameOf } from "../../kit/plan.js";
 
-const RED = "frameRed", PALE = "claddingPale", CURTAIN = "glassGreen", FRAME = "paint", GLASS = "glass", CLEAR = "glassPale";
+const RED = "terracotta", PALE = "claddingPale", CURTAIN = "glassGreen", FRAME = "paint", GLASS = "glass", CLEAR = "glassPale";
 
 /** The atrium's glass in the west face's opening (tower.js), standing 0.5 m out of the wall: mullions every 2.2 m,
  * a bar at each floor, a white head. */

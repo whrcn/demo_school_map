@@ -5,7 +5,7 @@
 // roof's south band follow the north face's rule.
 import { Boxes, CORE, CROWN, EAVES, FACES, R, ROOF, box, fbar, fbox, xz } from "./common.js";
 
-const PALE = "claddingPale", GLASS = "glass", WHITE = "paint", ROOFM = "steelBlue", RAIL = "screenGrey";
+const PALE = "claddingPale", GLASS = "glass", WHITE = "paint", ROOFM = "roofTeal", RAIL = "screenGrey";
 const LOG = 3.3; // the open corners' size
 
 /** A face of four points [a, y, b], turned so that it faces `out` ([da, dy, db]). */

@@ -6,7 +6,7 @@
 import { Boxes, pitchedRoof } from "../../kit/plan.js";
 import { DEPTH, DOOR_S, EAVE, FOOT, LEN, OVER, P0, P1, PD, PITCH, WALLS, faceOf, pieces, plateOn, reach } from "./common.js";
 
-const ROOF = "roofPale", SOFFIT = "paint", GUTTER = "screenSilver", BRICK = "brickGrey", CAP = "smooth", RED = "paintRed", GLASS = "glass";
+const ROOF = "roofPale", SOFFIT = "paint", GUTTER = "screenSilver", BRICK = "brickGreyLight", CAP = "smooth", RED = "paintRed", GLASS = "glass";
 /** The roof's edge stands over the gutter's line, a little above the soffit. */
 const EDGE = OVER + 0.04, Y = EAVE + 0.05, TAN = Math.tan(PITCH);
 /** The roof's height over the main block at (u, w): the lowest of its four slopes. */

@@ -5,7 +5,7 @@
 // (50, at the right). Its west end, over the old south range, is not seen: plain stone.
 import { Boxes, LFL, LOW, LOW_PARAPET, STONE, TERRACE, FOOT, box, facesOf, fbox, openWall } from "./common.js";
 
-const PALE = "claddingPale", CURTAIN = "glassGreen", FRAME = "paint", DECK = "frameRed", ROOFM = "roofPale";
+const PALE = "claddingPale", CURTAIN = "glassGreen", FRAME = "paint", DECK = "terracotta", ROOFM = "roofPale";
 const WALL = -0.45;
 
 /** Glass in thin mullions from u0 to u1 over storeys 1 to 5, a pale stone spandrel at each floor; the pale wall

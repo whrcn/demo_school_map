@@ -362,6 +362,23 @@ export function makeMaterials(quality = "high", textures = makeTextures(quality)
     paintRed: painted(0x8c2f27, 0.6, space),
     stoneWarm: painted(0xb9ad9a, 0.75, space),
     renderBeige: painted(0xd8cdb8, 0.7, space),
+    // more of Nanjing University's colours, each asked for by the building named (its photographs): the paint's
+    // shader, the pale roof's for the roofs, and the brick's for two lighter grey bricks of the Gulou campus
+    renderButter: painted(0xe8dca8, 0.7, space),        // He Yingqin's residence: its pale yellow render,
+    roofBlue: roofPale(0x2b3f8c, space),                //   its blue glazed tiles
+    frameGreen: painted(0x2e5546, 0.6, space),          //   and its dark green window frames
+    renderLemon: painted(0xe8cf4a, 0.7, space),         // Zhongshan Building: its yellow render
+    paintTeal: painted(0x2e5a55, 0.6, space),           // the History Museum: the painted beams under its eaves
+    roofTeal: roofPale(0x5b7c8c, space),                // the Mong Man Wai Building: its blue-green hipped roof
+    roofJade: roofPale(0x5f8a64, space),                // the Hopkins-Nanjing Center: its green glazed tiles
+    terracotta: painted(0xb4583a, 0.7, space),          //   and its orange-red tile cladding
+    granite: painted(0x6f6a68, 0.7, space),             // the Management Science Building: its dark grey granite base
+    stoneGreyBuff: painted(0xa8a493, 0.8, space),       // Pearl Buck's house: its rough grey stone base
+    tileWarmGrey: painted(0xb8b0a4, 0.7, space),        // Xianlin's hospital: its pale warm grey wall tiles
+    renderTaupe: painted(0x7d6e64, 0.75, space),        // the Zhu Gongshan Building: its smooth grey-brown walls
+    timberDark: painted(0x3a2a22, 0.7, space),          // the School of History's gate: its very dark brown timber
+    brickGreyWarm: brick(space, { lo: "0.23, 0.21, 0.18", hi: "0.31, 0.285, 0.245", key: "brick-grey-warm-v1" }),   // the Gulou Teaching Building
+    brickGreyLight: brick(space, { lo: "0.28, 0.29, 0.275", hi: "0.36, 0.37, 0.35", key: "brick-grey-light-v1" }),   // Pearl Buck's house
   };
   return m;
 }

@@ -9,7 +9,7 @@ import {
   COL, CORNICE, DEPTH, EAVE, FOOT, FRIEZE, OVER, PLINTH, RIDGE, ROOF_T, SB, UF, WALLS, WING_CORNICE, WING_TOP, cylinder, plate, slope,
 } from "./common.js";
 
-const WALL = "claddingYellow", WHITE = "paint", BASE = "screenGrey", GLASS = "glass";
+const WALL = "renderLemon", WHITE = "paint", BASE = "screenGrey", GLASS = "glass";
 const MID = UF / 2;
 /** The roof's top line over u (the front block's two slopes). */
 const roofAt = (u) => RIDGE - (Math.abs(u - MID) * (RIDGE - EAVE)) / (MID + OVER);

@@ -4,7 +4,7 @@
 import { Boxes } from "../../kit/plan.js";
 import { DEPTH, FOOT, FRIEZE, OPENINGS, PLINTH, PORCH, SB, SKIN, TOPS, WALLS } from "./common.js";
 
-const WALL = "claddingYellow", BASE = "screenGrey";
+const WALL = "renderLemon", BASE = "screenGrey";
 
 /** A wall cut into bands at the openings' sills and heads; in each band, the piers between the openings that
  * cross it: [{ a, b, y0, y1 }]. (Bands, not upright strips: the seams then run along the sills and heads.) */

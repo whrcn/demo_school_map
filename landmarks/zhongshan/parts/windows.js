@@ -5,7 +5,7 @@
 import { Boxes } from "../../kit/plan.js";
 import { OPENINGS, REVEAL, WALLS } from "./common.js";
 
-const FRAME = "paint", GLASS = "glass", SILL = "claddingYellow", GRILLE = "iron", DARK = "void";
+const FRAME = "paint", GLASS = "glass", SILL = "renderLemon", GRILLE = "iron", DARK = "void";
 
 export function windows(b) {
   const bx = new Boxes();

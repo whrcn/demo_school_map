@@ -35,6 +35,6 @@ Wikimedia Commons photograph shows it. Panoramas 64, 13, 21, 37 and 43 were cut 
   front's rule in the same materials.
 
 ## Colours (the kit's nearest)
-- Wall: `renderGrey` (the tiles are a little warmer: about #b8b0a4). Panels: `brickTaupe`. Coping, reveals, canopy
+- Wall: `tileWarmGrey` (pale warm grey tiles, about #b8b0a4). Panels: `brickTaupe`. Coping, reveals, canopy
   fascia: `screenGrey`. Frames: `iron`. Glass: `glass`. Columns, canopy soffit, platform, steps
   and ramp: `claddingPale`. Rail: `screenSilver`. Roofs: `roofGrey`.

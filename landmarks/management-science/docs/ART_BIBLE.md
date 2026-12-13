@@ -36,7 +36,7 @@ seen from the south-east as a dark sloping band (161). Smaller dark caps stand o
 (160). The roofs themselves are not seen: drawn flat in mid grey.
 
 ## Materials (the kit's)
-White tiles `paint`; granite `grey`; crown and caps `roofDark`, their joints and the window frames and rails
+White tiles `paint`; granite `granite`; crown and caps `roofDark`, their joints and the window frames and rails
 `screenSilver`; louvres `screenBlack` before `iron`; glass `glass`; roofs `roofGrey`.
 
 ## Light

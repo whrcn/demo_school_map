@@ -13,7 +13,7 @@ import {
   STAIR_BAND, STAIR_W,
 } from "./common.js";
 
-const BRICK = "brickTaupe", BASE = "renderGrey", PALE = "claddingPale", FRAME = "screenGrey", GLASS = "glass";
+const BRICK = "brickGreyWarm", BASE = "renderGrey", PALE = "claddingPale", FRAME = "screenGrey", GLASS = "glass";
 const M0 = BAY_C - MID_W / 2, M1 = BAY_C + MID_W / 2, A0 = B0 + ATTIC_IN, A1 = B1 - ATTIC_IN;
 
 /** A flat shape of points (u, y), with holes, raised from w0 to w1 (its front faces -w). */

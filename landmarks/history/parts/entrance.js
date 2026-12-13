@@ -1,7 +1,7 @@
 // The main entrance, before the front's middle (panorama 84; 歷史學院 in gold on its board, not drawn): a gate of the
 // old kind on a pale stone platform four steps over the forecourt. Pale granite piers, tapering a little, stand in
-// three pairs; dark red posts on them carry a beam, the board and a row of brackets of dark brown timber (drawn in the
-// kit's near-black screenBlack, the nearest it has) under a lower roof of grey tiles; behind and over it an upper tier
+// three pairs; dark red posts on them carry a beam, the board and a row of brackets of dark brown timber (the kit's
+// timberDark) under a lower roof of grey tiles; behind and over it an upper tier
 // of the same dark timber (a second board, not drawn) under an upper roof, hipped, against the wall. Behind the posts
 // the glazed wall of the ground storey (walls.js).
 import { Boxes, pitchedRoof } from "../../kit/plan.js";
@@ -46,14 +46,14 @@ export function entrance(b) {
   }
   // the beam on the front posts, a beam on the back ones, the board, the brackets' row under the lower roof
   const fp = G.piers[0], dF = (fp[2] + fp[3]) / 2;
-  add("screenBlack", -fp[1] - 0.3, fp[1] + 0.3, dF - 0.28, dF + 0.28, G.beam[0], G.beam[1]);
-  add("screenBlack", -G.board[0], G.board[0], dF + 0.25, dF + 0.42, G.board[1] - 0.02, G.board[2]);
-  add("screenBlack", -fp[1] - 0.5, fp[1] + 0.5, G.lower.d + 0.1, dF + 0.5, G.brackets[0], G.brackets[1] - 0.03);
+  add("timberDark", -fp[1] - 0.3, fp[1] + 0.3, dF - 0.28, dF + 0.28, G.beam[0], G.beam[1]);
+  add("timberDark", -G.board[0], G.board[0], dF + 0.25, dF + 0.42, G.board[1] - 0.02, G.board[2]);
+  add("timberDark", -fp[1] - 0.5, fp[1] + 0.5, G.lower.d + 0.1, dF + 0.5, G.brackets[0], G.brackets[1] - 0.03);
   const bp = G.piers[2], dB = (bp[2] + bp[3]) / 2;
-  add("screenBlack", -bp[1] - 0.2, bp[1] + 0.2, dB - 0.22, dB + 0.22, G.beam[0] + 0.1, G.beam[1] + 0.1);
+  add("timberDark", -bp[1] - 0.2, bp[1] + 0.2, dB - 0.22, dB + 0.22, G.beam[0] + 0.1, G.beam[1] + 0.1);
   // the lower roof: a pent of grey tiles round the front and the ends, hipped, over a timber soffit
   const L = G.lower;
-  add("screenBlack", -L.half, L.half, L.d - 0.1, L.front, L.eave - 0.15, L.eave);
+  add("timberDark", -L.half, L.half, L.d - 0.1, L.front, L.eave - 0.15, L.eave);
   const fl = P(-L.half, L.front, L.eave), fr = P(L.half, L.front, L.eave);
   const bl = P(-L.back, L.d, L.top), br = P(L.back, L.d, L.top);
   const el = P(-L.half, L.d, L.eave), er = P(L.half, L.d, L.eave);
@@ -62,8 +62,8 @@ export function entrance(b) {
   x.tri("roofDark", fr, er, br);
   // the upper tier: a frieze of dark timber against the wall, the upper roof over it
   const T = G.tier, U = G.upper;
-  add("screenBlack", -T.half, T.half, T.d[0], T.d[1], T.y[0], T.y[1]);
-  add("screenBlack", -U.half, U.half, T.d[1] - 0.1, U.d[1], U.eave - 0.15, U.eave);
+  add("timberDark", -T.half, T.half, T.d[0], T.d[1], T.y[0], T.y[1]);
+  add("timberDark", -U.half, U.half, T.d[1] - 0.1, U.d[1], U.eave - 0.15, U.eave);
   pitchedRoof(x, "roofDark", [P(-U.half, U.d[1], 0), P(U.half, U.d[1], 0), P(U.half, U.d[0], 0), P(-U.half, U.d[0], 0)].map((q) => [q[0], q[2]]), U.eave, U.rise, { hip: 1 });
   x.flush(b);
 }

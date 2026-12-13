@@ -5,7 +5,7 @@
 import { Boxes } from "../../kit/plan.js";
 import { BAND, EAVE, FOOT, PLINTH, SKIN, WALLS, pieces, reach } from "./common.js";
 
-const BRICK = "brickGrey", STONE = "ashlar";
+const BRICK = "brickGreyLight", STONE = "stoneGreyBuff";
 /** How far the base, the band, the arches and the sills stand out of the brick. */
 const BASE_OUT = 0.06, BAND_OUT = 0.05, ARCH_OUT = 0.03, SILL_OUT = 0.07;
 

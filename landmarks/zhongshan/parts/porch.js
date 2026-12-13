@@ -5,7 +5,7 @@
 import { Boxes } from "../../kit/plan.js";
 import { FLOOR, FOOT, EAST, PORCH, cylinder, plate, plateU } from "./common.js";
 
-const WALL = "claddingYellow", STONE = "stoneWarm";
+const WALL = "renderLemon", STONE = "stoneWarm";
 
 /** The outline (along, y) of a beam from a to b over two columns at a + c and b - c, with an arch under it. */
 function arched(a, bb, c, spring, rise, top) {

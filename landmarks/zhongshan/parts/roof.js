@@ -6,7 +6,7 @@ import {
   DEPTH, DORMER, EAVE, EAST, OVER, RIDGE, ROOF_T, SB, UF, WING_CORNICE, WING_EAVE, WING_RISE, plate, slope,
 } from "./common.js";
 
-const ROOF = "roofTile", SOFFIT = "roofGrey", WALL = "claddingYellow";
+const ROOF = "roofTile", SOFFIT = "roofGrey", WALL = "renderLemon";
 
 export function roof(b) {
   const MID = UF / 2, K = (RIDGE - EAVE) / (MID + OVER);

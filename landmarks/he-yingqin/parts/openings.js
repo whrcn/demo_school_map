@@ -4,7 +4,7 @@
 import { Boxes } from "../../kit/plan.js";
 import { FACES, REVEAL, ROUND, isArched, openingShape, plateOn, springOf } from "./common.js";
 
-const FRAME = "screenBlack", GLASS = "glass", SILL = "renderGrey", DOOR = "iron", DARK = "void";
+const FRAME = "frameGreen", GLASS = "glass", SILL = "renderGrey", DOOR = "iron", DARK = "void";
 const F0 = -REVEAL - 0.04, F1 = -REVEAL, G0 = -REVEAL - 0.06, G1 = -REVEAL + 0.02, B0 = -REVEAL + 0.005, B1 = -REVEAL + 0.04;
 
 export function openings(b) {

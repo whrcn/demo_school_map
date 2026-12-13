@@ -44,6 +44,6 @@ range's courtyard face has bay windows under green tiles. Flat dark roofs; the l
 squares with pale lines, an arcade on the courtyard.
 
 ## Colours
-Terracotta red-brown (`frameRed`), pale stone (`claddingPale`), cream walls (`renderBeige`), green tiles
-(`roofGreen`, lighter than the real darker green), glass (`glassGreen`, `glass`, `glassPale` for the atrium), white
+Terracotta red-brown (`terracotta`), pale stone (`claddingPale`), cream walls (`renderBeige`), green tiles
+(`roofJade`), glass (`glassGreen`, `glass`, `glassPale` for the atrium), white
 frames (`paint`), dark louvres and mullions (`iron`), flat roofs (`roofPale`, `roofDark`).

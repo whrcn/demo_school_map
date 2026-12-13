@@ -7,7 +7,7 @@ import {
   Boxes, FL, PARAPET, ROOF, LOW, TOWER, GLASSC, FOOT, box, facesOf, fbox, openWall, pane,
 } from "./common.js";
 
-const RED = "frameRed", STONE = "claddingPale", GLASS = "glass", CURTAIN = "glassGreen", FRAME = "paint", DARK = "iron";
+const RED = "terracotta", STONE = "claddingPale", GLASS = "glass", CURTAIN = "glassGreen", FRAME = "paint", DARK = "iron";
 /** Depths out of a face: the red wall's pieces from WALL to 0, the window glass at PANE, the solid behind. */
 const WALL = -0.5, PANE = [-0.36, -0.28];
 const F = facesOf(TOWER);

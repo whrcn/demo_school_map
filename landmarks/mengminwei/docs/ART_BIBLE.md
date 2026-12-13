@@ -42,8 +42,8 @@ and aerials, not drawn).
 
 ## Materials
 Pale walls `claddingPale`; bands `renderGrey`; glass `glass`; window bars and lattice `paint`; mullions and
-spandrels in the strips `screenGrey`; the sloping band over the tall openings `glassGreen`; the roof `steelBlue`
-(the kit's nearest: the photograph's roof is a darker blue-green teal).
+spandrels in the strips `screenGrey`; the sloping band over the tall openings `glassGreen`; the roof `roofTeal`
+(the photograph's roof is a blue-green teal).
 
 ## Not seen
 The lower six storeys of every face, the east and south faces, the south part's walls, the entrance (none is

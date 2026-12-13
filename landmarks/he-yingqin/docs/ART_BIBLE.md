@@ -37,10 +37,10 @@ under the lean-to. Behind its roof, the main block's west wall with two square w
 small blocks. North of it the gabled block's end: blank but for one narrow window high in the gable.
 
 ## Materials and colour
-- Walls: a pale butter-yellow render with a faint trowelled pattern (drawn in `renderBeige`, which is greyer).
-- Roofs, the tower's finial: deep cobalt-blue glazed tiles with round ends along the eaves (drawn in
-  `steelBlue`, paler; the round ends are not drawn).
-- Window and door frames, the doors, the lattices: a dark green (drawn near-black, `screenBlack`, `iron`).
+- Walls: a pale butter-yellow render with a faint trowelled pattern (`renderButter`).
+- Roofs, the tower's finial: deep cobalt-blue glazed tiles with round ends along the eaves (`roofBlue`;
+  the round ends are not drawn).
+- Window and door frames, the doors, the lattices: a dark green (the frames `frameGreen`; the doors near-black, `iron`).
 - Sills, steps, the parapet's coping, the piers' bases: grey stone and cement (`renderGrey`).
 - The door's band: grey brick (`brickGrey`). The plaque: bronze (`claddingYellow`, without its words).
 

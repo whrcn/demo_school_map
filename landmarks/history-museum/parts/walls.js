@@ -9,7 +9,7 @@ import {
 } from "./common.js";
 import { LOWER, UPPER } from "./layout.js";
 
-const BRICK = "brickGrey", STONE = "claddingPale", BASE = "claddingPale", RED = "paintRed", PAINT = "steelBlue";
+const BRICK = "brickGrey", STONE = "claddingPale", BASE = "claddingPale", RED = "paintRed", PAINT = "paintTeal";
 
 /** Brick from y0 to y1 along the whole wall (0..l), with the openings [{ s0, s1, y0, y1 }] left out. */
 function pierced(add, l, y0, y1, holes) {

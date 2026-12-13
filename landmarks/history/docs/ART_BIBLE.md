@@ -46,8 +46,8 @@ The east and west faces, the wings' ends at the court's opening, the court's fac
 Piers and plain ends `brickTaupe` (the photographs show a mid grey, lighter than it renders); bands, sills, heads and
 the top storey's grey `grey`; red bands, red piers and red walls `frameRed`; grilles `screenBlack`; glass `glass`,
 frames `iron`; eave's fascia, gate's platform, steps and piers `claddingPale`; roof `roofGrey`; the gate's tiles
-`roofDark`; its posts `paintRed`; its beams, board, brackets and upper tier `screenBlack` (the photograph's timber is
-a very dark brown; the kit has no such colour).
+`roofDark`; its posts `paintRed`; its beams, board, brackets and upper tier `timberDark` (the photograph's timber is
+a very dark brown).
 
 ## Light
 Late morning, a sun in the south-south-east, as the config's light: not fitted to a photograph (the photographs are

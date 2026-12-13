@@ -29,8 +29,7 @@ reached by a door from the upper floor. In 109, before the painting, the columns
 white.
 
 ## Materials and colour
-- Walls, columns, cornices, balustrade: a strong lemon yellow paint on render (`claddingYellow`, which is more
-  ochre and darker than the photographs; see the report).
+- Walls, columns, cornices, balustrade: a strong lemon yellow paint on render (`renderLemon`).
 - The plinth: a dark slate grey in 2012-11 (`screenGrey`); pale grey in 109.
 - Windows: white frames with a middle bar and a transom near the head; dark iron grilles with scrolls in front of
   every window, the scrolls bulging out at their feet (drawn as plain bars).
