@@ -98,29 +98,39 @@ second route (a port of their own) and this work follows it.
   read, show the port's page and the Xianlin campus in 3D with its building names. Checked on a
   desktop viewport only; not on a phone.
 
-### In progress: Du Xia Library drawn in detail (started 2026-12-13)
+### In progress: the buildings drawn in detail (started 2026-12-13)
 
-The person put the timetable off and asked for the detailed 3D drawing of the buildings first
-(`landmark-from-code`), starting with 杜厦图书馆. It is `landmarks/duxia-library/`; read its
-`docs/CONTRACT.md` and `docs/ART_BIBLE.md` first.
+The person put the timetable off and asked for as many buildings as possible drawn in detail from
+code (`landmark-from-code`), pushed and shown on the public map. Each is `landmarks/<name>/`; its
+`docs/CONTRACT.md` and `docs/ART_BIBLE.md` say what was drawn and from what.
 
-- **Done, round 0 (2026-12-13):** the rough model, the first landmark with `"school": "nju"`: three
-  blocks to OpenStreetMap's outline, about 24 m high, stone faces with slit windows, fin walls,
-  three glass links, the grand steps and the court. 41,336 triangles, 10 draw calls. Evidence:
-  the viewer's screenshots from the south, west, east and above, opened and read beside the
-  references: the massing and each face's kind match; `npm run typecheck` and `npm test` (762)
-  pass. `"site": false`: the map does not draw it yet.
-- **Next:** (1) the words: a card and an About paragraph for a landmark that is not measured,
-  in `src/schools/nju/locales/en.json`, in place of "measured by LiDAR" and the LINZ credit; make
-  the test "the site finds every landmark whose placement says site: true" (`tests/landmarks.test.ts`)
-  compare by school; then `"site": true` in the config and `placement.json`, a look at it on the
-  local map from above and from a walker's height, and the person's yes before it is pushed.
-  (2) Round 1: the list at the end of `docs/ART_BIBLE.md`. (3) The next buildings by the number of
-  references within 150 m: 基础实验楼 80, 化学化工学院 53, 大气科学学院 45, 生命科学学院 45,
-  公共教学楼一区 30.
+- **Done, Xianlin (2026-12-13): 24 buildings on the site** (`"site": true`, each pushed in a commit
+  of its own, each deploy green): `duxia-library`, `yifu-xianlin`, `teaching-1`, `teaching-2`,
+  `environment`, `lab-building`, `canteen-456`, `canteen-89`, `zuodijiang`, `international`,
+  `atmospheric`, `chemistry`, `life-sciences`, `jingwen`, `liberal-arts`, `panzhonglai`,
+  `kuangyaming`, `zhugongshan`, `hospital-xianlin`, `social`, `kunshan`, `philosophy`, `qiaoyu`,
+  `history`. Evidence for each: the faces check, `npm run typecheck` and `npm test` (762) pass, and
+  the viewer's front view and the local map with the building's card were opened and read before
+  the commit. The public pages themselves were not opened.
+- **Not drawn: `information-management`** (信息管理学院). No photograph shows any of its faces, so
+  it stays a block. A photograph from the road east of it or from the court it shares with
+  匡亚明学院 would be needed.
+- **None is measured.** Nanjing has no LiDAR anyone can open. The plan is OpenStreetMap's outline,
+  the heights are estimated from photographs (storeys counted, a usual storey height where the
+  angles read from two photo spheres disagree), and each card says so, with one sentence of the
+  landmark's own on what no photograph shows.
+- **Known to be wrong or unsettled:** OpenStreetMap's outline of 敬文学生活动中心 is coarse (someone
+  who knows the campus said so; 恩玲剧场 stands beside or in it, and which of the model's masses it
+  is, is not settled). `kuangyaming` is identified by its position only. `kunshan` rests on one far
+  view of its west front. Colours the kit lacks stand in for: a mid-grey brick, a muted red brick,
+  an orange brick, a warm grey tile (the agents' reports name them with hex values; none is added).
+- **Next:** the Gulou units, one at a time (`north-building` and `east-building` are half done and
+  untracked; the others are untracked starts: an outline raised to a block). Untracked folders
+  under `landmarks/` are not finished: commit one only when it is.
 - **References** are outside the repository, in `../nju-refs/` (97 photo spheres from Street View,
-  90 Commons photographs; `library/` holds the views cut toward this building; `tools/` the
-  scripts: `gcj.py`, `sv_fix_gcj.py`, `sv_cut.py`, `sv_angle.py`). Nothing of it is committed. The
+  90 Commons photographs; `BRIEF.md` is what an agent is given; `packs/<name>/` holds each unit's
+  outline, the panoramas near it and its cuts; `tools/`: `units.json`, `pack.py`, `sv_cut.py`,
+  `sv_angle.py`, `lm.mjs`, `map.mjs`, `gcj.py`, `sv_fix_gcj.py`). Nothing of it is committed. The
   person stopped the downloads on 2026-12-13: fetch no more without being asked.
 
 ### Next step
@@ -184,6 +194,30 @@ which still name Auckland's places and which the workflow does not run.
 - **Du Xia Library has five storeys of 4.8 m, not OpenStreetMap's four levels.** Counted on the
   west and east faces; the parapets stand about 24 m above the plaza by the angles in four
   panoramas. The map's block keeps OpenStreetMap's 18 m until the landmark stands in its place.
+- **One agent draws one building, one at a time, on Opus.** Fourteen agents started together on
+  the lead's own model used up the person's usage before any had finished; the person then set the
+  rule. A building costs about 180,000 to 320,000 tokens and 13 to 27 minutes. The lead gives the
+  agent `../nju-refs/BRIEF.md` and the unit's pack, then checks (faces test, typecheck, tests, a
+  look in the viewer and on the local map), sets `"site": true`, commits that one folder and pushes.
+- **A landmark's card carries one sentence of its own** (`estimated` in `placement.json`, at most
+  200 characters) after the school's words "Drawn in detail from code. Not measured…", and it no
+  longer gives the block's height: that figure is the map's rule of thumb (10 m where OpenStreetMap
+  gives none), which contradicted a model of four or five storeys (`BuildingView.tsx`).
+- **Walls are built along the outline's own lines with `landmarks/kit/plan.js`** (`prism`,
+  `wallsOf`, `frameOf`, `inset`, `curve`, `Boxes`, `pitchedRoof`), and the kit's materials gained
+  the colours of this school's buildings (`brickTaupe`, `brickGrey`, `brickDark`, `roofDark` and
+  others), each new roof, pane or opening with its part in `LIGHT_ROLE`. A model is tested alone
+  with `LANDMARK=<name>`; the test that the site finds every landmark compares by school.
+- **Where OpenStreetMap's outline is coarse, the real masses are drawn inside it**, each to its own
+  height, and open ground is left undrawn. What the building has outside the outline (a bridge to
+  a neighbour, a low link across a court) is reported in its `docs/` and not drawn.
+- **On the hill, `door` may be an anchor and not the entrance.** The site stands a model's y = 0 on
+  the map's ground at `door`, and that ground (SRTM) rises up to 10 m under one building of the
+  humanities group where the photographs show level courts. Standing the model at its entrance
+  buried the far end by 7 to 10 m; standing it at the high end left the front 8 m in the air. For
+  `social`, `philosophy`, `qiaoyu` and `history` the anchor is between: the main front at most
+  about 3 m over the map's ground, the far ends covered by 4 to 8 m, and walls taken down to
+  `FOOT`. The door's note in each config says so. A finer ground would undo this.
 
 ### Tried and did not work (port)
 
@@ -192,7 +226,12 @@ which still name Auckland's places and which the workflow does not run.
   south), so the panoramas "near" a building showed other places. `../nju-refs/tools/sv_fix_gcj.py`
   converts them; after it the library's interior panoramas fall inside its outline. Converted, a
   position is a phone's (several metres) and a heading can be several degrees off: heights taken
-  from two panoramas disagree by a few metres.
+  from two panoramas disagree by a few metres. Drawing 24 buildings showed worse: places 10 to 25 m
+  off and headings 10 to 23° off are common, and two spheres stood 50 to 75 m from where they are
+  recorded (one inside 侨裕楼's court, one on the road north of 历史学院). Each landmark's
+  `docs/ART_BIBLE.md` gives the place and heading it fitted to its outline's corners.
+- **No reference shows 信息管理学院.** Every photo sphere near it is to its south or west, behind
+  匡亚明学院 and trees, and no Commons photograph names it.
 
 - **Node's fetch to hosts in Europe times out on this machine** (`ETIMEDOUT` to all three Overpass
   instances while `curl` answers in under a second): Node gives each address 250 ms. Every fetch
