@@ -124,23 +124,25 @@ code (`landmark-from-code`), pushed and shown on the public map. Each is `landma
   is, is not settled). `kuangyaming` is identified by its position only. `kunshan` rests on one far
   view of its west front. Colours the kit still lacks stand in for: a mid-grey brick, a muted red
   brick, an orange brick (see "Colours added" below for those that were added).
-- **Done, Gulou (2026-12-14): 15 buildings on the site**, with the same evidence, each in a commit
+- **Done, Gulou (2026-12-14): 16 buildings on the site**, with the same evidence, each in a commit
   of its own: `north-building` (北大楼), `east-building`, `great-hall`, `west-building`,
   `small-hall`, `history-museum`, `management-science`, `zhongshan`, `he-yingqin`, `pearl-buck`,
-  `hopkins-nanjing`, `teaching-gulou`, `gulou-library`, `physics-gulou`, `mengminwei`. Every deploy
+  `hopkins-nanjing`, `teaching-gulou`, `gulou-library`, `physics-gulou`, `mengminwei`, and
+  `yifu-gulou` (逸夫馆, `f4639ad`, drawn once its ten Commons photographs had arrived). Every deploy
   through `physics-gulou` was green; `mengminwei`'s (`291abda`) was still running when this was
   written. Gulou has almost no photo sphere that shows a building, so most rest on one to four
   Commons photographs, four on one (`small-hall`, `teaching-gulou`, `gulou-library`,
   `physics-gulou`) and `mengminwei` on far views of its upper storeys: the seen face is drawn from the
   photograph and the others plainly by its rule, as each card says.
 - **Not drawn, Gulou: `astronomy`** (天文学系, the one photograph shows three bays of a wall that
-  cannot be placed on the outline) **and `yifu-gulou`** (逸夫馆, its ten Commons photographs, 201 to
-  210, were never downloaded). Both stay blocks; their folders are untracked starts.
+  cannot be placed on the outline). It stays a block; its folder is an untracked start.
 - **Unsettled, Gulou:** that 中山楼's front faces south is assumed (its card says so).
   `west-building`'s porch stands under the middle or the north end of the high roof.
   `history-museum`'s cross plan is estimated inside OpenStreetMap's rectangle (Commons 197 and 198
   would settle it). `great-hall` may have a second roof. `hopkins-nanjing`'s 1986 buildings are
   plain masses and its west gate is not drawn. `gulou-library`'s 2001 extension is not identified.
+  `yifu-gulou`'s hall (its roof and far walls) is a guess, and its door is an anchor at the foot
+  of the tower's name wall, as the hill's ground would bury the south blocks from the real entrance.
 - **Colours added (2026-12-14, `b160ee4`; the person asked):** fifteen materials in
   `landmarks/kit/materials.js`, each named after what it is and noted with the building that asked
   for it (the commit's title says sixteen: fifteen is right): `renderButter`, `roofBlue`,
@@ -153,15 +155,21 @@ code (`landmark-from-code`), pushed and shown on the public map. Each is `landma
   after and looked at; the faces checks, the typecheck and the 762 tests pass. Not added: a maroon
   brick for `zuodijiang` and a red brick for `social` (the kit's `renderRed` and `frameRed` are
   nearly the same colours), and five or six colours whose building the reports do not make plain.
-- **Commons photographs matched by title but never downloaded** (the download was stopped): 37 to
-  40, 139, 159, 162, 164, 195 to 198, 201 to 210, 230. Agents are told which numbers exist.
+- **Commons photographs: all 196 are on disk since 2026-12-14** (the person said to fetch the 44
+  that had failed; 72 of the index's 268 are left out by rule). The server answers 429 with
+  "retry-after: 600" after a few requests in a row: `tools/commons_fetch.py` now names the public
+  repository in its User-Agent, stops at the first 429, and got all 44 at one request every 15
+  seconds after an eleven-minute wait. New for buildings already drawn, and not yet used: 197 (the
+  history museum's door, square on: the model's door is by rule), 198, 159, 162 and 164
+  (`management-science`), 195 (`west-building`), 230 (`gulou-library`), 37 to 40, 139.
 - **Next:** nothing is running. Pukou has no unit. Untracked folders under `landmarks/`
-  (`information-management`, `astronomy`, `yifu-gulou`) are not finished: commit one only when it is.
+  (`information-management`, `astronomy`) are not finished: commit one only when it is.
 - **References** are outside the repository, in `../nju-refs/` (97 photo spheres from Street View,
-  152 Commons photographs; `BRIEF.md` is what an agent is given; `packs/<name>/` holds each unit's
+  196 Commons photographs; `BRIEF.md` is what an agent is given; `packs/<name>/` holds each unit's
   outline, the panoramas near it and its cuts; `tools/`: `units.json`, `pack.py`, `sv_cut.py`,
   `sv_angle.py`, `lm.mjs`, `map.mjs`, `gcj.py`, `sv_fix_gcj.py`). Nothing of it is committed. The
-  person stopped the downloads on 2026-12-13: fetch no more without being asked.
+  person stopped the downloads on 2026-12-13 and on 2026-12-14 allowed the missing Commons
+  photographs only: fetch nothing else without being asked.
 
 ### Next step
 
