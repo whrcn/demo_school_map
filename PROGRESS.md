@@ -122,8 +122,8 @@ code (`landmark-from-code`), pushed and shown on the public map. Each is `landma
 - **Known to be wrong or unsettled:** OpenStreetMap's outline of 敬文学生活动中心 is coarse (someone
   who knows the campus said so; 恩玲剧场 stands beside or in it, and which of the model's masses it
   is, is not settled). `kuangyaming` is identified by its position only. `kunshan` rests on one far
-  view of its west front. Colours the kit lacks stand in for: a mid-grey brick, a muted red brick,
-  an orange brick, a warm grey tile (the agents' reports name them with hex values; none is added).
+  view of its west front. Colours the kit still lacks stand in for: a mid-grey brick, a muted red
+  brick, an orange brick (see "Colours added" below for those that were added).
 - **Done, Gulou (2026-12-14): 15 buildings on the site**, with the same evidence, each in a commit
   of its own: `north-building` (北大楼), `east-building`, `great-hall`, `west-building`,
   `small-hall`, `history-museum`, `management-science`, `zhongshan`, `he-yingqin`, `pearl-buck`,
@@ -141,8 +141,18 @@ code (`landmark-from-code`), pushed and shown on the public map. Each is `landma
   `history-museum`'s cross plan is estimated inside OpenStreetMap's rectangle (Commons 197 and 198
   would settle it). `great-hall` may have a second roof. `hopkins-nanjing`'s 1986 buildings are
   plain masses and its west gate is not drawn. `gulou-library`'s 2001 extension is not identified.
-  More colours stand in (a teal, a lemon and a butter render, a blue and a green roof tile, a
-  terracotta, a warm grey brick, a teal roof for `mengminwei`); none is added to the kit.
+- **Colours added (2026-12-14, `b160ee4`; the person asked):** fifteen materials in
+  `landmarks/kit/materials.js`, each named after what it is and noted with the building that asked
+  for it (the commit's title says sixteen: fifteen is right): `renderButter`, `roofBlue`,
+  `frameGreen` (`he-yingqin`), `renderLemon` (`zhongshan`), `paintTeal` (`history-museum`),
+  `roofTeal` (`mengminwei`), `roofJade`, `terracotta` (`hopkins-nanjing`), `granite`
+  (`management-science`), `stoneGreyBuff`, `brickGreyLight` (`pearl-buck`), `tileWarmGrey`
+  (`hospital-xianlin`), `renderTaupe` (`zhugongshan`), `timberDark` (`history`'s gate),
+  `brickGreyWarm` (`teaching-gulou`). Those eleven buildings use them, their notes no longer call
+  the colour a stand-in, and the three roofs are in `LIGHT_ROLE`. Each was rendered before and
+  after and looked at; the faces checks, the typecheck and the 762 tests pass. Not added: a maroon
+  brick for `zuodijiang` and a red brick for `social` (the kit's `renderRed` and `frameRed` are
+  nearly the same colours), and five or six colours whose building the reports do not make plain.
 - **Commons photographs matched by title but never downloaded** (the download was stopped): 37 to
   40, 139, 159, 162, 164, 195 to 198, 201 to 210, 230. Agents are told which numbers exist.
 - **Next:** nothing is running. Pukou has no unit. Untracked folders under `landmarks/`
@@ -284,8 +294,8 @@ which still name Auckland's places and which the workflow does not run.
   (with a card that says its heights are estimated) or after another round.
 - The maintainer's answer on issue #194.
 - Asked on 2026-12-13 and 14, not answered: whether to download the Commons photographs that never
-  arrived (then `yifu-gulou` can be drawn); whether to add the colours the agents asked for to the
-  kit and switch the buildings; which way 中山楼's front faces; which part of `jingwen` is 恩玲剧场.
+  arrived (answered 2026-12-14: yes); whether to add the colours the agents asked for to the kit
+  (answered: yes, done); which way 中山楼's front faces; which part of `jingwen` is 恩玲剧场.
 
 ## Now working on
 
