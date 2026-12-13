@@ -1,0 +1,59 @@
+{
+  "name": "hospital-xianlin",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan. The plan is OpenStreetMap's outline (RELATION-8455051). The heights are estimated from Street View panoramas 41 and 92 (2018, 2019): two storeys counted, their proportions read from panorama 41 square in front of the entrance and scaled to about 10.1 m to the coping, as the panorama's recorded distance gives a building too low for two storeys. Only the south front is seen (panorama 41 from the forecourt, panorama 92 close by at the entrance); the east, north and west faces, the west court, the light well and the flat roofs are seen in no reference and are drawn by the south front's rule. The places of the windows and of the dark panels beside them are by rule. The west wing's coping, about 0.8 m lower, is read from one view of panorama 41; that the step runs across the whole building along the west court's west side is a guess. The wall's colour is the kit's nearest (renderGrey) to the pale warm grey tiles. Signs, air conditioners and rails other than the ramp's are not drawn.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "RELATION-8455051",
+    "also": [],
+    "title": "University Hospital (南京大学医院), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -488.4,
+        -201.6
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -63,
+    63,
+    -5,
+    30,
+    -54,
+    54
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 8.74,
+    "z": 22.63,
+    "map": [
+      -479.66,
+      -224.23
+    ],
+    "note": "the foot of the main entrance's steps, in the middle of the south front, on the forecourt. pack.py ground: the map's ground under the outline is 3.6 m below the door's at the lowest (the west corner) and 0.6 m above it at the highest (the east corner), so the door stays here and FOOT is -4.5."
+  },
+  "estimated_card": "Only the south front is seen in photographs: the other faces, the courts and the roofs are drawn by its rule, window and panel places are by rule, and the west wing's lower roof is read from one view."
+}
