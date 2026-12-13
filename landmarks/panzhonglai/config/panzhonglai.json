@@ -1,0 +1,59 @@
+{
+  "name": "panzhonglai",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline and every height is estimated from photographs. Five storeys of 3.8 m over a floor 0.9 m above the forecourt (storeys counted in panoramas 30, 42, 57 and 24; the parapet's top at 20.8 m checked by angle from panoramas 42, 57 and 24). The west front and its entrance are drawn from panoramas 30, 42, 57 and 24; the north face from panorama 24, far and obliquely. The south face, the east face and the two courts' walls are seen by no photograph and are drawn by the west front's rule (bays of about 3.7 m, window places by rule). The roof and the plant room on it are plain: no photograph shows the roof, and the plant room's size is read only roughly from panorama 24. Panoramas 30 and 42 see the west front's north end about 16 m south of the outline's north-west corner, panorama 24 a tall corner near it: the outline is kept there and the doubt reported.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "RELATION-2531870",
+    "also": [],
+    "title": "Pan Zhonglai Building (潘忠来楼), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        344,
+        -734.8
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -89,
+    90,
+    -3,
+    38,
+    -70,
+    70
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": -65.1,
+    "z": 10.3,
+    "map": [
+      278.9,
+      -745.1
+    ],
+    "note": "the foot of the main entrance's steps, in the middle of the west front (7.1 m out from the wall, under the middle of the canopy). The model's y = 0 is the ground here. pack.py ground: the map's ground under the outline is 1.6 m below the door's at the lowest and 1.3 m above it at the highest (the south-east corner), so nothing is covered by more than 1.3 m and the door stays here; FOOT = -2.5."
+  },
+  "estimated_card": "The south and east faces and the courts, which no photograph shows, are drawn by the west front's rule; the outline's north-west corner is uncertain; the roof is plain."
+}
