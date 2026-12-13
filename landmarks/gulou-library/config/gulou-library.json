@@ -1,0 +1,59 @@
+{
+  "name": "gulou-library",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan. Nanjing has no LiDAR that anyone can open: the plan is OpenStreetMap's outline. One photograph (Wikimedia Commons, 南京大学鼓楼校区图书馆, 2012) shows the entrance front on the west from across the road; another (Commons, Vmenkov 2011) shows only the plain east side of the west wing where it faces 校史博物馆. Four storeys counted in the photograph, each given a usual library storey (4.2 m, the entrance storey 5.0 m); four floors of the outline make the 16,000 m² the university gives for the building of 1979, so every block is drawn to that one height. The other sides, the roof, the ground storey away from the entrance and the east and south blocks are drawn after the west front, with bays by the same rule; the letters over the canopy and the trees are not drawn.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-88778617",
+    "also": [],
+    "title": "University Library (图书馆), Gulou campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -16719.4,
+        -7015.8
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -65,
+    83,
+    -3,
+    30,
+    -80,
+    62
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": -15.0,
+    "z": 0.0,
+    "map": [
+      -16734.4,
+      -7015.8
+    ],
+    "note": "an anchor inside the outline, not the entrance: the entrance (the foot of its steps, y = 0) is at x -38.6, z -9.4 on the west side, where the map's ground (SRTM) is 18.1 m; under the east block it rises to 22.3 m. Standing y = 0 on the map's ground here (20.2 m) leaves the entrance front 2.1 m over the map's ground (the walls and steps reach down to FOOT, -2.6) and covers the east block's foot by at most 2.2 m."
+  },
+  "estimated_card": "Only the entrance front on the west is seen in a photograph; the other sides, the roof and the ground storey away from the entrance are drawn after it, with bays by the same rule."
+}
