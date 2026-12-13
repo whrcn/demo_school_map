@@ -1,0 +1,62 @@
+{
+  "name": "social",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's three outlines and every height is estimated from two Street View photo spheres (panorama 60 on A's west front, panorama 84 on C's north-west face and A's north tip), counting storeys and taking 4.0 m a storey; the bays of windows are read as parts of a storey. No photograph shows A's south face (16 m from the School of Government's building), A's east end, the court's faces, C's north-east face and east end, or block B: they are drawn by the rule of the faces shown, B at two storeys (its height is not known) and A's south wing at A's four. The roofs are taken as flat behind the eaves. The covered bridge between A's north tip and C's west corner, which has no outline, is not drawn.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-187956617",
+    "also": [
+      "WAY-1389329107",
+      "WAY-1389329108"
+    ],
+    "title": "School of Social and Behavioral Sciences (社会学院), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        155.6,
+        50.8
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -56,
+    72,
+    -10,
+    30,
+    -90,
+    40
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 7.0,
+    "z": 13.0,
+    "map": [
+      162.6,
+      37.8
+    ],
+    "note": "an anchor point under block A at about the middle of the slope, not the entrance. The map's ground (SRTM) rises about 10 m from the main portal on the west front (-32.7, -11.8) to the east ends of A and C, more than the photographs show at the building. With y = 0 at the portal the east ends would be buried by up to 10.7 m; with it at the east ends the west front would stand 8 m over the ground. Here the map's ground is about 3 m over the portal's: on the map the west front stands about 3 m over the ground on its brick base and the east ends are covered by up to about 8 m. FOOT is -9.5. In the viewer y = 0 is the ground at the west front."
+  },
+  "estimated_card": "The west front and the north-west faces are drawn from photographs; the south and east faces, the court and the low block B, which none shows, follow the same rule."
+}
