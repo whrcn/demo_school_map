@@ -1,0 +1,62 @@
+{
+  "name": "environment",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline and every height is estimated: six storeys counted in panoramas 10, 37, 38, 64 and 69, a 4.2 m base storey and 3.9 m storeys above (parapet at +24.7 m), checked by angles from panoramas 10, 37 and 64; the north-east stair tower (+33.7 m) from panorama 76 and the west glass tower (+39.7 m) from panorama 37; the glass block over the south court's mouth, its three bands' widths, depths and heights from angles in panorama 64. Not seen and drawn plainly, with windows by the rule of the faces that are seen: the roofs, the walls of the west court and of the middle court, the back of the glass block and how deep it goes, the west face south of the glass tower, the east bar's north face. The map's ground is SRTM and coarse: the walls go down to FOOT (-9 m).",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "RELATION-2534398",
+    "also": [
+      "WAY-608727831",
+      "WAY-608727832"
+    ],
+    "title": "School of the Environment (环境学院), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "east",
+    "expected": {
+      "centre": [
+        -500.6,
+        -43.2
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -100,
+    138,
+    -10,
+    42,
+    -79,
+    80
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 88.0,
+    "z": -22.0,
+    "map": [
+      -412.6,
+      -21.2
+    ],
+    "note": "On the east plaza, about 8 m in front of the foot of the grand steps that climb to the east portal. The model's y = 0 is the map's ground here (17.6 m). The door is set this far east so that the map's ground covers no wall by more than 2.0 m (the east bar's east end); it is up to 8.0 m lower at the west end, where the walls go down to FOOT = -9."
+  },
+  "estimated_card": "The roofs, the courts' inner walls, the back of the glass block over the south court and most of the west face are not seen; they are drawn plainly, windows by the seen faces' rule."
+}
