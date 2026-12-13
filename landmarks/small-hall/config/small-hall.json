@@ -1,0 +1,59 @@
+{
+  "name": "small-hall",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan. The plan is OpenStreetMap's outline. Only the east front is seen in a photograph (Wikimedia Commons, NJU small auditoria, 2011), and only from its steps to about 3.6 m over the door's sill: its door, round windows, steps, cheeks and drum stones are drawn from it, sized by the brick courses. The rest follows NJU's history museum's description in words: a hip-and-gable roof of grey round tiles over corbelled brick eaves, a second arched door with the same steps in the south front, round-headed windows in the south and north fronts, nothing named in the west front. Not seen and so assumed: the walls' height (4.5 m over the floor), the roof's pitch, its gables' place and its corners' turn-up (after 大礼堂's), the south door's form (drawn as the east one; the structure over it that the museum names is not drawn), the number and places of the south and north windows, the five steps' treads. The bell pavilion before the east door has no outline on the map and is not drawn.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-187808012",
+    "also": [],
+    "title": "Small Hall (小礼堂), Gulou campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -16756.1,
+        -6933.6
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -32,
+    32,
+    -1,
+    27,
+    -30,
+    30
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 0.89,
+    "z": 5.07,
+    "map": [
+      -16755.2,
+      -6938.7
+    ],
+    "note": "the foot of the main door's steps, in the middle of the south front (thepaper.cn, NJU: the main door faces south). The model's y = 0 is the ground here. pack.py ground: the map's ground here 22.0 m; under the outline's corners +0.3, +0.0, +0.6, +1.0 m against it, so the door stays here and FOOT is -1.0."
+  },
+  "estimated_card": "Only the east front is photographed. The roof, the south door and the other walls are drawn from published descriptions; heights, and window places on the south and north, are by rule."
+}
