@@ -1,0 +1,63 @@
+{
+  "name": "atmospheric",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outlines of the four blocks and every height is estimated from photographs (Street View photo spheres of 2018: storeys counted, edges' angles read from known distances, the panoramas' places fitted to the outlines' corners). Blocks A and B are seen from the west, the north and the entrance court between them (panoramas 76, 69, 38, 66); block C is seen by no photograph and is drawn as A, with its corner panels placed by the mirror rule A and B follow. The courts are not seen and are drawn plain, with a window a bay in each storey. The flat roofs and the attic band's top are not seen. The steps of the upper storeys (1.1 m each) are read from close views and taken as equal; the outline is taken as the top storey's edge, and the base stands 3.3 m inside it. The windows, fins and piers follow one rule read from A's south-west face and B's west face; their places are by that rule, not counted one by one. The wing D is seen on its north face only (panorama 66, through trees); its other faces are drawn by the same rule. The low tiled block at A's south corner is seen once, from close by; its depth is estimated. The building's name on the corner panels is left out.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "RELATION-2534125",
+    "also": [
+      "RELATION-9602133",
+      "RELATION-9602134",
+      "WAY-608727907"
+    ],
+    "title": "School of Atmospheric Sciences (大气科学学院), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -319.6,
+        38.7
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -49,
+    120,
+    -5,
+    38,
+    -49,
+    98
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 14.6,
+    "z": 13.6,
+    "map": [
+      -305.0,
+      25.1
+    ],
+    "note": "the corner of the entrance court beside the main entrance, where A's south-east face meets the entrance block (a neighbour on the map, WAY-188126258), whose steps stand a few metres south-east (panorama 76). The model's y = 0 is the ground here. pack.py ground: the map's ground under the outlines is 3.5 m below the door's at the lowest (C's west corner) and 2.4 m above it at the highest (D's north-east corner); at the entrance's own steps (17.4, 22.1) it would be 2.9 m above, so the door is moved here, to the highest ground beside the entrance outside the outlines, which leaves D's north-east corner covered by about 2.4 m."
+  },
+  "estimated_card": "Block C and the courts, which no photograph shows, are drawn after blocks A and B; the wing D's east and south faces and all the roofs are unseen. Windows and piers follow one rule."
+}
