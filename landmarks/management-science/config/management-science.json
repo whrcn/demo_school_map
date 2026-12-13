@@ -1,0 +1,59 @@
+{
+  "name": "management-science",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline (a rectangle 45.2 by 24.5 m) and every height is estimated from photographs. No photo sphere stands within 250 m; the references are four Wikimedia Commons photographs by Ralfno7 (2014), all looking up from close by: 158 and 160 the south face, 161 the south face and the east end from the south-east, 163 the east face from about 50 m east. Storeys are counted on the east face's middle window column (163): 22, three in a granite base, sixteen more in the white tower to the main roof, the top three only in the stair and lift core at the east end, then a glazed top. Storey heights are assumed (a ground storey of 5.4 m, the base's two upper storeys 4.5 m, the tower's 4.2 m, a teaching and office tower's), giving the base 14.4 m, the main roof 81.6 m, the core's roof 94.2 m and the glazed top's rim about 100.6 m; 163, with the camera's lens and the base's width taken as the outline's, puts the window rows 4.2 to 4.6 m apart and the top near or over 95 m, so the heights may be a few metres low. The tower's depth (18.4 m) and the base's part standing 5.5 m out to the south are read by scale in 163 alone; the core's depth from the east face (6.6 m, the name wall's width) is not seen. The south face's bays, loggias, louvres and the dark crown are read from 158 and 160 by scale on the face's length and may be off by half a bay. The north face, which no photograph shows, is drawn as the south face; the west face as the east face without the door; the base's south and north faces (hidden by trees or unseen) with windows under the tower's bays; the roofs and the crown's depth are not seen. The name in gold on the south face's plain east end and the air-conditioning units are not drawn. The door is the only one any photograph shows (east face, 163); whether the main entrance is elsewhere is not known.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Wikimedia Commons photographs 158, 160, 161 and 163 (Ralfno7, CC BY-SA 3.0), kept outside the repository; no photo sphere stands within 250 m. They are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-88779104",
+    "also": [],
+    "title": "Shaw Management Science Building (逸夫管理科学楼), Gulou campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -17052.9,
+        -6640.3
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -48,
+    48,
+    -6,
+    106,
+    -38,
+    38
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 22.5,
+    "z": -3.1,
+    "map": [
+      -17030.4,
+      -6637.2
+    ],
+    "note": "the foot of the door in the middle of the east face, the only door any photograph shows (Commons 163: a pair of glass doors under a light, two low steps, at the foot of the window column); whether it is the main entrance is not known. pack.py ground: the map's ground here is 20.0 m; under the outline's corners A0 to A3 it is -0.4, -2.1, -4.2, +0.3 m against the door's, so nothing is buried and FOOT is -5.0 (the south-west corner's foot stands over 4 m of wall where the coarse SRTM falls away)."
+  },
+  "estimated_card": "The north and west faces, which no photograph shows, follow the south and east faces; the tower's depth, the base's south part and the core's depth are read from one photograph."
+}
