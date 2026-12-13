@@ -1,0 +1,59 @@
+{
+  "name": "canteen-456",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building and every height is estimated from photographs (storeys counted, and angles from panoramas 9 and 48 on the east plaza). Only the east front (panoramas 48 and 9), the north-east corner (panorama 12) and the south-east corner (panorama 70, far and through trees) are seen; the south and west faces and the north face's west part are seen by nothing and are drawn plainly in the same grey, their windows placed by the same rule as the north block's. The fin at the north end of the front, the porch's inner stair, its glass canopy's height and the terrace's and stair's depths are read from oblique photographs and are rough. The walls are drawn in the kit's plain mid grey: the photographs show a smooth grey wall (tiles or render), not brick.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-99814434",
+    "also": [],
+    "title": "Student Canteens 4, 5 and 6 (学生第四、五、六餐厅), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -288.9,
+        -697.7
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -68,
+    70,
+    -4,
+    31,
+    -68,
+    67
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 36.6,
+    "z": -35.2,
+    "map": [
+      -252.3,
+      -662.5
+    ],
+    "note": "the foot of the main stair on the east plaza, before the porch and its columns (the plaza is one level, so the fourth canteen's door under the glass block is at y = 0 too). pack.py ground: the map's ground under the outline is 2.8 m below the door's at the lowest and 2.2 m above it at the highest (the north-west corner, A17), so FOOT is -3.5. At the fourth canteen's door itself (x 32.1, z -4.5) the north-west corner would have been 4.3 m under the map's ground."
+  },
+  "estimated_card": "Only the east front and the north-east corner are seen in photographs; the south and west faces are drawn plainly after them, with windows placed by rule."
+}
