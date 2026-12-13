@@ -124,11 +124,31 @@ code (`landmark-from-code`), pushed and shown on the public map. Each is `landma
   is, is not settled). `kuangyaming` is identified by its position only. `kunshan` rests on one far
   view of its west front. Colours the kit lacks stand in for: a mid-grey brick, a muted red brick,
   an orange brick, a warm grey tile (the agents' reports name them with hex values; none is added).
-- **Next:** the Gulou units, one at a time (`north-building` and `east-building` are half done and
-  untracked; the others are untracked starts: an outline raised to a block). Untracked folders
-  under `landmarks/` are not finished: commit one only when it is.
+- **Done, Gulou (2026-12-14): 15 buildings on the site**, with the same evidence, each in a commit
+  of its own: `north-building` (北大楼), `east-building`, `great-hall`, `west-building`,
+  `small-hall`, `history-museum`, `management-science`, `zhongshan`, `he-yingqin`, `pearl-buck`,
+  `hopkins-nanjing`, `teaching-gulou`, `gulou-library`, `physics-gulou`, `mengminwei`. Every deploy
+  through `physics-gulou` was green; `mengminwei`'s (`291abda`) was still running when this was
+  written. Gulou has almost no photo sphere that shows a building, so most rest on one to four
+  Commons photographs, four on one (`small-hall`, `teaching-gulou`, `gulou-library`,
+  `physics-gulou`) and `mengminwei` on far views of its upper storeys: the seen face is drawn from the
+  photograph and the others plainly by its rule, as each card says.
+- **Not drawn, Gulou: `astronomy`** (天文学系, the one photograph shows three bays of a wall that
+  cannot be placed on the outline) **and `yifu-gulou`** (逸夫馆, its ten Commons photographs, 201 to
+  210, were never downloaded). Both stay blocks; their folders are untracked starts.
+- **Unsettled, Gulou:** that 中山楼's front faces south is assumed (its card says so).
+  `west-building`'s porch stands under the middle or the north end of the high roof.
+  `history-museum`'s cross plan is estimated inside OpenStreetMap's rectangle (Commons 197 and 198
+  would settle it). `great-hall` may have a second roof. `hopkins-nanjing`'s 1986 buildings are
+  plain masses and its west gate is not drawn. `gulou-library`'s 2001 extension is not identified.
+  More colours stand in (a teal, a lemon and a butter render, a blue and a green roof tile, a
+  terracotta, a warm grey brick, a teal roof for `mengminwei`); none is added to the kit.
+- **Commons photographs matched by title but never downloaded** (the download was stopped): 37 to
+  40, 139, 159, 162, 164, 195 to 198, 201 to 210, 230. Agents are told which numbers exist.
+- **Next:** nothing is running. Pukou has no unit. Untracked folders under `landmarks/`
+  (`information-management`, `astronomy`, `yifu-gulou`) are not finished: commit one only when it is.
 - **References** are outside the repository, in `../nju-refs/` (97 photo spheres from Street View,
-  90 Commons photographs; `BRIEF.md` is what an agent is given; `packs/<name>/` holds each unit's
+  152 Commons photographs; `BRIEF.md` is what an agent is given; `packs/<name>/` holds each unit's
   outline, the panoramas near it and its cuts; `tools/`: `units.json`, `pack.py`, `sv_cut.py`,
   `sv_angle.py`, `lm.mjs`, `map.mjs`, `gcj.py`, `sv_fix_gcj.py`). Nothing of it is committed. The
   person stopped the downloads on 2026-12-13: fetch no more without being asked.
@@ -211,6 +231,13 @@ which still name Auckland's places and which the workflow does not run.
 - **Where OpenStreetMap's outline is coarse, the real masses are drawn inside it**, each to its own
   height, and open ground is left undrawn. What the building has outside the outline (a bridge to
   a neighbour, a low link across a court) is reported in its `docs/` and not drawn.
+- **Which way a face looks comes from evidence, or the card says it is assumed.** One agent wrote
+  that a front's facing was "read from photographs" when nothing fixed it (`zhongshan`). Since then
+  an agent must name what fixed it: the outline's shape against the photograph, a neighbour seen
+  behind, a path that ends on the wall, sun and shadows with the photograph's time, or a text.
+- **With one photograph, an agent decides first whether it is enough,** and "not enough
+  references" is a result (`astronomy` stopped so after 14 tool calls). Nothing is drawn to fill a
+  folder.
 - **On the hill, `door` may be an anchor and not the entrance.** The site stands a model's y = 0 on
   the map's ground at `door`, and that ground (SRTM) rises up to 10 m under one building of the
   humanities group where the photographs show level courts. Standing the model at its entrance
@@ -256,6 +283,9 @@ which still name Auckland's places and which the workflow does not run.
 - To look at the rough model of Du Xia Library and say whether it goes on the public map now
   (with a card that says its heights are estimated) or after another round.
 - The maintainer's answer on issue #194.
+- Asked on 2026-12-13 and 14, not answered: whether to download the Commons photographs that never
+  arrived (then `yifu-gulou` can be drawn); whether to add the colours the agents asked for to the
+  kit and switch the buildings; which way 中山楼's front faces; which part of `jingwen` is 恩玲剧场.
 
 ## Now working on
 
