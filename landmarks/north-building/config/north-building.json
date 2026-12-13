@@ -1,0 +1,59 @@
+{
+  "name": "north-building",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building (a plain rectangle) and every height is estimated from photographs. The storeys (two over a basement; a five-storey tower) are counted in Commons 189 and agree with trip.com's description; a storey of 4.2 m is assumed. The body's eaves and the tower's eaves are checked against Commons 31, 54, 137 and 189 set beside renders from about where they were taken, and against panorama 91, whose recorded place is uncertain by 10 m or more. The south front and the tower are seen in Commons 31, 54, 124, 137, 175 and 189 and panorama 91, mostly under ivy and behind trees; the brick, the windows' places and sizes under the ivy follow the few windows that show, by one rule a bay. The north face is seen only at a slant (Commons 125, 127) and the two ends only from afar (Commons 54, 31): they follow the south front's rule. The roof's pitch, the gables' size, the entrance steps (twenty risers) and the height of the stone base are estimated. The carvings on the ridge, the tower's panel and the band are not drawn.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-88778620",
+    "also": [],
+    "title": "North Building (北大楼), Gulou campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        -16736.5,
+        -6723.9
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -58,
+    58,
+    -3.5,
+    31,
+    -41,
+    41
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": 2.7,
+    "z": 18.8,
+    "map": [
+      -16733.8,
+      -6742.7
+    ],
+    "note": "the foot of the entrance steps before the tower's door, in the middle of the south front; the model's y = 0 is the ground here. pack.py ground puts the map's ground here at 31.8 m above sea level; under the outline's corners it is +1.6 (north-east), -0.1, -2.2 and +0.4 m against it: nothing is covered by more than 2 m, so the door stays at the entrance. FOOT is -3."
+  },
+  "estimated_card": "Ivy hides most walls: the brick and windows under it are drawn by rule. The ends and the north face are seen only in part and follow the south front; the steps and stone base are estimated."
+}
