@@ -1,0 +1,59 @@
+{
+  "name": "international",
+  "school": "nju",
+  "site": true,
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building and every height is estimated from photographs (Street View photo spheres of 2018: storeys counted, edges' angles read from known distances). The split of the south wing into a five-storey west part and a two-storey east part is read from two panoramas whose places are uncertain by some metres. The flat roofs behind the parapets are not seen and are drawn plain. The south face is seen only from close by at its east end, and the podium's corners other than the north-west one are drawn square. The windows, piers and blocks of the grey storeys are drawn by one rule read from the west front and the south-east corner; their places on the faces are by that rule, not counted one by one. The building's name on the red band over the entrance is left out.",
+  "refs": "none",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Street View photo spheres and Wikimedia Commons photographs kept outside the repository; they are references only, never traced, sampled or published.",
+  "building": {
+    "id": "WAY-187964911",
+    "also": [],
+    "title": "International College (国际学院), Xianlin campus",
+    "note": "outline: the rings of public/data/nju/campus.json (OpenStreetMap), in the map's frame; parts/common.js holds the same points. The site replaces the blocks by their ids."
+  },
+  "origin": {
+    "lat": 32.1197,
+    "lon": 118.9531,
+    "note": "the campus origin, as in public/data/nju/campus.json; map metres are east and north of it, true north"
+  },
+  "frame": {
+    "method": "the campus map's own frame, moved to the building's centre: there is no LiDAR to fit a frame to, so the model is drawn with x east and z south and stands on the map with no turn",
+    "units": "map metres (east, north of the campus origin), not NZTM",
+    "street_side": "west",
+    "expected": {
+      "centre": [
+        96.6,
+        -790.9
+      ],
+      "axis": [
+        -1,
+        0
+      ]
+    }
+  },
+  "extent": [
+    -53,
+    73,
+    -1,
+    38,
+    -69,
+    51
+  ],
+  "light": {
+    "sunaz": 150,
+    "sunel": 55,
+    "sun": 3,
+    "env": 1.3,
+    "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
+  },
+  "door": {
+    "x": -23.05,
+    "z": -3.53,
+    "map": [
+      73.55,
+      -787.37
+    ],
+    "note": "the foot of the three steps before the main entrance, in the middle of the west front on the road (panorama 77). The model's y = 0 is the ground here. pack.py ground: the map's ground under the outline is 0.0 m below the door's at the lowest and 1.2 m above it at the highest (at the south wing's corners), so nothing is covered by more than 2 m and the door stays at the entrance."
+  },
+  "estimated_card": "The south wing's south face and its low east end are seen only close by, the roof not at all; the podium's corners other than the north-west are drawn square. Window places follow one rule."
+}
