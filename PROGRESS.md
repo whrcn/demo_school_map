@@ -302,7 +302,11 @@ which still name Auckland's places and which the workflow does not run.
 - Whether the interface should be in Chinese as well.
 - To look at the rough model of Du Xia Library and say whether it goes on the public map now
   (with a card that says its heights are estimated) or after another round.
-- The maintainer's answer on issue #194.
+- The maintainer's answer on issue #194, and on issue #195 of 2026-12-14: the person asked for the
+  port to go to the maintainer's repository; they can only read it, and its "A campus world" form
+  says the maintainer writes the entry in `src/worlds/worlds.json`, so the form was sent as #195
+  (without the `campus-world` label, which an outside account cannot set) with a note on #194. No
+  pull request was opened there.
 - Asked on 2026-12-13 and 14, not answered: whether to download the Commons photographs that never
   arrived (answered 2026-12-14: yes); whether to add the colours the agents asked for to the kit
   (answered: yes, done); which way 中山楼's front faces; which part of `jingwen` is 恩玲剧场.
