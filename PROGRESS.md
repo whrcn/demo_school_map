@@ -138,8 +138,11 @@ code (`landmark-from-code`), pushed and shown on the public map. Each is `landma
   cannot be placed on the outline). It stays a block; its folder is an untracked start.
 - **Unsettled, Gulou:** that 中山楼's front faces south is assumed (its card says so).
   `west-building`'s porch stands under the middle or the north end of the high roof.
-  `history-museum`'s cross plan is estimated inside OpenStreetMap's rectangle (Commons 197 and 198
-  would settle it). `great-hall` may have a second roof. `hopkins-nanjing`'s 1986 buildings are
+  `history-museum`'s cross plan is estimated inside OpenStreetMap's rectangle. Its entrance was
+  redrawn from Commons 197 on 2026-12-14 (the person asked; 197 shows the middle of the north
+  front, where the door already was), with the plinth and the middle bays corrected. Not corrected:
+  198 shows the top floor only three bays wide (about 12 m) where the model has 22 m, and the
+  middle block likely 14 to 16 m wide: its depth and how its roofs meet the wings' are not seen. `great-hall` may have a second roof. `hopkins-nanjing`'s 1986 buildings are
   plain masses and its west gate is not drawn. `gulou-library`'s 2001 extension is not identified.
   `yifu-gulou`'s hall (its roof and far walls) is a guess, and its door is an anchor at the foot
   of the tower's name wall, as the hill's ground would bury the south blocks from the real entrance.
@@ -159,8 +162,7 @@ code (`landmark-from-code`), pushed and shown on the public map. Each is `landma
   that had failed; 72 of the index's 268 are left out by rule). The server answers 429 with
   "retry-after: 600" after a few requests in a row: `tools/commons_fetch.py` now names the public
   repository in its User-Agent, stops at the first 429, and got all 44 at one request every 15
-  seconds after an eleven-minute wait. New for buildings already drawn, and not yet used: 197 (the
-  history museum's door, square on: the model's door is by rule), 198, 159, 162 and 164
+  seconds after an eleven-minute wait. New for buildings already drawn, and not yet used: 159, 162 and 164
   (`management-science`), 195 (`west-building`), 230 (`gulou-library`), 37 to 40, 139.
 - **Next:** nothing is running. Pukou has no unit. Untracked folders under `landmarks/`
   (`information-management`, `astronomy`) are not finished: commit one only when it is.
