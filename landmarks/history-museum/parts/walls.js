@@ -4,8 +4,8 @@
 // on up through its lower eave to a third floor with the same columns, beam and brackets.
 import { Boxes, inset, prism } from "../../kit/plan.js";
 import {
-  BAND, BEAM, BEAM3, COL, COL_OUT, CORNICE, CROSS, CROSS_WALLS, DOOR, FOOT, MID_RECT, MID_WALLS, PLINTH, REVEAL,
-  ROW1, ROW2, ROW3, SKIN, SKIRT_TOP, WALL3_TOP, WALL_TOP,
+  BAND, BEAM, BEAM3, COL, COL_OUT, CORNICE, CROSS, CROSS_WALLS, FLOOR, FOOT, MID_RECT, MID_WALLS, PLINTH, REVEAL,
+  ROW1, ROW2, ROW3, SKIN, SKIRT_TOP, SURROUND, WALL3_TOP, WALL_TOP,
 } from "./common.js";
 import { LOWER, UPPER } from "./layout.js";
 
@@ -47,10 +47,17 @@ export function walls(b) {
       ...L.low.map(([s0, s1]) => ({ s0, s1, y0: ROW1[0], y1: ROW1[1] })),
       ...L.up.map(([s0, s1]) => ({ s0, s1, y0: ROW2[0], y1: ROW2[1] })),
     ];
-    if (L.door !== null) holes.push({ s0: L.door - DOOR.half, s1: L.door + DOOR.half, y0: PLINTH - 0.06, y1: DOOR.top });
+    // the door's opening, from the floor to the head (197); the surround in front of it is entrance.js's
+    // (a little wider than the surround's own opening, so that the brick's cut stands behind its piers)
+    const door = L.door === null ? null : [L.door - SURROUND.door - 0.02, L.door + SURROUND.door + 0.02];
+    if (door) holes.push({ s0: door[0], s1: door[1], y0: FLOOR - 0.06, y1: SURROUND.top + 0.04 });
     pierced(add, l, PLINTH - 0.05, WALL_TOP, holes);
-    // the plinth of pale stone, a little proud of the brick (066)
-    add(BASE, -0.08, l + 0.08, -SKIN + 0.04, 0.08, FOOT - 0.05, PLINTH);
+    // the plinth of pale stone, a little proud of the brick (066, 197), left open where the door is
+    // (the stone ends at the surround's opening, before the brick's cut, so that the two do not share a face)
+    const cut = door ? [L.door - SURROUND.door, L.door + SURROUND.door] : null;
+    for (const [s0, s1] of cut ? [[-0.08, cut[0]], [cut[1], l + 0.08]] : [[-0.08, l + 0.08]]) {
+      add(BASE, s0, s1, -SKIN + 0.04, 0.08, FOOT - 0.05, PLINTH);
+    }
     // the band between the floors: a flat face, and a cornice standing further out over it (066)
     add(STONE, -0.05, l + 0.05, -0.03, 0.05, BAND[0], BAND[1]);
     add(STONE, -0.25, l + 0.25, -0.03, 0.25, CORNICE[0], CORNICE[1]);

@@ -2,9 +2,9 @@
   "name": "history-museum",
   "school": "nju",
   "site": true,
-  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building and every height is estimated. No photo sphere shows it (the three within 250 m see trees and other buildings). Two Commons photographs do: 063 (from the north-west: the middle block's top two levels and the west wing's roof) and 066 (the west wing's north face, close). The heights are a storey count (the university's pages: three storeys in the middle, two at the sides) with storey heights of the kind, proportioned on 066 from its ground windows. The cross plan (the university's pages) is drawn inside OpenStreetMap's one rectangle: the middle block's width (22 m) and how far the wings stand back (3 m) are estimated. The south side, the wings' end walls and the middle block's sides are not seen and follow the north side's rule; the entrance (a marble door surround, in words only) is drawn plainly with steps; the ridge ornaments are plain blocks; the painted beams are one colour.",
+  "estimated": "all of it but its plan: Nanjing has no LiDAR that anyone can open, so the plan is OpenStreetMap's outline of the building and every height is estimated. No photo sphere shows it (the three within 250 m see trees and other buildings). Four Commons photographs do, all of the north side: 063 and 198 (from beside the 金陵大学堂 stone, north-west: the middle block's top floor, its lower eave and the west wing's roof), 066 (the west wing's north face, close) and 197 (the main entrance square on, with the two floors over it). The heights are a storey count (the university's pages: three storeys in the middle, two at the sides) with storey heights of the kind, proportioned on 066 and 197. The entrance is drawn from 197: its widths as parts of the stone surround, the surround against the bay's red columns, its heights against the band and the upper sill beside it; the steps are counted (three risers) and their depth estimated. The cross plan (the university's pages) is drawn inside OpenStreetMap's one rectangle: the middle block's width (22 m) and how far the wings stand back (3 m) are estimated. 198 and 063 show the top floor only three bays wide (two, four and two lights), about 12 m, with its ridge along the front; the model keeps it at the middle block's 22 m with a bay of three lights more at each end, because its depth and how its roofs meet the wings' are not seen. The south side, the wings' end walls and the middle block's sides are not seen and follow the north side's rule; the ridge ornaments and the canopy's ornaments are plain blocks; the stone lions, the lettering, the plaques and the lamps at the door are not drawn; the painted beams are one colour.",
   "refs": "none",
-  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Wikimedia Commons photographs 063 and 066 (User:Vmenkov, CC BY-SA 3.0) kept outside the repository, and with facts in words from the university's pages and zh.wikipedia; they are references only, never traced, sampled or published.",
+  "refs_note": "no reference is fetched by the pipeline and none is in the repository. The model is compared by eye with Wikimedia Commons photographs 063 and 066 (User:Vmenkov, CC BY-SA 3.0) and 197 and 198 (董辰兴, CC BY-SA 4.0) kept outside the repository, and with facts in words from the university's pages and zh.wikipedia; they are references only, never traced, sampled or published.",
   "building": {
     "id": "WAY-88778616",
     "also": [],
@@ -47,13 +47,13 @@
     "note": "estimated: a late morning sun in the south-south-east; no light is fitted to a photograph."
   },
   "door": {
-    "x": -1.86,
-    "z": -13.42,
+    "x": -1.81,
+    "z": -13.13,
     "map": [
-      -16702.8,
-      -6971.0
+      -16702.7,
+      -6971.3
     ],
-    "note": "the foot of the main entrance's steps, in the middle of the north front on the campus axis facing 北大楼 (the university's pages); the steps stand 2.95 m out of the wall, up to the ground floor 1.0 m over the plinth. pack.py ground: the map's ground here is 22.9 m; under the outline's corners it is -2.7, -2.5, -1.1, -0.4 m against the door's, nowhere above it, so the door is the entrance itself and FOOT is -3.6."
+    "note": "the foot of the main entrance's steps, in the middle of the north front on the campus axis facing 北大楼 (the university's pages; 197 shows it square on): a platform 2.0 m deep and two steps of 0.35 m, 2.7 m out of the wall, three risers of 0.15 m up to the platform and a sill to the floor at 0.6 m. pack.py ground: the map's ground here is 22.9 m; under the outline's corners it is -2.7, -2.5, -1.1, -0.4 m against the door's, nowhere above it, so the door is the entrance itself and FOOT is -3.6."
   },
-  "estimated_card": "The south side, the wing ends and the door, which no photograph shows, follow the north side's rule; the cross plan is drawn inside OpenStreetMap's rectangle; ridge ornaments are plain blocks."
+  "estimated_card": "The south side and wing ends, which no photograph shows, copy the north side; the middle block's width and the cross plan inside OpenStreetMap's outline are guesses; the door's lions are left out."
 }

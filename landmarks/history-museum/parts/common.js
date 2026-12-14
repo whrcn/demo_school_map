@@ -8,6 +8,14 @@
 //   066   Commons photograph 66 (P1040739, the same walk): the west wing's north face, close and from below:
 //         a stone plinth, a ground floor of grey brick with tall windows, a thick pale band, an upper floor
 //         of grey brick with red columns and wide red-framed windows, a painted beam, the eave, the 歇山 roof.
+//   197   Commons photograph 197 (董辰兴, 南京大学校史博物馆): the main entrance square on, close and from below: a
+//         pale stone surround with piers, the name over the door, dark double doors with a lattice and a lattice
+//         panel over them, a narrow dark lattice opening each side, a small tiled canopy on a stone cornice, two
+//         stone lions on pedestals on a broad platform, low steps; over it the second floor's bay of four lights
+//         between two red columns, the lower eave, and the top floor's middle bay of four lights.
+//   198   Commons photograph 198 (董辰兴, 金陵大学堂): from beside the 金陵大学堂 stone, as 063 but nearer: the top
+//         floor's north face, three bays between red columns (two lights, four lights, two lights), its 歇山 roof
+//         with the ridge along the face, the lower eave under it and the west wing's roof beside it.
 //   web   the university's pages (zcc.nju.edu.cn, historymuseum.nju.edu.cn) and zh.wikipedia 金陵大学旧址:
 //         reinforced concrete, grey brick walls, roofs of grey round tiles; "three storeys in the middle, two at
 //         the sides"; the middle block's roof 重檐歇山, the wings' 单檐歇山; the plan a cross; the main entrance
@@ -49,7 +57,9 @@ export const sbox = (bx, m, s0, s1, d0, d1, y0, y1) => bx.add(m, NW, { t: T, n: 
 // eave turns the corner in front of the wing's roof). OpenStreetMap has one rectangle for it all, so the cross
 // is drawn inside the rectangle: the middle block takes the whole depth, the wings stand back from both long
 // sides. How far they stand back, and how wide the middle block is, are estimated.
-/** The middle block's width along the front (estimated: 063 shows about five bays on its upper floor). */
+/** The middle block's width along the front (estimated, first from 063 read as about five bays on its top floor).
+ * 198 shows that floor three bays wide, about 12 m, and the middle block's corner a metre or two beyond it: the
+ * block is likely narrower, 14 to 16 m. Read through perspective only, so the plan is kept (docs/CONTRACT.md). */
 export const MID_W = 22.0;
 export const C0 = (LENGTH - MID_W) / 2, C1 = (LENGTH + MID_W) / 2;
 /** How far each wing stands back from the north and the south sides (estimated, after 063). */
@@ -75,11 +85,17 @@ export const MID_WALLS = wallsOf(MID_RECT).map((w, k) => ({ ...w, a: MID_SD[k], 
 /** The walls go down to here. pack.py ground at the door: the ground under the outline is 2.7 m below the
  * door's at its lowest (the south corners) and nowhere above it: FOOT at most -3.5. */
 export const FOOT = -3.6;
-/** The stone plinth's top, the ground floor's level (066: the plinth stands about 1.0 to 1.3 m). */
-export const PLINTH = 1.0;
-/** The ground floor's windows: [sill, head] (066: tall, upright, about twice as tall as wide, just over the
- * plinth). */
-export const ROW1 = [1.4, 3.4];
+/** The pale stone plinth's top. 197 and 066 agree that the plinth is a little more than half as tall as the
+ * brick over it up to the band (197 beside the door: 260 px of stone, its dark lowest course included, to 300 px
+ * of brick; 066: 70 px of stone above the hedges to 120 px of brick). With the band at 3.95 that puts it at 1.8;
+ * 197 shows the door surround's stone dado ending at the same height. */
+export const PLINTH = 1.8;
+/** The ground floor's level at the door (197: the threshold one sill above the platform the lions stand on,
+ * three low risers over the paving: 0.45 + 0.15). */
+export const FLOOR = 0.6;
+/** The ground floor's windows: [sill, head] (066: upright, about twice as tall as wide, from the plinth's top to
+ * just under the band). */
+export const ROW1 = [1.85, 3.75];
 export const WIN1 = 1.0, PAIR_GAP = 0.5;       // a ground window's width; the pier between a pair (066)
 /** The pale band between the floors: a flat face, then a cornice standing further out (066). */
 export const BAND = [3.95, 4.55], CORNICE = [4.55, 4.95];
@@ -109,8 +125,16 @@ export const SIDE = 0.35;                      // the brick between a column and
 /** The wings' long faces: from the free end, a plain brick bay (066: no column, no upper window; one ground
  * window), then three bays between red columns to the middle block. */
 export const END_BAY = 3.3;
-/** The middle block's long faces: a brick pier at each end, then five bays (063: about five on its top floor). */
-export const MID_PIER = 1.5, MID_BAYS = 5;
+/** The middle block's long faces: a brick pier at each end, then five bays of unequal width. 197: the bay over the
+ * door holds four lights between its red columns on both upper floors, the bay beside it two (the top floor) or
+ * at least two (the second floor, the rest behind a tree); 198 and 063: the top floor's middle bay four lights,
+ * the bays beside it two. The outer bays are not seen at the middle block's own width (see LIGHT): they keep
+ * three lights, as the wings' bays. */
+export const MID_PIER = 1.5, MID_LIGHTS = [3, 2, 4, 2, 3];
+/** One light's width on the middle block: the five bays (each its lights, a column and the brick each side of
+ * the window group) fill the face between the piers. 0.97 m, about the wings' 0.95; the bay over the door is
+ * then 4.97 m between its columns' centres. */
+export const LIGHT = (MID_W - 2 * MID_PIER - MID_LIGHTS.length * (COL + 2 * SIDE)) / MID_LIGHTS.reduce((a, n) => a + n, 0);
 
 // ---- the roofs (063, 066; web: dark grey round tiles) -----------------------------------------------------
 export const OVER = 1.3;                       // the eaves stand this far out (066: deep eaves)
@@ -126,7 +150,35 @@ export const WING_RIDGE = 13.5;
 /** The middle block's ridge (063: its roof is about as tall as its top floor and a third). */
 export const MID_RIDGE = 19.4;
 
-// ---- the entrance (web: a marble door surround in the middle of the north front) ---------------------------
-// Its form is not seen in any reference: a door, a pale stone surround, and steps up to the floor's level.
-export const DOOR = { half: 1.15, top: 3.5, frame: 0.45, out: 0.15 };
-export const STEPS = { half: 3.5, n: 6, tread: 0.35, landing: 1.2 };
+// ---- the entrance (197; web: a marble door surround in the middle of the north front) ------------------------
+// 197 is taken square on, a few metres out, looking up. Widths are read as parts of the surround's width, and the
+// surround against the bay's columns (5.0 m apart, LIGHT above); heights against the band (3.95 to 4.95) and the
+// upper windows' sill (5.55), which the photograph shows beside them.
+/** The surround: s from the door's axis (half widths), d out of the wall. 197 across the surround at mid-height,
+ * 875 px: outer pier 110, side opening 85, inner pier 80, door 320, and the same again. Its width is 0.86 of the
+ * bay's columns' spacing (910 px at the cornice; the surround stands nearer the camera, about 7 %), so 4.3 m. */
+export const SURROUND = {
+  half: 2.15,              // its outer edges (197: just inside the red columns)
+  pier: 0.55,              // each outer pier (110 / 875)
+  open: 0.41,              // each narrow side opening (85 / 875)
+  inner: 0.40,             // each pier beside the door (80 / 875)
+  door: 0.785,             // the door's half width (320 / 875: a door 1.57 m wide, two leaves)
+  out: 0.45,               // how far it stands out of the brick (assumed: its sides are not seen square)
+  top: 3.9,                // the openings' head: the door's and the side openings' tops are level, under the name
+  frieze: 4.75,            // the frieze with the name over them (197: about as tall as the band beside it)
+  cornice: [4.88, 5.1],    // a stone cornice slab over the frieze, wider and further out (197)
+};
+/** The door's leaves and the lattice panel over them (197: the panel a fifth of the opening's height). */
+export const LEAVES = { top: 3.25, rail: 3.33, panel: 3.84 };
+/** The small tiled canopy on the cornice (197: a lean-to of round tiles, its ends hipped and turned up, as wide
+ * as the columns' centres; two curled ornaments at the ridge's ends, drawn as plain blocks). */
+export const CANOPY = { half: 2.45, ridgeHalf: 1.45, out: 0.95, eave: 5.15, ridge: 5.6, turn: 0.15 };
+/** The platform the lions stand on and the steps down from it (197: three low risers in all, the platform's edge
+ * and two steps, between sloping cheeks; the platform about half again as wide as the surround). */
+export const PLATFORM = { half: 3.2, out: 2.0, top: 0.45 };
+export const STEPS = { half: 2.2, n: 2, rise: 0.15, tread: 0.35 };
+/** The lions' pedestals (197: either side of the surround, a little outside it, on the platform). The lions are
+ * not drawn. */
+export const PEDESTAL = { at: 2.45, half: 0.35, d: [0.8, 1.6], top: 1.05 };
+/** How far the steps' foot, where `door` is, stands out of the wall. */
+export const STEPS_OUT = PLATFORM.out + STEPS.n * STEPS.tread;

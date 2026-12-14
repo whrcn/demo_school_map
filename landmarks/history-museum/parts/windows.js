@@ -1,7 +1,7 @@
 // The windows' frames: dark red timber set back in the openings before the glass (066, 063).
 // 066: the ground windows are upright, of two lights with two rails across; the upper windows fill a bay in
-// three lights, each with a lattice of thin bars in a band at its top over a rail. 063: the top floor's
-// windows are the same kind.
+// three lights, each with a lattice of thin bars in a band at its top over a rail. 063, 197, 198: the middle
+// block's are the same kind, two, three or four lights to a bay (layout.js).
 import { Boxes } from "../../kit/plan.js";
 import { CROSS_WALLS, MID_WALLS, ROW1, ROW2, ROW3 } from "./common.js";
 import { LOWER, UPPER } from "./layout.js";
@@ -32,10 +32,10 @@ export function windows(b) {
   };
   CROSS_WALLS.forEach((w, i) => {
     for (const [s0, s1] of LOWER[i].low) draw(w, s0, s1, ROW1, 2, 0);
-    for (const [s0, s1] of LOWER[i].up) draw(w, s0, s1, ROW2, 3, 0.75);
+    for (const [s0, s1, n] of LOWER[i].up) draw(w, s0, s1, ROW2, n, 0.75);
   });
   MID_WALLS.forEach((w, i) => {
-    for (const [s0, s1] of UPPER[i].up) draw(w, s0, s1, ROW3, 3, 0.6);
+    for (const [s0, s1, n] of UPPER[i].up) draw(w, s0, s1, ROW3, n, 0.6);
   });
   bx.flush(b);
 }

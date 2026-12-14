@@ -46,18 +46,32 @@ its west end (52.58 m), d into the building from it (20.99 m deep).
 **The outline is coarse.** The university's pages say the plan is a cross; OpenStreetMap has one rectangle. The
 cross is drawn inside it: a middle block 22 m wide over the whole depth, and two wings standing back 3 m from the
 north and south sides (063: the middle block's lower eave turns its corner in front of the west wing's roof). Both
-numbers are estimated. Nothing is drawn outside the rectangle but the eaves and the entrance's steps.
+numbers are estimated. Nothing is drawn outside the rectangle but the eaves and the entrance's platform and steps.
+
+**What 197 and 198 say about the plan.** 198 (and 063, once 198 is read beside it) shows the top floor's north
+face only three bays wide between red columns, two lights, four lights and two lights, about 12 m by the lights'
+width, with its 歇山 ridge along the face, so it is less deep than it is wide; 198 and 063 show the lower eave's
+corner and the middle block's corner column a metre or two beyond the top floor's corner. That makes a middle
+block nearer 14 to 16 m than 22 m wide, under a top floor of about 12 by under 12 m. It is read through
+perspective, not seen square, and the top floor's depth and how its roofs meet the wings' are not seen at all, so
+the plan and the top floor are left as they were: the top floor keeps the middle block's 22 m with a bay of three
+lights more at each end than 198 shows. Nothing in 197 or 198 bears on the cross's south arm.
 
 ## Heights (all estimated; metres above the ground at the door)
 No photo sphere shows the building. The heights are the storey count (the university's pages: three storeys in the
-middle, two at the sides; 063 and 066 show them) with storey heights of the kind, proportioned by scale on 066
-from its ground windows (taken as 1.0 m wide).
+middle, two at the sides; 063, 066 and 197 show them) with storey heights of the kind, proportioned by scale on 066
+from its ground windows (taken as 1.0 m wide). 197 set the plinth's height, the floor at the door and the
+entrance's heights against the band and the upper sill beside them.
 
 | What | Height | Read from |
 | --- | --- | --- |
 | walls' foot (`FOOT`) | -3.6 | `pack.py ground` at the door: the ground falls 2.7 m to the south corners |
-| plinth's top, ground floor | 1.0 | 066: the pale plinth about a ground window's width tall |
-| ground windows | 1.4 to 3.4 | 066: upright, about twice as tall as wide |
+| the platform at the door, the floor | 0.45, 0.6 | 197: three risers of about 0.15 m, then the door's sill |
+| plinth's top | 1.8 | 197 and 066: the pale stone a little more than half as tall as the brick over it to the band |
+| ground windows | 1.85 to 3.75 | 066: upright, about twice as tall as wide, from the plinth to just under the band |
+| the door, the side openings | 0.6 to 3.9, 1.8 to 3.9 | 197: their heads level, under the frieze; the side openings over a dado as high as the plinth |
+| the door surround's frieze, cornice | 3.9 to 4.75, 4.75 to 5.1 | 197: the frieze level with the band beside it |
+| the canopy | 5.0 to 5.6 (ornaments to 6.0) | 197: its ridge at the upper windows' sill |
 | band and cornice between the floors | 3.95 to 4.95 | 066 |
 | upper windows | 5.55 to 8.15 | 066 |
 | painted beam | 8.3 to 8.95 | 066 |
@@ -72,10 +86,10 @@ from its ground windows (taken as 1.0 m wide).
 | Part | File | What | Source |
 | --- | --- | --- | --- |
 | sizes | `parts/common.js` | the frame, the cross, every height and rhythm | 063, 066, the web |
-| layout | `parts/layout.js` | where the windows and the red columns stand on each wall | 066 (the wings' north faces), 063 (the middle block); the rest by the same rule |
-| walls | `parts/walls.js` | grey brick, pale plinth, band and cornice, red columns, painted beam and brackets, glass | 066, 063, the web (grey brick) |
-| windows | `parts/windows.js` | red frames: ground windows of two lights, upper windows of three lights with a lattice band | 066, 063 |
+| layout | `parts/layout.js` | where the windows and the red columns stand on each wall; the middle block's bays of three, two, four, two and three lights, the door under the four | 066 (the wings' north faces), 197 and 198 (the middle block's bays round the door and on the top floor); the rest by the same rule |
+| walls | `parts/walls.js` | grey brick, pale plinth, band and cornice, red columns, painted beam and brackets, glass; the door's opening | 066, 063, 197, the web (grey brick) |
+| windows | `parts/windows.js` | red frames: ground windows of two lights, upper windows of two to four lights with a lattice band | 066, 063, 197, 198 |
 | roof | `parts/roof.js` | the wings' 歇山 roofs, the middle block's lower eave and its 歇山 top roof, red gables | 063, 066, the web (单檐 and 重檐歇山, grey round tiles) |
 | ridges | `parts/ridges.js` | ridge bands, hips, gable edges, ornaments as plain blocks | 063, 065, 067 |
-| entrance | `parts/entrance.js` | a pale stone door surround, a red double door, steps | the web (a marble door surround in the middle of the north front); its form is not seen |
+| entrance | `parts/entrance.js` | a pale stone surround (piers, narrow dark lattice openings, a frieze with a plain panel for the name, a cornice), dark double doors with a lattice and a lattice panel over them, a small tiled canopy with turned-up ends and two ornaments (plain blocks), a platform with two plain pedestals, two steps between sloping cheeks | 197 (square on); the web (a marble door surround). The lions, the lettering, the plaques and the lamps are not drawn |
 | shapes | `parts/shapes.js` | a face turned a given way, a solid of eight corners | copied from `../west-building` |

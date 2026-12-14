@@ -16,13 +16,13 @@
  "scale": 1,
  "door": {
   "model": [
-   -1.86,
-   -13.42
+   -1.81,
+   -13.13
   ],
   "map": [
-   -16702.8,
-   -6971.0
+   -16702.7,
+   -6971.3
   ]
  },
- "estimated": "The south side, the wing ends and the door, which no photograph shows, follow the north side's rule; the cross plan is drawn inside OpenStreetMap's rectangle; ridge ornaments are plain blocks."
+ "estimated": "The south side and wing ends, which no photograph shows, copy the north side; the middle block's width and the cross plan inside OpenStreetMap's outline are guesses; the door's lions are left out."
 }
