@@ -1,0 +1,45 @@
+node_modules/
+dist/
+# Every other school builds into dist-<id>/ (vite.config.ts).
+dist-*/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+
+# Claude Code session state stays local. Shared from here: the skill that ports this project
+# to another university, the skill that walks the campus as a made-up figure, the skill that
+# gives the walker views their street look in another world model, and the skill that draws one
+# real building in detail from code.
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/campus-world-model/
+!.claude/skills/campus-walker/
+!.claude/skills/street-look/
+!.claude/skills/landmark-from-code/
+
+# Raw scraped snapshots of non-open-licensed sources stay local (see data/sources.json
+# for URL, fetch date and hash of every snapshot). OSM extracts (ODbL) and the elevation tiles
+# (LINZ, CC BY 3.0 NZ) are committed.
+data/raw/*
+!data/raw/osm/
+!data/raw/terrain/
+!data/raw/naturalearth/
+!data/raw/README.md
+
+# Playwright
+test-results/
+playwright-report/
+e2e/screenshots/
+.env
+.env.*
+
+# Task brief for the build agent; contains a local filesystem path, so it stays local.
+GOAL.md
+
+# The walker's controller: its port and token, its log, and pictures of the view. Local only.
+.walker/
+
+# Local client-side memory for Campus Venue MCP agents.
+.venue-memory/

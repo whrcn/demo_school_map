@@ -1,0 +1,3295 @@
+/* UoA World Model: interface styles. Dark glass panels over the 3D scene; one accent colour. */
+
+:root {
+  --ink: #0f1b25;
+  --panel: rgba(16, 28, 38, 0.9);
+  --panel-solid: #14222e;
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #eef3f6;
+  --muted: #a3b3bf;
+  --accent: #ffb454;
+  --accent-ink: #1a1206;
+  --teal: #6ed3c8;
+  --warn: #ffd591;
+  --radius: 12px;
+  --shadow: 0 10px 34px rgba(5, 12, 18, 0.34), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --gap: 12px;
+  /* The gap, or more where the page runs under a phone's notch, rounded corners or home bar. */
+  --edge-l: max(var(--gap), env(safe-area-inset-left, 0px));
+  --edge-r: max(var(--gap), env(safe-area-inset-right, 0px));
+  --edge-b: max(var(--gap), env(safe-area-inset-bottom, 0px));
+  --top: 60px;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #dfe8ec;
+  color: var(--text);
+  font: 14px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+}
+
+/* ---- Scene -------------------------------------------------------------------------------- */
+
+.scene,
+.stage,
+.labels {
+  position: absolute;
+  inset: 0;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.labels {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lbl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 230px;
+  padding: 3px 8px 3px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(15, 27, 37, 0.88);
+  color: #f4f7f9;
+  font: 600 11px/1.25 var(--font);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+  box-shadow: 0 2px 8px rgba(5, 12, 18, 0.25);
+  will-change: transform;
+}
+
+/* Labels never take pointer events: the scene hit-tests them, so drags that start on a label
+   still rotate the map. */
+.lbl.on {
+  opacity: 1;
+}
+
+.lbl b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A label with no code holds the whole name in <b>: a long one ends in an ellipsis inside the pill. */
+.lbl b:only-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lbl span {
+  overflow: hidden;
+  font-weight: 500;
+  opacity: 0.86;
+  text-overflow: ellipsis;
+}
+
+.lbl i {
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+
+.lbl-building.teach b {
+  color: var(--accent);
+}
+
+.lbl-building:not(.teach) {
+  background: rgba(15, 27, 37, 0.62);
+  font-weight: 500;
+}
+
+.lbl-building.hot,
+.lbl-room.hot {
+  border-color: var(--accent);
+  background: rgba(15, 27, 37, 0.97);
+}
+
+.lbl-room {
+  padding: 2px 7px 2px 5px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.lbl-room::before,
+.kind-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b5bcc4;
+  content: "";
+}
+
+.kind-lectureTheatre::before,
+.kind-dot.kind-lectureTheatre {
+  background: #e27d5a;
+}
+.kind-teaching::before,
+.kind-dot.kind-teaching {
+  background: #ecb45c;
+}
+.kind-computerLab::before,
+.kind-dot.kind-computerLab {
+  background: #5fa3b8;
+}
+.kind-lab::before,
+.kind-dot.kind-lab {
+  background: #78b37f;
+}
+.kind-studio::before,
+.kind-dot.kind-studio {
+  background: #b98abc;
+}
+.kind-study::before,
+.kind-dot.kind-study {
+  background: #8f9de0;
+}
+.kind-library::before,
+.kind-dot.kind-library {
+  background: #a58a7c;
+}
+.kind-studentHub::before,
+.kind-dot.kind-studentHub {
+  background: #e58aae;
+}
+/* Unnamed spaces: square swatches in the day colours of their floors (palette.ts, DAY.space). */
+.kind-dot[class*="space-"] {
+  border-radius: 2px;
+}
+.kind-dot.space-office {
+  background: #d9c7a2;
+}
+.kind-dot.space-lab {
+  background: #c2d6bd;
+}
+.kind-dot.space-learning {
+  background: #f2d9a4;
+}
+.kind-dot.space-toilet {
+  background: #bdd3e2;
+}
+.kind-dot.space-stairs {
+  background: #bab4aa;
+}
+.kind-dot.space-amenity {
+  background: #ebc5cb;
+}
+.kind-dot.space-other {
+  background: #e2dccd;
+}
+
+.space-tip {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: 220px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  font-size: 12.5px;
+  line-height: 1.3;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
+}
+.space-tip-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.space-tip-source {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.lbl-room.sel {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lbl-room.sel::before {
+  background: var(--accent-ink);
+}
+
+.lbl-room.busy:not(.sel) {
+  border-color: rgba(255, 180, 84, 0.7);
+}
+
+/* Signs on stairs, lifts and toilets: a glyph masked out of the label's own colour. */
+.lbl-sign {
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 6px;
+  background: rgba(51, 66, 79, 0.92);
+}
+.lbl-sign b {
+  display: none;
+}
+.lbl-sign::after {
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  content: "";
+  -webkit-mask: var(--glyph) center / contain no-repeat;
+  mask: var(--glyph) center / contain no-repeat;
+}
+.sign-toilet,
+.sign-accessible,
+.sign-shower {
+  background: rgba(36, 102, 168, 0.92);
+}
+.sign-stairs {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 21h6v-5h5v-5h5V6h4' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/></svg>");
+}
+.sign-lift {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3.5' y='2' width='17' height='20' rx='2.5' fill='none' stroke='black' stroke-width='2.2'/><path d='M12 5.5l4 4.5H8zM12 18.5l4-4.5H8z'/></svg>");
+}
+.sign-toilet {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='6.5' cy='3.5' r='2.3'/><path d='M3.5 7h6v7.5H8.2V22H4.8v-7.5H3.5z'/><path d='M12 1v22' stroke='black' stroke-width='1.2'/><circle cx='17.5' cy='3.5' r='2.3'/><path d='M15.5 7h4l2.5 8h-2.6v7h-3.8v-7H13z'/></svg>");
+}
+.sign-accessible {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='10' cy='3' r='2.3'/><path d='M8.6 6.5h2.8v4.5h5.4v2.6H8.6z'/><path d='M16.2 13.6l2.6 6 2.2-1' fill='none' stroke='black' stroke-width='2.2'/><path d='M6.8 10.2a6.4 6.4 0 1 0 8.6 8.4' fill='none' stroke='black' stroke-width='2.4'/></svg>");
+}
+.sign-shower {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1v4' stroke='black' stroke-width='2.4'/><path d='M4.5 12a7.5 7.5 0 0 1 15 0z'/><path d='M7.5 15l-1.2 3M12 15v3M16.5 15l1.2 3M6 20.5l-.6 1.5M12 20.5V22M18 20.5l.6 1.5' stroke='black' stroke-width='2' stroke-linecap='round'/></svg>");
+}
+
+/* ---- Buttons ------------------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+a.btn {
+  color: inherit;
+  text-decoration: none;
+}
+
+.btn.square {
+  flex: none;
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+.btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(24, 40, 53, 0.96);
+}
+
+.btn[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.btn.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.primary:hover {
+  background: #ffc373;
+}
+
+.btn.ghost {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn.wide {
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.icon {
+  flex: none;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---- Top bar ------------------------------------------------------------------------------ */
+
+.topbar {
+  position: absolute;
+  z-index: 30;
+  top: var(--gap);
+  right: var(--edge-r);
+  left: var(--edge-l);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
+}
+
+.topbar-spacer {
+  flex: 1;
+  pointer-events: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  white-space: nowrap;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  line-height: 38px;
+}
+
+.brand-name {
+  font: 600 19px/38px var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.brand-tag {
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.chip {
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip-mode {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(110, 211, 200, 0.16);
+  color: var(--teal);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.chip.preview .chip-mode {
+  background: rgba(255, 180, 84, 0.18);
+  color: var(--accent);
+}
+
+.chip-date,
+.chip-week,
+.chip-weather {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.chip-week::before,
+.chip-weather::before {
+  margin-right: 8px;
+  color: rgba(255, 255, 255, 0.25);
+  content: "·";
+}
+
+/* ---- Panels ------------------------------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 10px 8px 16px;
+}
+
+.panel-head h2 {
+  font: 600 18px/1.2 var(--font-display);
+  outline: none;
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 16px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.hint {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hint.warn {
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 180, 84, 0.09);
+  color: var(--warn);
+}
+
+.list-title {
+  margin: 16px 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Search */
+
+.search-panel {
+  top: var(--top);
+  bottom: var(--gap);
+  left: var(--gap);
+  width: min(390px, calc(100vw - 2 * var(--gap)));
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px 6px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+.search-field:focus-within {
+  border-color: var(--accent);
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+}
+
+.search-field input::placeholder {
+  color: #8496a3;
+}
+
+.count {
+  margin: 8px 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.result-main {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  text-align: left;
+}
+
+.result.active .result-main,
+.result-main:hover {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.result-main[aria-disabled="true"] {
+  cursor: default;
+}
+
+.result-kind {
+  color: var(--teal);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.type-building .result-kind,
+.type-campus .result-kind {
+  color: var(--accent);
+}
+
+.result-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 15px;
+}
+
+.result-title b {
+  font-variant-numeric: tabular-nums;
+}
+
+.result-meta {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.result-note {
+  color: var(--warn);
+  font-size: 12px;
+}
+
+.sessions {
+  margin: 2px 0 8px 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+.session {
+  display: grid;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+}
+
+.session:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.session-when {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.session-where {
+  font-weight: 600;
+}
+
+.session-note {
+  color: #8496a3;
+  font-size: 11.5px;
+}
+
+/* Time */
+
+.time-panel {
+  top: var(--top);
+  right: var(--gap);
+  width: min(340px, calc(100vw - 2 * var(--gap)));
+  max-height: calc(100% - var(--top) - var(--gap));
+}
+
+.segmented {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.segmented button {
+  flex: 1;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.segmented button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.big-time {
+  display: grid;
+  margin: 10px 0 2px;
+}
+
+.big-time b {
+  font: 600 40px/1.05 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.big-time small {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-line {
+  margin-top: 8px;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.fields {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.fields label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.fields input[type="date"],
+.fields input[type="time"],
+select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  font-size: 15px;
+}
+
+select option,
+select optgroup {
+  background: var(--panel-solid);
+  color: var(--text);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.weekdays button {
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.weekdays button.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.slider-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -8px;
+  color: #8496a3;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.section h3 {
+  margin: 20px 0 6px;
+  font: 600 17px/1.25 var(--font-display);
+}
+
+/* ---- Campus status strip ------------------------------------------------------------------ */
+
+.status {
+  position: absolute;
+  z-index: 20;
+  bottom: var(--edge-b);
+  left: var(--edge-l);
+  max-width: min(430px, calc(100vw - var(--edge-l) - var(--edge-r)));
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+/* Shut, the panel is a button with the campus's name, in the corner it opens from, and the walk a
+   button beside it. */
+.campus-dock {
+  position: absolute;
+  z-index: 20;
+  bottom: var(--edge-b);
+  left: var(--edge-l);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - var(--edge-l) - var(--edge-r));
+}
+
+/* In the row, the campus's name gives way first, to its ellipsis. */
+.campus-dock .status-toggle {
+  position: static;
+  min-width: 0;
+}
+
+.status-toggle {
+  position: absolute;
+  z-index: 20;
+  bottom: var(--edge-b);
+  left: var(--edge-l);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100vw - var(--edge-l) - var(--edge-r));
+  height: 40px;
+  padding: 0 10px 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.status-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(24, 40, 53, 0.96);
+}
+
+.status-toggle .icon:first-child {
+  color: var(--accent);
+}
+
+.status-toggle .icon:last-child {
+  color: var(--muted);
+}
+
+.status-toggle-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Classes timetabled now, as on the building labels. */
+.status-toggle-count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+
+.status-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.status-term {
+  flex: 1;
+  min-width: 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+/* Beside the first line, partly in the panel's padding, without making the line taller or much shorter. */
+.status-hide.btn.ghost {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: -5px -9px -5px 0;
+  color: var(--muted);
+}
+
+.status-hide.btn.ghost:hover {
+  color: var(--text);
+}
+
+.status-detail {
+  margin-top: 2px;
+}
+
+.status-hint {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.campus-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.campus-more select {
+  height: 28px;
+  max-width: 100%;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.campus-more.on select {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.campus-more option {
+  background: var(--panel-solid);
+  color: var(--text);
+}
+
+.campus-tabs button {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.campus-tabs button:hover {
+  color: var(--text);
+}
+
+.campus-tabs button.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The way back to the page of every school's map, after the campuses. */
+.campus-home {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.campus-home:hover {
+  color: var(--text);
+}
+
+/* ---- Building view ------------------------------------------------------------------------ */
+
+.floors {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  right: var(--gap);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 2 * var(--top) - 30px);
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  transform: translateY(-50%);
+}
+
+.floors-title {
+  padding: 0 6px 6px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Lowest floor at the bottom, like the building. Overflow scrolls upwards. */
+.floors ol {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.floor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 76px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.floor:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.floor.has-rooms {
+  color: var(--text);
+}
+
+.floor.on {
+  border-color: var(--accent);
+  background: rgba(255, 180, 84, 0.16);
+  color: var(--accent);
+}
+
+/* The ground, between the floor a building is entered at and the floors under it. */
+.floors-ground {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 2px;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.floors-ground::before,
+.floors-ground::after {
+  flex: 1;
+  border-top: 1px dashed var(--muted);
+  content: "";
+}
+
+.floor-count {
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.floor-busy {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* What the campus map leaves out of a floor: a ring where it draws a little, a dash where nothing. */
+.floor-mark {
+  flex: none;
+  box-sizing: border-box;
+}
+
+.floor-mark.partial {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+}
+
+.floor-mark.blank {
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--muted);
+}
+
+.floors-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 6px 0 0;
+  padding: 6px 6px 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.floors-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dock {
+  position: absolute;
+  z-index: 20;
+  bottom: var(--gap);
+  left: var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(410px, calc(100vw - 2 * var(--gap)));
+  max-height: calc(100% - var(--top) - var(--gap));
+  pointer-events: none;
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+.building-bar,
+.room-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.building-id {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 10px;
+}
+
+.building-id b {
+  color: var(--accent);
+  font: 600 26px/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.building-name {
+  font: 600 17px/1.25 var(--font-display);
+}
+
+.building-id small {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.room-select {
+  display: block;
+  margin-top: 10px;
+}
+
+.room-select select {
+  width: 100%;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-spaces .legend-title {
+  flex-basis: 100%;
+}
+
+.bar-note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.room-card {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.room-card header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.room-card .kind-dot {
+  width: 11px;
+  height: 11px;
+}
+
+.room-card h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 9px;
+  font: 600 18px/1.2 var(--font-display);
+}
+
+.room-card h3 b {
+  font-variant-numeric: tabular-nums;
+}
+
+.room-card h3 span {
+  font-weight: 400;
+  color: #d6dfe5;
+}
+
+.room-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.precision {
+  margin-top: 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(110, 211, 200, 0.1);
+  color: var(--teal);
+  font-size: 12px;
+}
+
+.precision-extra {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+.precision-floor,
+.precision-building,
+.precision-blank,
+.precision-indexed {
+  border: 1px dashed rgba(255, 213, 145, 0.5);
+  background: rgba(255, 180, 84, 0.08);
+  color: var(--warn);
+}
+
+.room-schedule {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.room-schedule h4 {
+  margin: 8px 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.room-schedule h4:first-child {
+  margin-top: 0;
+}
+
+.room-schedule.none p {
+  margin: 3px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.classes {
+  display: grid;
+  gap: 4px;
+}
+
+.class-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 0 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.class-row.live {
+  background: rgba(255, 180, 84, 0.16);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.class-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.class-kind {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.fineprint {
+  margin-top: 8px;
+  color: #8496a3;
+  font-size: 11.5px;
+}
+
+/* ---- Misc --------------------------------------------------------------------------------- */
+
+.attribution {
+  position: absolute;
+  z-index: 10;
+  right: var(--gap);
+  bottom: var(--gap);
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(16, 28, 38, 0.72);
+  color: #d5dee4;
+  font-size: 11px;
+  text-decoration: none;
+  /* It shares the foot of the screen with the campus's and the walk's buttons (at most 380 px wide where it could
+     reach them, below): it gives way, to its ellipsis, before it would run under them. The phone's layout, which
+     puts it below them, sets its own. */
+  max-width: calc(100vw - var(--gap) - var(--edge-l) - 388px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attribution:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.splash,
+.notice {
+  position: absolute;
+  z-index: 50;
+  top: 50%;
+  left: 50%;
+  max-width: min(420px, calc(100vw - 2 * var(--gap)));
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.notice {
+  top: calc(var(--top) + 8px);
+  transform: translate(-50%, 0);
+  color: var(--warn);
+}
+
+/* ---- Narrow screens ----------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .hide-text-sm .btn-text {
+    display: none;
+  }
+  .chip-week,
+  .chip-weather {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gap: 8px;
+    --top: 54px;
+  }
+
+  .topbar {
+    gap: 6px;
+  }
+
+  .brand {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  /* A long school name (TopBar.tsx) is drawn at 14.5 px, the size other names take under 384 px, so it fits the bar. */
+  .brand-name.long {
+    font-size: 14.5px;
+  }
+
+  .brand-tag {
+    display: none;
+  }
+
+  .btn {
+    padding: 0 10px;
+  }
+
+  .hide-text-xs .btn-text,
+  .chip-date,
+  .chip-mode {
+    display: none;
+  }
+
+  /* Inside a building the Campus button takes the place of the site name. */
+  .in-building .brand {
+    display: none;
+  }
+
+  .chip.preview {
+    border-color: var(--accent);
+  }
+
+  .search-panel,
+  .time-panel {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    background: rgba(16, 28, 38, 0.98);
+    z-index: 70;
+  }
+
+  .status {
+    right: var(--edge-r);
+    bottom: 34px;
+    max-width: none;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  /* Above the attribution, which runs along the foot of the screen. */
+  .campus-dock {
+    bottom: 34px;
+  }
+
+  .status-toggle,
+  .walk-start {
+    font-size: 13px;
+  }
+
+  .status-hint {
+    display: none;
+  }
+
+  .attribution {
+    right: 50%;
+    bottom: 6px;
+    max-width: calc(100vw - 16px);
+    overflow: hidden;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transform: translateX(50%);
+  }
+
+  .in-building .attribution {
+    display: none;
+  }
+
+  /* Floors become a horizontal strip under the top bar. */
+  .floors {
+    top: var(--top);
+    right: var(--gap);
+    left: var(--gap);
+    flex-direction: row;
+    align-items: center;
+    max-height: none;
+    padding: 5px 6px;
+    transform: none;
+  }
+
+  .floors-title {
+    padding: 0 8px 0 4px;
+  }
+
+  /* No room for it in the strip; the note in the building bar says the same of the open floor. */
+  .floors-legend {
+    display: none;
+  }
+
+  /* Lowest floor on the left; higher floors scroll in from the right. */
+  .floors ol {
+    flex: 1;
+    min-width: 0;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .floor {
+    width: auto;
+    min-width: 44px;
+    height: 36px;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  /* In the strip the ground stands upright between two floors, with no word. */
+  .floors-ground {
+    padding: 4px 3px;
+  }
+
+  .floors-ground span,
+  .floors-ground::after {
+    display: none;
+  }
+
+  .floors-ground::before {
+    align-self: stretch;
+    border-top: none;
+    border-left: 1px dashed var(--muted);
+  }
+
+  .dock {
+    right: var(--gap);
+    width: auto;
+    max-height: 46%;
+    gap: 6px;
+  }
+
+  .room-schedule.none p {
+    display: none;
+  }
+
+  .in-building .legend {
+    display: none;
+  }
+
+  .room-schedule.none strong {
+    margin-right: 8px;
+  }
+
+  .precision {
+    margin-top: 6px;
+    padding: 5px 8px;
+  }
+
+  .room-schedule {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .building-bar,
+  .room-card {
+    padding: 10px 12px;
+  }
+
+  .building-id b {
+    font-size: 22px;
+  }
+
+  .lbl {
+    font-size: 10.5px;
+  }
+}
+
+/* The smallest phones: the top bar tightens so that the source link still fits beside the site name. */
+@media (max-width: 383px) {
+  .topbar {
+    gap: 5px;
+  }
+
+  .brand {
+    padding: 0 8px;
+  }
+
+  .brand-name {
+    font-size: 14.5px;
+  }
+
+  /* A long name (TopBar.tsx) one step smaller again, so that it fits until the source link goes at 344 px. */
+  .brand-name.long {
+    font-size: 13px;
+  }
+
+  .topbar .btn {
+    padding: 0 8px;
+  }
+
+  .topbar .btn.square {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 344px) {
+  .in-campus #repo-link {
+    display: none;
+  }
+}
+
+/* ---- The walk: the view takes the screen, with a game's panels in its corners ------------------- */
+
+/* Prominent primary call-to-action beside the campus button: the way into Play mode. */
+.walk-start {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px 0 14px;
+  border: 1px solid #ffd494;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffc36d 0%, var(--accent) 55%, #f09526 100%);
+  box-shadow: 0 6px 20px -4px rgba(255, 180, 84, 0.55), 0 0 0 1px rgba(255, 180, 84, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  color: #101920;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.walk-start:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -4px rgba(255, 180, 84, 0.72), 0 0 0 1px rgba(255, 212, 148, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.walk-start:active {
+  transform: translateY(0);
+}
+
+/* Quiet glass in the corners, the accent for whatever is chosen, so that the campus stays the picture. */
+.hud {
+  --hud-glass: rgba(14, 24, 32, 0.6);
+  --hud-strong: rgba(12, 21, 29, 0.9);
+  --hud-line: rgba(255, 255, 255, 0.1);
+  --hud-hover: rgba(255, 255, 255, 0.08);
+  --hud-text-2: rgba(238, 243, 246, 0.7);
+  --hud-text-3: rgba(238, 243, 246, 0.46);
+  --hud-edge: 18px;
+  --hud-l: max(var(--hud-edge), env(safe-area-inset-left, 0px));
+  --hud-r: max(var(--hud-edge), env(safe-area-inset-right, 0px));
+  --hud-b: max(var(--hud-edge), env(safe-area-inset-bottom, 0px));
+  --hud-t: max(var(--hud-edge), env(safe-area-inset-top, 0px));
+  position: absolute;
+  z-index: 25;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Soft shade along the top and the foot, so that small words read over a bright sky or street. */
+.hud::before,
+.hud::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  content: "";
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hud::before {
+  top: 0;
+  height: 110px;
+  background: linear-gradient(rgba(5, 12, 18, 0.32), rgba(5, 12, 18, 0));
+}
+
+.hud::after {
+  bottom: 0;
+  height: 170px;
+  background: linear-gradient(rgba(5, 12, 18, 0), rgba(5, 12, 18, 0.38));
+}
+
+.hud-corner {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud-corner > * {
+  pointer-events: auto;
+}
+
+.hud-card {
+  border: 1px solid var(--hud-line);
+  border-radius: 16px;
+  background: var(--hud-glass);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hud button {
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.hud kbd {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  color: var(--hud-text-2);
+  font: 650 10.5px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top left: the site's name, how the walker gets about, and the way out. */
+.hud-tl {
+  top: var(--hud-t);
+  left: var(--hud-l);
+  align-items: stretch;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+}
+
+.hud-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hud-names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.hud-title {
+  color: var(--text);
+  font: 700 15px/1.2 var(--font-display);
+  white-space: nowrap;
+}
+
+.hud-sub {
+  overflow: hidden;
+  color: var(--hud-text-2);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px 0 12px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.hud .hud-btn {
+  border: 1px solid var(--hud-line);
+  background: var(--hud-glass);
+}
+
+.hud .hud-btn:hover {
+  background: var(--hud-strong);
+}
+
+/* Top right: a walk to a place, and the eye that hides the panels. */
+.hud-tr {
+  z-index: 2;
+  top: var(--hud-t);
+  right: var(--hud-r);
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hud-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+}
+
+.hud-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.hud-tool:hover,
+.hud-tool[aria-expanded="true"] {
+  background: var(--hud-hover);
+}
+
+.hud-tool .icon:first-child {
+  color: var(--accent);
+}
+
+.hud-eye .icon:first-child {
+  color: var(--text);
+}
+
+/* The time the view shows, as the top bar's chip: now, or a preview in the accent. */
+.hud-time {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 8px 0 10px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.hud-time-mode {
+  color: var(--hud-text-2);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hud-time.preview .hud-time-mode,
+.hud-time.preview .hud-time-clock {
+  color: var(--accent);
+}
+
+/* On a phone only the time, in the accent when it is a preview; its label says which. */
+.hud.touch .hud-time-mode {
+  display: none;
+}
+
+.hud.touch .hud-time {
+  padding: 0 4px 0 6px;
+}
+
+.hud-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--hud-line);
+}
+
+.hud-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(340px, calc(100vw - var(--hud-l) - var(--hud-r)));
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  padding: 12px;
+  background: var(--hud-strong);
+}
+
+.hud-menu[hidden] {
+  display: none;
+}
+
+/* With a mouse, the menu keeps above the speed and a building's way in, scrolling if it must. */
+.hud:not(.touch) .hud-menu {
+  max-height: calc(100vh - 300px);
+}
+
+.walker-go {
+  display: flex;
+  gap: 6px;
+}
+
+.walker-go input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--hud-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.walker-go .btn {
+  height: 36px;
+  box-shadow: none;
+}
+
+.hud .walker-wander {
+  height: 32px;
+  border: 1px dashed var(--hud-line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hud .walker-wander:hover,
+.hud .walker-wander.on {
+  border-style: solid;
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.walker-keys,
+.walker-note {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.walker-note {
+  color: #8496a3;
+}
+
+/* Bottom left: where the walker is, on a sign like a street's, and what a walk to a place came to. */
+.hud-bl {
+  bottom: var(--hud-lift, var(--hud-b));
+  left: var(--hud-l);
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: min(440px, calc(50vw - 180px));
+}
+
+.hud-sign {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #0e5a54;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 3px 10px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud-message {
+  max-width: 100%;
+  padding: 7px 11px;
+  border-radius: 10px;
+  color: var(--teal);
+  font-size: 12.5px;
+}
+
+/* At the foot in the middle: how to steer, and how the walker gets about. */
+.hud-bc {
+  bottom: var(--hud-b);
+  left: 50%;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+
+.hud-hint {
+  max-width: min(720px, 46vw);
+  color: var(--hud-text-2);
+  font-size: 12px;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.hud-rides {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+}
+
+.hud-rides button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px 0 13px;
+  border-radius: 11px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.hud-rides button:hover {
+  background: var(--hud-hover);
+}
+
+.hud-rides button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hud-rides button.on kbd {
+  background: rgba(26, 18, 6, 0.12);
+  box-shadow: none;
+  color: rgba(26, 18, 6, 0.75);
+}
+
+/* Bottom right: speed, height and the view; a building's way in, up, down and out above them. */
+.hud-br {
+  right: var(--hud-r);
+  bottom: var(--hud-b);
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hud-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 268px;
+  padding: 12px 12px 8px 14px;
+}
+
+.hud-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-gauge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--hud-text-2);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.hud-alt {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-speed {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+#walker-speed {
+  font-size: 38px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.hud-unit {
+  color: var(--hud-text-2);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.hud-meter {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hud-meter span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: width 0.12s linear;
+}
+
+.hud-views {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hud-line);
+  color: var(--hud-text-2);
+}
+
+.hud-views > .icon {
+  flex: none;
+  margin: 0 5px 0 1px;
+}
+
+.hud-views button {
+  flex: 1;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--hud-text-2);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.hud-views button:hover {
+  background: var(--hud-hover);
+  color: var(--text);
+}
+
+.hud-views button.on {
+  background: rgba(255, 255, 255, 0.13);
+  color: var(--text);
+}
+
+.hud-views kbd {
+  margin-left: 4px;
+}
+
+.hud .walker-moves {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.hud-moves {
+  right: var(--hud-r);
+  bottom: calc(var(--hud-b) + var(--hud-lift-r, 0px) + 126px);
+  align-items: flex-end;
+}
+
+.hud.hud-indoor:not(.touch) .hud-moves {
+  right: calc(var(--hud-r) + 100px);
+  bottom: var(--hud-b);
+}
+
+.hud.touch .hud-moves {
+  bottom: calc(var(--hud-b) + var(--hud-lift-r, 0px) + 188px);
+}
+
+.hud .walker-moves button {
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid rgba(110, 211, 200, 0.5);
+  border-radius: 999px;
+  background: rgba(10, 40, 40, 0.72);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.hud .walker-moves button:hover {
+  background: rgba(14, 58, 56, 0.9);
+}
+
+/* Hidden, the panels leave the view clean: only the eye that brings them back stays, and on a
+   touch screen the controls the thumbs steer with. */
+.hud-hidden::before,
+.hud-hidden::after {
+  opacity: 0;
+}
+
+.hud-hidden .hud-corner:not(.hud-thumb-r) > :not(.hud-toolbar, .hud-stick-wrap) {
+  visibility: hidden;
+}
+
+.hud-hidden .hud-toolbar > :not(.hud-eye) {
+  display: none;
+}
+
+/* The stick: one thumb goes and turns. Ticks on its ring show the four ways to push it. */
+.hud-stick-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.walker-stick {
+  display: grid;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 124'><g fill='%23eef3f6' fill-opacity='.7'><path d='M62 9l7 9H55zM62 115l7-9H55zM9 62l9-7v14zM115 62l-9-7v14z'/></g></svg>")
+      center / 100% 100% no-repeat,
+    radial-gradient(circle, rgba(16, 28, 38, 0.38) 0 55%, rgba(16, 28, 38, 0.66) 100%);
+  box-shadow: var(--shadow);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.walker-knob {
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(238, 243, 246, 0.88);
+  box-shadow: 0 4px 14px rgba(5, 12, 18, 0.4);
+  pointer-events: none;
+  transition: transform 0.14s ease;
+}
+
+.walker-stick.held {
+  border-color: rgba(255, 180, 84, 0.7);
+}
+
+.walker-stick.held .walker-knob {
+  background: var(--accent);
+  transition: none;
+}
+
+.hud-caption {
+  color: var(--hud-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Flying on a touch screen: held to climb or come down, under the right thumb. */
+.hud-holds {
+  display: flex;
+  gap: 10px;
+}
+
+.hud-hold {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(14, 24, 32, 0.72) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hud-hold.held {
+  background: var(--accent) !important;
+  color: var(--accent-ink);
+}
+
+/* The walker's name over its head, in the site's amber, and what it says in a bubble above. */
+.lbl-walker {
+  border-color: transparent;
+  background: rgba(255, 180, 84, 0.94);
+  color: var(--accent-ink);
+}
+
+.hud-game-tool {
+  background: rgba(255, 180, 84, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 180, 84, 0.34);
+  color: #ffd9a0;
+}
+
+.hud-game-tool:hover {
+  background: rgba(255, 180, 84, 0.24);
+}
+
+.hud-game-tool.on {
+  background: rgba(255, 180, 84, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255, 180, 84, 0.65);
+  color: #fff3dd;
+}
+
+/* In a narrow window the game's button is its book alone, and the time drops its NOW or PREVIEW as on a
+   phone (its label still says which, and a preview keeps the accent), so that the toolbar keeps clear
+   of the way out in the wider fonts of Linux too. */
+@media (max-width: 1040px) {
+  .hud-game-tool .hud-label,
+  .hud-time-mode {
+    display: none;
+  }
+}
+
+.lbl-say {
+  max-width: 240px;
+  padding: 5px 10px;
+  border-color: rgba(26, 18, 6, 0.12);
+  border-radius: 12px;
+  background: #fffdf6;
+  color: #1a1206;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+/* A walk inside a building: the building's card is at the foot on the left, and the walk's sign
+   and message stand above it (--hud-lift). Only a walk goes on inside, so the ways of getting about
+   step aside (1, 2 and 3 still take it out); the speed and the way out stand left of the floor list. */
+.hud.hud-indoor .hud-bc {
+  display: none;
+}
+
+.hud.hud-indoor:not(.touch) .hud-br {
+  right: calc(var(--hud-r) + 100px);
+}
+
+/* Where the attribution could reach the campus's and the walk's buttons, in a wide font with a long campus name and
+   a count, the row is at most 380 px wide (the attribution keeps 388 px clear); on a wider screen it has its room. */
+@media (max-width: 1099.98px) {
+  .campus-dock {
+    max-width: min(380px, calc(100vw - var(--edge-l) - var(--edge-r)));
+  }
+}
+
+/* A picture of the view for an agent (scripts/walker): the panels step aside, the labels stay. */
+.shot-clean .topbar,
+.shot-clean .hud,
+.shot-clean .status,
+.shot-clean .campus-dock,
+.shot-clean .dock,
+.shot-clean .attribution,
+.shot-clean .space-tip,
+.shot-clean .panel,
+.shot-clean .venue-dock {
+  visibility: hidden;
+}
+
+/* The attribution steps under the walk's panels: at the very foot, in the middle. */
+.walking .attribution {
+  right: auto;
+  bottom: 3px;
+  left: 50%;
+  max-width: 60vw;
+  padding: 0 6px;
+  border-color: transparent;
+  background: transparent;
+  color: rgba(238, 243, 246, 0.7);
+  font-size: 10px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  transform: translateX(-50%);
+}
+
+.walking .hud:not(.touch) .hud-bc {
+  bottom: calc(var(--hud-b) + 8px);
+}
+
+/* A narrower window with a mouse: the ways of getting about keep the foot to themselves, the sign
+   and the speed stand above them, and the hint, which the menu also has, steps aside. */
+@media (max-width: 1080px) {
+  .hud:not(.touch) .hud-hint {
+    display: none;
+  }
+
+  .hud:not(.touch) .hud-bl,
+  .hud:not(.touch) .hud-br {
+    bottom: calc(var(--hud-lift, var(--hud-b)) + 70px);
+  }
+
+  .hud:not(.touch) .hud-bl {
+    max-width: calc(100vw - var(--hud-l) - var(--hud-r) - 290px);
+  }
+
+  /* The menu keeps above the speed, scrolling if it must. */
+  .hud:not(.touch) .hud-menu {
+    max-height: calc(100vh - 380px);
+  }
+
+  /* Inside, the ways of getting about step aside: the sign stands on the building's card, and the
+     views and the way out stand small at the foot between the card and the floor list. */
+  .hud.hud-indoor:not(.touch) .hud-bl {
+    bottom: var(--hud-lift, var(--hud-b));
+  }
+
+  .hud.hud-indoor:not(.touch) .hud-br {
+    bottom: var(--hud-b);
+  }
+
+  .hud.hud-indoor:not(.touch) :is(.hud-gauge, .hud-views > .icon, .hud-views kbd) {
+    display: none;
+  }
+
+  .hud.hud-indoor:not(.touch) .hud-cluster {
+    width: auto;
+    padding: 5px;
+  }
+
+  .hud.hud-indoor:not(.touch) .hud-views {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .hud.hud-indoor:not(.touch) .hud-views button {
+    padding: 0 8px;
+  }
+
+  .hud.hud-indoor:not(.touch) .walker-moves {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+
+/* On a touch screen, as in a game on a phone: the ways of getting about across the foot, the stick
+   above them under the left thumb, the buttons under the right, and the speed and the view under
+   the top right. Words give way to icons where the screen is narrow. */
+.hud.touch {
+  --hud-edge: 10px;
+  --hud-glass: rgba(14, 24, 32, 0.76);
+}
+
+/* A phone redraws a blur behind every panel each frame of the walk: its panels are a little darker instead. */
+.hud.touch .hud-card,
+.hud.touch .walker-moves button {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.hud.touch .hud-brand {
+  padding: 4px 10px 4px 4px;
+}
+
+.hud.touch .hud-badge {
+  width: 28px;
+  height: 28px;
+}
+
+.hud.touch .hud-title {
+  font-size: 13px;
+}
+
+/* The brand gives way before the toolbar: its line under the name is cut short first. */
+.hud.touch .hud-brand {
+  min-width: 0;
+  max-width: calc(100vw - 2 * var(--hud-edge) - 165px);
+}
+
+.hud.touch .hud-names {
+  overflow: hidden;
+}
+
+.hud.touch .hud-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud.touch #walker-close {
+  width: 40px;
+  justify-content: center;
+  padding: 0;
+}
+
+.hud.touch #walker-close .hud-label,
+.hud.touch .hud-tool .hud-label,
+.hud.touch .hud-tool .icon:last-child:not(:first-child) {
+  display: none;
+}
+
+.hud.touch .hud-tool {
+  min-width: 40px;
+  height: 40px;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.hud.touch .hud-bc {
+  bottom: var(--hud-b);
+}
+
+.hud.touch .hud-rides button {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 64px;
+  height: 50px;
+  padding: 0;
+  font-size: 10.5px;
+}
+
+.hud.touch .hud-bl {
+  bottom: var(--hud-lift, calc(var(--hud-b) + 74px));
+  max-width: calc(100vw - var(--hud-l) - var(--hud-r));
+}
+
+.hud.touch .hud-thumb-r {
+  right: var(--hud-r);
+  bottom: var(--hud-lift-r, calc(var(--hud-b) + 74px));
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hud.touch .walker-moves {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hud.touch .walker-moves button {
+  height: 44px;
+  padding: 0 18px;
+}
+
+.hud.touch .hud-br {
+  top: calc(var(--hud-t) + 58px);
+  bottom: auto;
+}
+
+/* A game on a phone has the view: where the walker is and the stick's caption wait until it ends. */
+.hud.playing .hud-bl > .hud-sign,
+.hud.playing .hud-bc,
+.hud.playing:not(.touch) .hud-br,
+.hud.touch.playing .hud-cluster,
+.hud.touch.playing .hud-sign,
+.hud.touch.playing .hud-caption {
+  display: none;
+}
+
+.hud.touch.playing .hud-br {
+  top: calc(var(--hud-t) + 52px);
+  right: var(--hud-r);
+}
+
+.sq-touch-bar {
+  position: fixed;
+  right: var(--hud-r, 10px);
+  bottom: calc(var(--hud-b, 10px) + 2px);
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.sq-touch-bar .sq-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1.5px solid rgba(244, 241, 234, 0.52);
+  border-radius: 50%;
+  background: rgba(5, 9, 18, 0.78);
+  color: #f4f1ea;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.sq-touch-bar .sq-btn.is-active {
+  border-color: #ffcb2e;
+  color: #ffcb2e;
+}
+
+/* The game's button on a phone: under the speed and the views, at the right. */
+.hud .hud-game-pill {
+  height: 36px;
+  padding: 0 12px 0 10px;
+  border-color: rgba(255, 180, 84, 0.42);
+  border-radius: 12px;
+  background: rgba(255, 180, 84, 0.16);
+  color: #ffd9a0;
+}
+
+.hud-game-pill .icon {
+  color: var(--accent);
+}
+
+.hud .hud-game-pill.on {
+  border-color: rgba(255, 180, 84, 0.72);
+  background: rgba(255, 180, 84, 0.28);
+  color: #fff3dd;
+}
+
+/* Small under the top right: the speed and the height on one line, and the views. */
+.hud.touch .hud-cluster {
+  width: auto;
+  gap: 4px;
+  padding: 6px 6px 4px 10px;
+  border-radius: 14px;
+}
+
+.hud.touch .hud-gauge {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.hud.touch .hud-gauge-name,
+.hud.touch .hud-meter,
+.hud.touch .hud-views > .icon {
+  display: none;
+}
+
+.hud.touch #walker-speed {
+  font-size: 17px;
+}
+
+.hud.touch .hud-unit {
+  font-size: 11px;
+}
+
+.hud.touch .hud-views {
+  padding-top: 4px;
+}
+
+.hud.touch .hud-views button {
+  height: 32px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+/* Inside, on a touch screen, the building's floors take the top and its card the foot: the speed
+   goes under the floors, and the sign steps aside, as the floors and the card say where it is. */
+.hud.touch.hud-indoor .hud-sign {
+  display: none;
+}
+
+.hud.touch.hud-indoor .hud-br {
+  top: 124px;
+}
+
+/* In a game the credits stay over its panels and its letterbox bars, so that they are always read. */
+.gaming .attribution {
+  z-index: 30;
+}
+
+@media (max-width: 720px) {
+  /* The floor strip, under the walk's top row rather than the top bar. */
+  .walking .floors {
+    top: 68px;
+  }
+
+  .walking .attribution {
+    top: calc(var(--hud-edge, 10px) + 52px);
+    bottom: auto;
+    left: 10px;
+    max-width: calc(100vw - 230px);
+    transform: none;
+  }
+
+  /* The game keeps the row under the walk's buttons clear for them: the credits run across it whole,
+     on two lines where they need them, and the game's panels start below. */
+  .walking.gaming .attribution {
+    max-width: calc(100vw - 20px);
+    overflow: visible;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  .hud-sub {
+    max-width: 38vw;
+  }
+}
+
+/* A phone on its side: a smaller stick, as the screen is short. */
+@media (max-height: 500px) {
+  .walker-stick {
+    width: 108px;
+    height: 108px;
+  }
+
+  .walker-knob {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hud.touch .walker-moves button {
+    height: 40px;
+  }
+
+  .hud-caption {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* A real photograph of the building at the top of its card (src/app/photos.ts). */
+.building-photo {
+  margin: 0 0 10px;
+}
+
+.building-photo a {
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.building-photo img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.building-photo figcaption {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .building-photo img {
+    height: 110px;
+  }
+}
+
+.wardrobe summary { cursor: pointer; font-weight: 600; }
+.wardrobe label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+.wardrobe select { max-width: 65%; font: inherit; }
+
+/* Campus Venue: 3D avatar nameplates & floating widget. */
+.lbl-venue-agent {
+  background: rgba(110, 211, 200, 0.94);
+  color: #09201e;
+}
+
+.lbl-venue-agent span {
+  margin-left: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.lbl-venue-human {
+  background: rgba(255, 180, 84, 0.94);
+  color: var(--accent-ink);
+}
+
+.venue-dock {
+  position: fixed;
+  top: calc(var(--top) + 8px);
+  right: var(--edge-r);
+  z-index: 18;
+  pointer-events: auto;
+}
+
+.venue-dock.is-open {
+  z-index: 26;
+}
+
+.walking .venue-dock {
+  top: 64px;
+}
+
+.gaming .venue-dock {
+  top: 148px;
+  z-index: 26;
+}
+
+.venue-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.venue-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.venue-toggle-count {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(110, 211, 200, 0.22);
+  color: var(--teal);
+  font-size: 11px;
+}
+
+.venue-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+.venue-dot-connected {
+  background: #4ade80;
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.7);
+}
+
+.venue-dot-connecting {
+  background: var(--accent);
+}
+
+.venue-dot-error {
+  background: #f87171;
+}
+
+.venue-panel {
+  width: min(304px, calc(100vw - var(--edge-l) - var(--edge-r)));
+  max-height: min(410px, calc(100vh - 140px));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.venue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.venue-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.venue-counts {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.venue-close {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.venue-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.venue-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.venue-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.venue-field span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.venue-field input,
+.venue-chat-form input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: rgba(6, 13, 20, 0.65);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.venue-field input:focus,
+.venue-chat-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.venue-error {
+  color: #fca5a5;
+  font-size: 11px;
+}
+
+.venue-btn {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.venue-btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.venue-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.venue-btn-ghost {
+  padding: 3px 8px;
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.venue-btn-ghost:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.venue-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.venue-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.venue-self {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.venue-self strong {
+  color: var(--text);
+}
+
+.venue-nearby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  max-height: 68px;
+  overflow-y: auto;
+}
+
+.venue-empty {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.venue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+}
+
+.venue-chip.is-agent {
+  border-color: rgba(110, 211, 200, 0.45);
+  background: rgba(110, 211, 200, 0.12);
+}
+
+.venue-chip:hover {
+  border-color: var(--accent);
+}
+
+.venue-chip-dist {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.venue-agent-badge {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(110, 211, 200, 0.22);
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.venue-log {
+  flex: 1;
+  min-height: 110px;
+  max-height: 175px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.venue-msg {
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.venue-msg-system,
+.venue-msg-meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.venue-msg-guardrail {
+  color: var(--warn);
+  font-size: 11px;
+}
+
+.venue-msg-say .venue-sender {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.venue-msg-say.is-self .venue-sender {
+  color: var(--text);
+}
+
+.venue-mention {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.venue-dist {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.venue-emotes {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.venue-emote-btn {
+  flex: 1;
+  padding: 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.venue-emote-btn:hover {
+  border-color: var(--accent);
+  background: rgba(255, 180, 84, 0.14);
+}
+
+.venue-chat-form {
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px 8px;
+  border-top: 1px solid var(--line);
+}
+
+.venue-chat-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.venue-mcp {
+  border-top: 1px solid var(--line);
+  background: rgba(6, 13, 20, 0.35);
+}
+
+.venue-mcp-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.venue-mcp-toggle:hover {
+  background: rgba(110, 211, 200, 0.08);
+}
+
+.venue-mcp-caret {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.venue-mcp-box {
+  padding: 0 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.venue-mcp-hint {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.venue-mcp-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.venue-mcp-cmd {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(6, 13, 20, 0.78);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.35;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.venue-mcp-copy {
+  padding: 4px 8px;
+  border-color: rgba(110, 211, 200, 0.45);
+  background: rgba(110, 211, 200, 0.14);
+  color: var(--teal);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.venue-mcp-copy:hover {
+  background: rgba(110, 211, 200, 0.24);
+}
+
+.venue-mcp-copy.is-copied {
+  border-color: rgba(74, 222, 128, 0.55);
+  background: rgba(74, 222, 128, 0.18);
+  color: #86efac;
+}
+
+@media (max-width: 640px) {
+  .venue-panel {
+    max-height: min(340px, calc(100vh - 150px));
+  }
+}

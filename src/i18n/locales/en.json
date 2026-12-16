@@ -1,0 +1,1116 @@
+{
+  "_meta": {
+    "name": "English",
+    "dir": "ltr",
+    "intl": "en-NZ"
+  },
+  "app": {
+    "title": "UoA World Model",
+    "tagline": "Unofficial",
+    "documentTitle": "UoA World Model (unofficial student project)",
+    "description": "Unofficial student-made 3D map of University of Auckland buildings and teaching rooms. Not affiliated with the University of Auckland.",
+    "ogDescription": "Find which building and floor a University of Auckland room is in, on a 3D model of the campus. Unofficial; not affiliated with the University.",
+    "noscript": "UoA World Model is an unofficial 3D map of University of Auckland buildings and teaching rooms. It needs JavaScript and WebGL to run. It is not affiliated with the University of Auckland.",
+    "loading": "Loading the campus…",
+    "loadError": "The campus data could not be loaded. Check your connection and reload the page.",
+    "noWebgl": "This browser could not start WebGL, so the 3D map is not shown. Search and room details still work.",
+    "skipToSearch": "Skip to search",
+    "sceneLabel": "3D map of the campus. Drag to rotate, scroll or pinch to zoom, right-drag or two fingers to move."
+  },
+  "nav": {
+    "home": "Back to the whole campus",
+    "about": "About",
+    "search": "Search",
+    "time": "Time",
+    "close": "Close",
+    "backToCampus": "Campus",
+    "language": "Language"
+  },
+  "campus": {
+    "label": "Campus",
+    "more": "Other campuses…",
+    "allSchools": "All schools",
+    "allSchoolsTitle": "Campus World Model: every school's map",
+    "notOnMap": "Not on the 3D map yet",
+    "notOnMapLong": "This campus is in the data, but not modelled in 3D."
+  },
+  "search": {
+    "title": "Find a room, building or course",
+    "placeholder": "Room 303-G23, building, course code…",
+    "hint": "Type a room code from your timetable (for example 303-G23), a building name or number, or a course code.",
+    "noResults": "Nothing matches “{query}”.",
+    "noResultsHint": "Room codes look like 303-G23: building number, a dash, then the room. Building names work with or without macrons.",
+    "resultsCount_one": "{count} result",
+    "resultsCount_other": "{count} results",
+    "kind": {
+      "building": "Building",
+      "room": "Room",
+      "course": "Course",
+      "subject": "Subject",
+      "campus": "Campus"
+    },
+    "buildingMeta_one": "{campus} · {count} learning space",
+    "buildingMeta_other": "{campus} · {count} learning spaces",
+    "buildingMetaNone": "{campus}",
+    "roomMeta": "{building} · Floor {floor}",
+    "roomIndexed": "Position from the campus map; shown as a pin",
+    "roomInferredFloor": "Not on the campus map. Floor {floor} is inferred from the room number.",
+    "roomBuildingOnly": "Not on the campus map. Only the building is known.",
+    "roomBlankFloor": "Its number points to a floor where people live or children are cared for: this site does not place unnamed rooms there, so only the building is shown.",
+    "subjectMeta": "{faculty}",
+    "subjectNoTimetable": "Class times and rooms for this subject are not available: the timetable is not public.",
+    "subjectCourses_one": "{count} course with scheduled classes",
+    "subjectCourses_other": "{count} courses with scheduled classes",
+    "courseSessions_one": "{count} scheduled class",
+    "courseSessions_other": "{count} scheduled classes",
+    "browseTitle": "Buildings with the most learning spaces",
+    "browseBuildings": "Buildings",
+    "titleBuildings": "Find a building",
+    "lookingUp": "Looking the room up on the campus map…",
+    "sessionGo": "Show this class on the map"
+  },
+  "building": {
+    "number": "Building {id}",
+    "floors_one": "{count} floor",
+    "floors_other": "{count} floors",
+    "rooms_one": "{count} learning space",
+    "rooms_other": "{count} learning spaces",
+    "noRooms": "No learning spaces are listed for this building.",
+    "noRoomsOnFloor": "No learning spaces are listed on this floor.",
+    "chooseRoom": "Choose a room…",
+    "floorList": "Floors",
+    "floor": "Floor {name}",
+    "floorShort": "{name}",
+    "floorHasRooms_one": "{count} learning space on this floor",
+    "floorHasRooms_other": "{count} learning spaces on this floor",
+    "ground": "Ground",
+    "belowGround": "below ground",
+    "roomSelect": "Room",
+    "heightNote": "Height estimated from the number of floors",
+    "height": "{height} m high",
+    "heightFrom": {
+      "osm-height": "Height from OpenStreetMap's height tag",
+      "osm-levels": "Height from OpenStreetMap's number of levels, {levels}, at {storey} m each",
+      "estimated": "Height estimated: OpenStreetMap gives no height and no number of levels, so it stands at {height} m, the default of the surrounding buildings"
+    },
+    "photoOpen": "Open the full photo",
+    "fromOsm": "Outline, name and code from OpenStreetMap",
+    "fromOsmName": "Outline and name from OpenStreetMap",
+    "fromOsmCampusMap": "Outline from OpenStreetMap; its name is its block code on the school's own campus map",
+    "landmark": "Drawn in detail, to sizes measured by LiDAR",
+    "landmarkPart": "{part} drawn in detail, to sizes measured by LiDAR; the rest of the building keeps its height estimated from the number of floors",
+    "landmarkEstimated": "Drawn in detail, to sizes measured by LiDAR; estimated: {estimated}",
+    "landmarkBy": "Drawn in detail, to sizes measured {by}",
+    "landmarkByEstimated": "Drawn in detail, to sizes measured {by}; estimated: {estimated}",
+    "measured": "Heights and roof measured by LiDAR; walls and windows drawn by rule",
+    "floorOutlineFootprint": "The campus map has no usable outline for this floor, so the building's footprint is drawn.",
+    "noPlan": {
+      "residential": "People live on this floor, so its rooms are not drawn.",
+      "childcare": "This is a childcare centre, so its rooms are not drawn.",
+      "unmapped": "The campus map has no rooms on this floor, so there is nothing to draw."
+    },
+    "partialPlan": "The campus map draws only a few spaces on this floor; the rest of it is not mapped.",
+    "floorMark": {
+      "partial": "Partly mapped",
+      "blank": "Not drawn"
+    },
+    "offMap": "This building is outside the 3D map.",
+    "legend": "What the colours on the floor mean",
+    "legendSpaces": "Other spaces on this floor, by their type on the campus map:"
+  },
+  "room": {
+    "area": "about {area} m²",
+    "floor": "Floor {name}",
+    "precision": {
+      "room": "Position and outline from the official campus map · outline simplified",
+      "indexed": "Position from the official campus map · shown as a pin",
+      "indexedOutline": "Position and outline from the official campus map · outline simplified · marked with a pin",
+      "floor": "Floor inferred from the room number · position within the floor unknown",
+      "building": "Only the building is known",
+      "blank": "Its number points to a floor where people live or children are cared for: this site does not place unnamed rooms there, so only the building is shown."
+    },
+    "classesNow": "Scheduled now",
+    "classesAt": "Scheduled at {time}",
+    "classesToday": "Later that day",
+    "noneNow": "No class is scheduled in this room at this time.",
+    "noneToday": "No more classes are scheduled in this room that day.",
+    "scheduledNotOccupied": "This shows what is timetabled, not whether people are actually in the room.",
+    "noTimetable": "Class times are not shown.",
+    "noTimetableWhy": "The University's timetable is not available without signing in, so this site cannot say what is scheduled here. See About for details.",
+    "until": "until {time}",
+    "kind": {
+      "lectureTheatre": "Lecture theatre",
+      "teaching": "Teaching room",
+      "computerLab": "Computer lab",
+      "lab": "Laboratory",
+      "studio": "Studio",
+      "study": "Study space",
+      "library": "Library",
+      "studentHub": "Student hub",
+      "other": "Room"
+    },
+    "furnitureNote": "Furniture in the 3D view is illustrative, not a seating plan."
+  },
+  "space": {
+    "kind": {
+      "office": "Office",
+      "lab": "Other lab",
+      "learning": "Learning space, not listed",
+      "amenity": "Service or amenity",
+      "toilet": "Toilet or shower",
+      "stairs": "Stairs or lift",
+      "other": "Other area"
+    },
+    "sourceType": "Campus map type: {type}",
+    "icon": {
+      "stairs": "Stairs",
+      "lift": "Lift",
+      "toilet": "Toilet",
+      "accessible": "Accessible toilet",
+      "shower": "Shower"
+    }
+  },
+  "time": {
+    "now": "Now",
+    "preview": "Preview",
+    "modeLabel": "Time shown",
+    "nowHelp": "Follows the current time in Auckland.",
+    "previewHelp": "Pick any day and time.",
+    "date": "Date",
+    "weekday": "Day of the week",
+    "timeOfDay": "Time",
+    "auckland": "Auckland time",
+    "today": "Today",
+    "week": "Teaching week {week}",
+    "chipWeek": "Wk {week}",
+    "phase": {
+      "teaching": "{term} · teaching week {week}",
+      "break": "{term} · {name}",
+      "studyBreak": "{term} · study break",
+      "exams": "{term} · examinations",
+      "betweenTerms": "Between terms"
+    },
+    "holiday": "{name}: no classes",
+    "weekend": "Weekend",
+    "notTeaching": "No classes are scheduled at this time",
+    "notTeachingWhy": {
+      "break": "It is the {name}. Classes resume on {date}.",
+      "studyBreak": "Lectures have ended for {term}.",
+      "exams": "It is the examination period for {term}.",
+      "betweenTerms": "It is between terms.",
+      "holiday": "{name} is a public holiday.",
+      "weekend": "Few classes are timetabled at weekends.",
+      "resume": "The next teaching day in the published calendar is {date}."
+    },
+    "jumpToTeaching": "Preview a teaching day",
+    "light": "Lighting",
+    "lightAuto": "Auto",
+    "lightDay": "Day",
+    "lightNight": "Night",
+    "lightNote": "Auto follows the time shown. Daylight is approximate.",
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "daysLong": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "timetableMissing": "The class timetable is not loaded, so changing the time only changes the calendar status and the lighting.",
+    "calendarEnds": "The published calendar does not cover this date.",
+    "noCalendar": "No semester dates are shown"
+  },
+  "session": {
+    "component": {
+      "LEC": "Lecture",
+      "TUT": "Tutorial",
+      "LAB": "Lab",
+      "SEM": "Seminar",
+      "WRK": "Workshop",
+      "STU": "Studio",
+      "CLN": "Clinic",
+      "FLD": "Field trip",
+      "TST": "Test",
+      "EXM": "Exam"
+    },
+    "range": "{start}–{end}",
+    "dates": "{start} to {end}",
+    "sourceText": "Timetable location: {text}"
+  },
+  "about": {
+    "title": "About this site",
+    "unofficialTitle": "Unofficial student project",
+    "unofficial": "UoA World Model is made by a student for students. It is not affiliated with, endorsed by or maintained by the University of Auckland, and it uses no University logos or branding. For anything that matters, check the University's own campus maps and your own timetable in Student Services Online.",
+    "whatTitle": "What it does",
+    "what": "It answers two questions: which building and floor is my room in, and is a class timetabled in this room right now. Type a room code, a building or a course into Search, or click a building to step inside and browse floors and rooms.",
+    "whatNoTimetable": "It answers one question today: which building and floor is my room in. Type a room code from your timetable or a building name into Search, or click a building to step inside and browse floors and rooms. It is also built to show what is timetabled in a room at any moment, but class times are not available yet; see Known limitations below.",
+    "whatBuildings": "It shows the buildings in 3D on the real ground, with their names, codes and heights. Type a building's name or code into Search, or click a building to see what is known about it. Floors, rooms and class times are not shown; see Known limitations below.",
+    "whatBuildingsNames": "It shows the buildings in 3D on the real ground, with their names and heights. Type a building's name into Search, or click a building to see what is known about it. Floors, rooms and class times are not shown; see Known limitations below.",
+    "howTitle": "Getting around",
+    "how": "Drag to rotate. Scroll or pinch to zoom. Right-drag, Shift-drag or use two fingers to move. Click a building to open it, then pick a floor and a room. The address bar always holds a link to exactly what you are looking at.",
+    "howBuildings": "Drag to rotate. Scroll or pinch to zoom. Right-drag, Shift-drag or use two fingers to move. Click a building to see its name, code and height. The address bar always holds a link to exactly what you are looking at.",
+    "howBuildingsNames": "Drag to rotate. Scroll or pinch to zoom. Right-drag, Shift-drag or use two fingers to move. Click a building to see its name and height. The address bar always holds a link to exactly what you are looking at.",
+    "sourcesTitle": "Data sources",
+    "sourceProvides": "Used for",
+    "sourceSnapshot": "Snapshot",
+    "sourceLicence": "Terms",
+    "coverageTitle": "Coverage",
+    "coverage": {
+      "buildings": "Buildings",
+      "buildingsOnMap": "of which on the 3D map",
+      "rooms": "Learning spaces with an outline",
+      "indexedRooms": "Other rooms that can be located",
+      "planShapes": "Other spaces drawn with their type, without a name",
+      "subjects": "Subject codes",
+      "courses": "Courses with scheduled classes",
+      "sessions": "Scheduled classes",
+      "sessionsRoom": "located to a room",
+      "sessionsFloor": "located to a floor",
+      "sessionsBuilding": "located to a building only",
+      "sessionsExcluded": "could not be used (kept in the data with a reason)",
+      "buildingsExcluded": "Buildings the tag rule left out (kept in the data with a reason)",
+      "buildingsExcludedByMap": "Buildings the tag rule or the campus map's table left out (kept in the data with a reason)"
+    },
+    "limitsTitle": "Known limitations",
+    "limits": {
+      "timetable": "No class times yet. The University's timetable can no longer be read without signing in: the guest class search has been retired and the official Classes API needs credentials. Until the site's maintainer supplies those, this site shows rooms and buildings but cannot say what is scheduled in them. Nothing here is made up to fill the gap.",
+      "timetableLoaded": "Class times come from a snapshot of the timetable taken on {date}. Rooms and times change during the semester; your own timetable is the authority.",
+      "scheduled": "A timetabled class is not the same as an occupied room. Classes are cancelled, moved and recorded online, and rooms are used for things that are not on the timetable.",
+      "heights": "Each building is stacked floor by floor from the outlines on the official campus map, so its podiums, towers, setbacks and courtyards are real. Floors whose outlines differ by less than a twentieth of their area are drawn as one block. Its height is not surveyed: every floor is drawn {height} m high. The windows and the rim round each roof are drawn by rule and say nothing about the real walls and roofs. The ground's heights come from Land Information New Zealand's 8 m elevation model of 2012, which is drawn from contours: it is smooth bare ground, with sharp peaks a few metres low and the reclaimed waterfront a few metres high. A building's ground floor stands at the ground under its middle, never more than 4 m above its lowest corner; on a slope its uphill side goes into the hill and a footing fills the gap below the other side. Floors under the ground floor are not drawn from outside; opened, they lie under the ground, {height} m apart like the rest, and the ground is drawn see-through over them. The buildings drawn in detail and the measured massings (above) are the exception: from outside, their shape and height are measured, except where a building under works keeps its estimated block (above).",
+      "rooms": "Outlines are simplified from the official campus map. Learning spaces (lecture theatres, teaching rooms, labs, studios, study spaces) are named and can be selected. Every other space on the campus map is drawn as a shape with no code or name, so that a floor reads as a floor plan, and its floor is tinted by the campus map's type for it: offices, other labs, toilets, stairs and lifts, services, and areas the map does not describe. Point at a shape, or tap it, to read that type in the campus map's own words. Stairs, lifts, toilets and showers carry a sign. A room among them is found by its code and marked with a pin, and the shape it stands on is outlined. Walls stand on every outline at a height chosen for the drawing; the campus map has no wall heights and no doors, so none are shown. Floors where people live and childcare centres are left blank, and single parking bays are not drawn. Some floors are blank or nearly blank on the campus map itself, most of them in halls of residence; the floor list marks them and the building bar says so. The furniture drawn in a selected room is decoration laid out by rule; it is not a seating plan and says nothing about capacity.",
+      "campuses": "Every campus on the official campus map is modelled in 3D. The City, Grafton and Newmarket campuses share one stretch of the city; Tai Tokerau, Tai Tonga, Leigh, Waiheke and Ardmore, and one Grafton building on Carrick Place, each stand in their own patch of surroundings, a few hundred metres across, and the map jumps between them. Positions far from the City Campus are drawn on the same flat map, so shapes at Tai Tokerau, 125 km north, are about 1.4% narrower east to west than they are. The sea is not drawn: OpenStreetMap maps the coast as a line, which this map does not turn into water, so Leigh and Waiheke stand on land to the edge of their patch.",
+      "context": "Surrounding buildings, streets and trees come from OpenStreetMap. Where it maps a building in parts or gives a roof a shape, those are drawn, the roof in a simplified form. Where a height is not mapped, a default is used. In the walker views every building but those drawn in detail, the University's and the rest, is drawn with storeys from its height, windows, and walls of plaster, brick, concrete, stone, glass or weatherboard chosen by rule from where it stands; none of it says what a real building looks like, and there are no doors, since none are mapped. The ground there is drawn by rule as well, on the streets, paths, railways, parks and ponds OpenStreetMap maps: asphalt with white lines, kerbs, paving slabs, steps, sleepers and rails, lawns and water, and grass and bare earth elsewhere. Its widths, lines and kerbs say nothing about the real ones, and there are no crossings, arrows or signs, since none are mapped. A tree standing alone is where OpenStreetMap maps it; its size and shape are drawn by rule, and in the walker views so are its leaves, its bark and the way it sways in a light breeze, the same every day; none of it says what kind of tree it is. Trees OpenStreetMap tags as deciduous turn in April and May, stand bare from June to August and come into leaf in September and October; the rest are drawn evergreen. Trees inside woodland areas are scattered for decoration.",
+      "walker": "The walker is a made-up figure, not a person: it stands for nobody, and nothing about where it goes leaves your browser. Its walks are planned round the buildings on the map and along OpenStreetMap's paths and streets, off motorways except over footbridges. Doors and entrances are not mapped, so a walk to a building ends beside its nearest wall, and it passes gates, fences and kerbs the map does not have. Its fictional student body wears a locally saved outfit and uses the CC0 skeleton and animations from Quaternius. Where a building or a tree hides it, its shape shows through. It can also ride a made-up electric scooter on the same ways, at up to 25 km/h, or fly a made-up drone in its place, up to 120 m above the ground and over the roofs as high as the map draws them, which for most buildings are estimated. Neither is any real make, and their colours are the project's own. An agent can steer it on your own computer through the scripts in the source code. The walk has a game, Study Quest, off until you start it: its villains (the DDL, Procrastination, Distraction, Plagiarism, Exam Anxiety and the Final Exam), its books, notes and coffee and its quests are made up. None of them is anything on the campus or stands for a real class, course, person, room or due date; a quest names a building only as a place to go. Its progress is kept only until you close the page; its best grade and its settings stay in your browser, and nothing leaves it.",
+      "calendar": "Semester dates are transcribed by hand from the 2026 University Calendar. Dates for 2027 were not fully published when this was built.",
+      "subjects": "The list of subject codes comes from the 2026 University Calendar.",
+      "daylight": "The sun stands where it does over the City Campus at the date and time shown, from NOAA's published solar-position equations; below 10° above the horizon it is drawn at 10°, so that shadows stay on the map. Night falls as the sun goes from 6° above the horizon to 8° below. In Now mode the cloud, rain and fog follow Open-Meteo's current weather for the City Campus, and the falling rain is drawn by rule; Preview shows a clear sky, because past and future weather are not known here."
+    },
+    "privacyTitle": "Privacy",
+    "privacy": "The site has no accounts and sets no cookies. Staff names are deliberately left out. Only the copy at campusworldmodel.com is counted: there Cloudflare, which serves the site, counts page views and visits with its Web Analytics. It stores nothing in your browser and does not record which building or room you look at; a content blocker may stop it. If the weather line is shown, your browser asks Open-Meteo for the current weather in Auckland; nothing about you is sent beyond that request. A walk with the walker stays in your browser: where it goes, what it says and what it wears are not sent anywhere. The walk's game keeps its best grade, its sound and motion settings and which of its first prompts you have seen in your browser's own storage, and sends nothing anywhere.",
+    "osm": "Map context © OpenStreetMap contributors, available under the Open Database License.",
+    "osmLink": "OpenStreetMap copyright and licence",
+    "landmarksTitle": "Buildings drawn in detail",
+    "landmarks": "Drawn in detail from code: {buildings}. Their sizes come from the Auckland Part 1 LiDAR point cloud of 2024, captured by Woolpert for Regional Software Holdings Limited and distributed by OpenTopography and Land Information New Zealand. It is licensed by Regional Software Holdings Limited for re-use under the Creative Commons Attribution 4.0 International licence. AI agents drew their details and compared them with Google Street View photographs, and the Kate Edger Information Commons, the Humanities Building, buildings 302, 303 and 303S of the Science Centre, Architecture - West, Architecture - East, Building 907, Auckland Bioengineering House, the Sir Owen G Glenn Building, 49 Symonds Street, Okareta, buildings 501, 502, 505 and 507 of the M&HS Building, Te Pūtahi Tangata, the George Mason Biology Building, 2-6 Park Ave, Building 114, 67 Symonds Street, Fine Arts Studio Block 431, Fine Arts Studio Block 433, 58 Symonds Street, Security, Building 903 and Structures Hall each with another photograph of it, none of which are published here; where trees hide a building from the photographs, its shape was checked against the LiDAR from above, and what no photograph shows is drawn plainly or after the parts that are shown. A size that nothing measures, such as the underside of the Clock Tower East Wing's link, is estimated, and its building's card says so. Where every source shows a building during building works, only the part that the photographs show as it stands is drawn in detail, and the rest keeps the map's estimated block. On the map they take the map's colours when you come near them. From a walker's height they are drawn in their own materials, such as stone, brick, concrete, painted render and timber, glass, slate, clay tiles and metal, on a computer with a graphics card, and in the map's colours on phones and on computers without one. A click on them still opens their floors.",
+    "measured": "Measured by LiDAR and drawn by rule: {buildings}. Their heights and roofs come from the same LiDAR, measured by a program, and they stand in place of their blocks when you come near them. Their walls, storeys and windows are drawn by rule, not from photographs. A click on them still opens their floors. The heights of all other buildings, and of the part of a building under works that keeps its block, are estimated from their floors.",
+    "landmarksOtherSource": "Some of the sizes of {buildings} come from {credit}; the building's card says which.",
+    "landmarksLink": "How they are drawn (source code)",
+    "landmarksLidar": "The LiDAR point cloud",
+    "landmarksCredit": "LINZ: attributing elevation data",
+    "inspirationTitle": "Inspiration",
+    "inspiration": "This site was inspired by the Tsinghua World Model, an independent student project that lets you walk through Tsinghua University's campus and find courses and classrooms in it. The idea of a campus you can step into comes from there. The code, models and data here were made separately.",
+    "codeTitle": "Code and corrections",
+    "code": "The code is open source under the MIT licence. If a room is in the wrong place, please open an issue.",
+    "repo": "Source code on GitHub",
+    "built": "Data built {date}"
+  },
+  "attribution": {
+    "short": "© OpenStreetMap · Campus map data: University of Auckland · Terrain and LiDAR: LINZ CC BY",
+    "open": "Data sources and licences"
+  },
+  "weather": {
+    "label": "Weather in Auckland",
+    "source": "Weather: Open-Meteo",
+    "clear": "Clear",
+    "partlyCloudy": "Partly cloudy",
+    "cloudy": "Cloudy",
+    "fog": "Fog",
+    "drizzle": "Drizzle",
+    "rain": "Rain",
+    "showers": "Showers",
+    "thunder": "Thunderstorm",
+    "snow": "Snow"
+  },
+  "status": {
+    "classes_one": "{count} class scheduled at this time",
+    "classes_other": "{count} classes scheduled at this time",
+    "buildings_one": "in {count} building",
+    "buildings_other": "in {count} buildings",
+    "noneNow": "No classes are scheduled at this time.",
+    "noTimetable": "Class times are not shown: the timetable is not public.",
+    "why": "Why?",
+    "hintCampus": "Click a building to see its floors and rooms.",
+    "hintBuildings": "Click a building to see its name, code and height.",
+    "hintBuildingsNames": "Click a building to see its name and height.",
+    "absent": {
+      "needs-permission": "Not shown until permission is given: {layers}.",
+      "not-published": "Not published by any source the site can use: {layers}."
+    },
+    "layer": {
+      "indoor": "floors and rooms",
+      "timetable": "class times",
+      "calendar": "semester dates",
+      "subjects": "the course list"
+    },
+    "show": "{campus}: the term and other campuses",
+    "showBuildings": "{campus}: what the site shows of it",
+    "hide": "Hide the campus panel"
+  },
+  "travel": {
+    "worlds": {
+      "tsinghua": {
+        "name": "Tsinghua World Model"
+      }
+    }
+  },
+  "wardrobe": {
+    "title": "Appearance",
+    "hairId": "Hair",
+    "topId": "Top",
+    "backId": "Backpack",
+    "skin": "Skin tone",
+    "clothes": "Clothing colour",
+    "parts": {
+      "sweep": "Side sweep",
+      "crop": "Short crop",
+      "crew": "Crewneck",
+      "jacket": "Raised-collar jacket",
+      "pack": "Campus pack",
+      "none": "No backpack"
+    },
+    "colours": {
+      "skin": {
+        "0": "Warm tan",
+        "1": "Light",
+        "2": "Brown",
+        "3": "Golden",
+        "4": "Bronze",
+        "5": "Fair",
+        "6": "Deep",
+        "7": "Olive"
+      },
+      "clothes": {
+        "0": "Slate",
+        "1": "Sage",
+        "2": "Rust",
+        "3": "Ochre",
+        "4": "Graphite",
+        "5": "Plum",
+        "6": "Forest",
+        "7": "Taupe"
+      }
+    },
+    "saved": "Saved on this device",
+    "temporary": "Worn for this visit. Browser storage is unavailable."
+  },
+  "walker": {
+    "start": "Play",
+    "startHint": "Explore the campus on foot, drive vehicles, or suit up in the Mark-IV Exo-Suit to fly",
+    "heading": "Play",
+    "close": "Map",
+    "closeHint": "Return to the 3D campus map",
+    "view": {
+      "label": "View",
+      "map": "Map",
+      "follow": "Behind",
+      "eyes": "Eyes"
+    },
+    "ride": {
+      "label": "How it gets about",
+      "walk": "Walk",
+      "scooter": "Scooter",
+      "fly": "Fly",
+      "walkHint": "On foot",
+      "scooterHint": "Ride an electric scooter, up to 25 km/h",
+      "flyHint": "Fly a drone in the walker's place, over the roofs",
+      "walkName": "On foot",
+      "scooterName": "E-scooter",
+      "flyName": "Drone"
+    },
+    "hint": {
+      "walk": "W A S D to walk · Shift to hurry · drag to look round · click a place to walk there",
+      "scooter": "W to ride · Shift for full speed · S to brake · A D to steer · click a place to ride there",
+      "fly": "W A S D to fly · Space or E to climb · Q or C to come down · Shift to hurry · click a place to fly there"
+    },
+    "gauge": "Speed and view",
+    "kmh": "km/h",
+    "altitude": "{metres} m up",
+    "climb": "Up",
+    "descend": "Down",
+    "stick": "Move and steer",
+    "hud": {
+      "hide": "Hide the panels",
+      "show": "Show the panels"
+    },
+    "goTo": "Go to",
+    "goToPlaceholder": "Building, room or name",
+    "go": "Go",
+    "walking": "Walking…",
+    "riding": "Riding…",
+    "flying": "Flying…",
+    "standing": "Standing",
+    "near": "Near {place}",
+    "over": "Over {place}",
+    "arrived": "Arrived: {place}",
+    "stopped": "Stopped before getting there",
+    "more": "Go to a place, let it wander, and how to steer",
+    "keys": "W A S D or the arrow keys to move, Shift to sprint, Space to jump, F to enter or exit vehicles and the Exo-Suit, T for Campus Phone, V to switch between behind and eyes view, H to hide the panels, and Esc to pause. Drag to look round; click a building or the ground to walk there.",
+    "keysTouch": "Push the stick with one thumb to move and drag the view with the other to look round. Use the action buttons to fight, jump, or enter vehicles. Tap a building or the ground to walk there.",
+    "note": "All characters, vehicles, quests and foes are made up: none stands for a real person, class, room or due date, and nothing leaves your browser. Doors are not mapped, so a walk ends beside the nearest side of a building, and inside it keeps to corridors where it can.",
+    "inside": "Inside {place}, floor {floor}",
+    "moves": "In and out",
+    "enter": "Go into {place}",
+    "exit": "Go out",
+    "up": "Upstairs",
+    "down": "Downstairs",
+    "wander": "Let it wander",
+    "wanderStop": "Stop wandering"
+  },
+  "game": {
+    "title": "Study Quest",
+    "tag": "Unofficial",
+    "start": "Play",
+    "stop": "Back to map",
+    "startHint": "Play Study Quest on the campus map: explore on foot, drive vehicles, or fly in the Exo-Suit. All quests and foes are made up",
+    "stopHint": "Return to the 3D campus map",
+    "notReady": "The map is still loading. Try again in a moment.",
+    "eyebrow": "A made-up game on the walk",
+    "premise": "Learn to grow. Beat the DDL. Pass the Final Exam.",
+    "pressToBegin": "Press any key to begin",
+    "jump": "Jump",
+    "tapToBegin": "Tap to begin",
+    "madeUp": "All of it is made up: no villain, book or quest stands for a real class, course, person, room or due date. Nothing leaves your browser.",
+    "openGround": "open ground",
+    "metres": "{metres} m",
+    "radar": {
+      "label": "Campus minimap radar"
+    },
+    "hud": {
+      "pause": "Pause",
+      "currency": "NZ$",
+      "kmh": "KM/H",
+      "objective": "Objective",
+      "wantedLevel": "Wanted level {level}",
+      "cuffs": "Cuffs",
+      "body": "Body",
+      "gear": "Gear {gear}",
+      "gearN": "Gear N",
+      "gearR": "Gear R",
+      "gearE": "Electric",
+      "suitUp": "Suit Up · Mark-IV Exo-Suit",
+      "radio": "Radio",
+      "radioOff": "Radio off",
+      "radioKey": "R",
+      "sliceKey": "G",
+      "slices": "{count}",
+      "slicesTitle": "Pizza slices: {count}",
+      "sliceBuff": "+{seconds}s",
+      "health": "Health",
+      "armour": "Energy",
+      "stamina": "Stamina"
+    },
+    "weapon": {
+      "fists": "Fists",
+      "textbook": "Textbook"
+    },
+    "phone": {
+      "open": "Campus Phone",
+      "close": "Close phone",
+      "key": "T",
+      "title": "Campus Phone",
+      "subIdle": "No new messages. Keep moving.",
+      "subActive": "Active job: {title}",
+      "story": "Story Jobs",
+      "hustles": "Side Hustles",
+      "services": "Campus Services",
+      "stats": "Player Stats",
+      "orderPizza": "Order Slice Co.",
+      "orderPizzaPrice": "NZ$12",
+      "orderPizzaDetail": "Hot slice delivery · heals & boosts energy",
+      "callScooter": "Call E-Scooter",
+      "callScooterPrice": "FREE",
+      "callScooterDetail": "Drop a rental scooter nearby",
+      "callMecha": "Call Exo-Suit",
+      "callMechaPrice": "FREE",
+      "callMechaDetail": "Deploy Mark-IV flight armor · Space/E fly · Q/C land",
+      "setGps": "Set GPS",
+      "startJob": "Start",
+      "abortJob": "Abort Job",
+      "abortDetail": "Walk away from the active job",
+      "statusAvailable": "OPEN",
+      "statusActive": "ACTIVE",
+      "statusDone": "DONE",
+      "statusLocked": "LOCKED",
+      "reward": "NZ${cash}",
+      "bestTime": "{seconds}s",
+      "statCash": "Cash",
+      "statWanted": "Wanted",
+      "statSlices": "Slices",
+      "noJobs": "No jobs available yet"
+    },
+    "card": {
+      "passed": "PASSED",
+      "failed": "FAILED",
+      "wasted": "WIPED OUT",
+      "busted": "BUSTED",
+      "mission": "MISSION",
+      "rewardCash": "+NZ${cash}",
+      "continueHint": "Click or press Enter to continue"
+    },
+    "touch": {
+      "punch": "Hit",
+      "dodge": "Dodge",
+      "jump": "Jump",
+      "textbook": "Book",
+      "interact": "Use",
+      "slice": "Pizza",
+      "exit": "Exit"
+    },
+    "jobs": {
+      "groupProject": {
+        "title": "Group Project",
+        "blurb": "Meet Maya by the Quad and recover the slides"
+      },
+      "pizzaExpress": {
+        "title": "Pizza Express",
+        "blurb": "Deliver hot slices across campus for Sam"
+      },
+      "turfTable": {
+        "title": "Club Turf Table",
+        "blurb": "Back up Tane at the student stand"
+      },
+      "lateSubmission": {
+        "title": "Late Submission",
+        "blurb": "Race the USB dossier before midnight"
+      },
+      "sidePizzaRun": {
+        "title": "Slice Run",
+        "blurb": "Timed campus pizza delivery"
+      },
+      "sideCourtyardBrawl": {
+        "title": "Quad Scrap",
+        "blurb": "Clear out rival free-riders"
+      },
+      "sideCampusSprint": {
+        "title": "Campus Sprint",
+        "blurb": "Hit every street checkpoint"
+      }
+    },
+    "openWorld": {
+      "status": "Open-campus status",
+      "cred": "CR",
+      "credLabel": "Campus Cred",
+      "credSymbol": "$",
+      "heat": "Proctor Watch",
+      "heatLevel": "Proctor Watch level {heat} of 3",
+      "pizzas": "Pizzas eaten",
+      "hotSlice": "Hot Slice · {seconds}s",
+      "hotSliceBonus": "+25% insight · +40% stamina",
+      "spotPizza": "Pizza Cart · {place}",
+      "spotClub": "Club Stand · {place}",
+      "spotAction": "Interact",
+      "spotTap": "Tap to start",
+      "activityEyebrow": "Campus activity",
+      "timer": "Time remaining",
+      "seconds": "{seconds}s",
+      "missionPass": "MISSION PASSED",
+      "missionFail": "MISSION FAILED",
+      "missionStart": "ACTIVITY STARTED",
+      "reward": "+{xp} knowledge · +{cred} CR"
+    },
+    "activity": {
+      "pizzaBrawl": {
+        "title": "Pizza Brawl",
+        "fight": "Beat the rival students",
+        "eat": "Grab dropped pizza slices",
+        "checkpoints": "Reach the cart"
+      },
+      "pizzaRun": {
+        "title": "Campus Pizza Run",
+        "checkpoints": "Hit the street checkpoints",
+        "eat": "Eat the delivery slice",
+        "fight": "Clear the way"
+      },
+      "clubDuel": {
+        "title": "Club Lawn Duel",
+        "fight": "Beat the All-Nighter champion",
+        "eat": "Grab the victory slice",
+        "checkpoints": "Meet at the stand"
+      },
+      "cramRally": {
+        "title": "Cram Time Rally",
+        "checkpoints": "Hit every campus checkpoint",
+        "eat": "Grab a study slice",
+        "fight": "Clear the route"
+      }
+    },
+    "compass": {
+      "n": "N",
+      "ne": "NE",
+      "e": "E",
+      "se": "SE",
+      "s": "S",
+      "sw": "SW",
+      "w": "W",
+      "nw": "NW"
+    },
+    "quests": "Quests",
+    "mainQuest": "Main quest",
+    "sideQuests": "Side quests",
+    "vitals": "Focus, stamina and rank",
+    "skills": "Skills",
+    "hits": "Hit combo",
+    "slowed": "Slowed",
+    "rankUp": "Rank up",
+    "rankUpSub": "Focus and stamina restored",
+    "unlocked": "New skill: {skill}",
+    "locked": "Opens at {rank}",
+    "questDone": "Quest complete",
+    "foeEyebrow": "Trouble",
+    "bossEyebrow": "Final boss",
+    "banner": {
+      "wave": "Troubles ahead"
+    },
+    "feed": {
+      "beaten": "Beaten",
+      "coffee": "Coffee: focus and stamina restored",
+      "pizza": "Hot Slice: focus, stamina and power boosted",
+      "dropPizza": "Dropped pizza",
+      "checkpoint": "Checkpoint"
+    },
+    "quest": {
+      "orientation": {
+        "title": "Orientation",
+        "goal": "Gather {need} books"
+      },
+      "ddl1": {
+        "title": "The DDL",
+        "goal": "Beat the DDL before it rings"
+      },
+      "studyGroup": {
+        "title": "Study group",
+        "goal": "Clear the troubles at {place}"
+      },
+      "revision": {
+        "title": "Revision",
+        "goal": "Find {need} notes at {place}"
+      },
+      "ddl2": {
+        "title": "The DDL returns",
+        "goal": "Beat the DDL and its company at {place}"
+      },
+      "finalExam": {
+        "title": "The Final Exam",
+        "goal": "Face the Final Exam at {place}"
+      },
+      "sideNotes": {
+        "title": "Lost notes",
+        "goal": "Find {need} notes at {place}"
+      },
+      "sideClear": {
+        "title": "Quiet corner",
+        "goal": "Clear the troubles at {place}"
+      }
+    },
+    "rank": {
+      "fresher": "Fresher",
+      "sophomore": "Sophomore",
+      "junior": "Junior",
+      "senior": "Senior",
+      "honours": "Honours",
+      "masters": "Master's",
+      "doctoral": "Doctoral",
+      "scholar": "Scholar"
+    },
+    "stat": {
+      "focus": "Focus",
+      "insight": "Insight",
+      "stamina": "Stamina",
+      "knowledge": "Knowledge",
+      "crit": "Critical"
+    },
+    "skill": {
+      "strike": {
+        "name": "Highlighter Strike",
+        "short": "Strike",
+        "desc": "Three blows in a row; the third knocks back"
+      },
+      "dodge": {
+        "name": "Sidestep",
+        "short": "Dodge",
+        "desc": "Roll through an attack; nothing hurts you mid-roll"
+      },
+      "flashcard": {
+        "name": "Flashcard Throw",
+        "short": "Flashcard",
+        "desc": "Throw a flashcard at a trouble from afar"
+      },
+      "sprint": {
+        "name": "Cram Sprint",
+        "short": "Sprint",
+        "desc": "A longer dash that strikes every trouble it passes"
+      },
+      "eureka": {
+        "name": "Eureka!",
+        "short": "Eureka",
+        "desc": "A burst of insight all round you; it charges as your blows land"
+      }
+    },
+    "foe": {
+      "ddl": {
+        "name": "DDL",
+        "title": "The Deadline, wound tight",
+        "taunt": "Tick. Tock. Your weekend is mine."
+      },
+      "procrastination": {
+        "name": "Procrastination",
+        "title": "Sloth of Later",
+        "taunt": "Why now? There's always tomorrow..."
+      },
+      "distraction": {
+        "name": "Distraction",
+        "title": "Swarm of pings",
+        "taunt": "You have 99+ unread notifications."
+      },
+      "plagiarism": {
+        "name": "Plagiarism",
+        "title": "The copy-paste ghost",
+        "taunt": "Why think, when you can copy?"
+      },
+      "anxiety": {
+        "name": "Exam Anxiety",
+        "title": "Shade of what-ifs",
+        "taunt": "What if you forget everything?"
+      },
+      "freeRider": {
+        "name": "Free Rider",
+        "title": "Group Project Ghost",
+        "taunt": "Just put my name on the slides, yeah?"
+      },
+      "debateRival": {
+        "name": "Debate Rival",
+        "title": "Quad Megaphone",
+        "taunt": "Point of order: that pizza is mine."
+      },
+      "allNighter": {
+        "name": "All-Nighter",
+        "title": "Triple-Espresso Sprinter",
+        "taunt": "Sleep is optional. Winning isn't."
+      },
+      "security": {
+        "name": "Campus Security",
+        "title": "Night Watch Officer",
+        "taunt": "Hold it right there, student."
+      },
+      "exam": {
+        "name": "The Final Exam",
+        "title": "Proctor of the Last Hour",
+        "taunt": "Pens down... when I say so."
+      }
+    },
+    "phase": {
+      "1": {
+        "title": "Phase I",
+        "name": "Multiple choice"
+      },
+      "2": {
+        "title": "Phase II",
+        "name": "Essay question"
+      },
+      "3": {
+        "title": "Phase III",
+        "name": "Overtime"
+      }
+    },
+    "legend": {
+      "move": "W A S D  move · hold Shift  run",
+      "strike": "J or click  strike",
+      "dodge": "tap Shift  dodge",
+      "jump": "Space  jump (a strike in the air comes down as you land)",
+      "card": "K or right-click  flashcard",
+      "eureka": "R  Eureka",
+      "lock": "Tab  lock on",
+      "interact": "G  eat slice / interact",
+      "drive": "F  enter or exit vehicle",
+      "phone": "T  campus phone",
+      "radio": "R  campus radio",
+      "horn": "B  vehicle horn",
+      "pause": "P or Esc  pause",
+      "record": "C  study record",
+      "pad": "Game pad: A jump · B dodge, held run · X strike · Y flashcard · RT Eureka · RB lock on"
+    },
+    "menu": {
+      "title": "Paused",
+      "pause": "Pause",
+      "resume": "Resume",
+      "record": "Study record",
+      "sound": "Sound",
+      "volume": "Volume",
+      "music": "Music",
+      "effects": "Effects",
+      "motion": "Reduced motion",
+      "on": "On",
+      "off": "Off",
+      "controls": "Controls"
+    },
+    "sheet": {
+      "title": "Study record",
+      "met": "Troubles met",
+      "none": "None yet"
+    },
+    "paused": {
+      "indoor": "Paused: the game is played out of doors",
+      "fly": "Paused: land the drone to play",
+      "map": "Paused: the game is played from the walker's view"
+    },
+    "over": {
+      "eyebrow": "Debrief",
+      "victory": "Course complete",
+      "defeat": "Burnt out",
+      "grade": "Grade {grade}",
+      "best": "Best in this browser: {grade}, {xp} knowledge",
+      "newBest": "A new best in this browser",
+      "course": "Course",
+      "passed": "Passed",
+      "notPassed": "Not passed",
+      "factor": {
+        "time": "Time",
+        "deaths": "Defeats",
+        "combo": "Best combo",
+        "knowledge": "Knowledge"
+      }
+    },
+    "again": "Play again",
+    "reward": "+{xp} knowledge",
+    "prompt": {
+      "move": "Move",
+      "strike": "Strike",
+      "dodge": "Dodge",
+      "jump": "Jump",
+      "flashcard": "Throw",
+      "sprint": "Sprint",
+      "eureka": "Eureka!"
+    },
+    "retry": {
+      "button": "Retry",
+      "from": "From the start of {quest}",
+      "boss": "From the edge of the arena, the Final Exam whole again"
+    }
+  },
+  "picker": {
+    "documentTitle": "Campus World Model: 3D campus worlds (unofficial student project)",
+    "description": "A collection of 3D campus worlds from around the world: unofficial student-made 3D maps of New Zealand's universities, and independent campus projects made by others. Not affiliated with any university.",
+    "heading": "Campus World Model",
+    "lead": "3D campus worlds from around the world: the maps made on this site, and projects made by others. Choose a campus.",
+    "notice": "An unofficial student project. Not affiliated with any university. Projects made by others are their makers' own.",
+    "listLabel": "Campus worlds",
+    "navLabel": "Source code and About",
+    "aboutSchools": "Each school's map: what it shows, its sources and their licences, its coverage and its limits",
+    "form": {
+      "floors": "Buildings, floors and rooms",
+      "roomCodes": "Buildings and room codes",
+      "buildings": "Buildings only"
+    },
+    "snapshot": "Campus snapshot: {date}",
+    "notFound": {
+      "documentTitle": "No page at this address · Campus World Model (unofficial student project)",
+      "heading": "No page at this address",
+      "lead": "This address is not on the site. Choose a campus."
+    },
+    "imageAlt": "Campus World Model: the buildings of a university campus in New Zealand on a 3D map",
+    "faqTitle": "Questions",
+    "faq": {
+      "what": {
+        "q": "What is Campus World Model?",
+        "a": "Campus World Model is a collection of 3D campus worlds from around the world. It has free 3D maps of the campuses of the eight universities in New Zealand, made on this site, and it lists independent campus projects that others made, each with a page that says what it is and links to it. It runs in a web browser. A student made it, and its code is open source. It is not affiliated with any university."
+      },
+      "shows": {
+        "q": "What does each map show?",
+        "a": "Each map shows the buildings of its school's campuses in 3D. Some maps also show the floors and the teaching rooms of the buildings. The line of each school in the list above says what its map shows."
+      },
+      "add": {
+        "q": "How do I add my campus project?",
+        "a": "A project can join if it shows a real university campus in 3D, says it is unofficial, and has a link to play it without signing in or public source code. Open an issue or a pull request at github.com/pengqianhan/campus-world-model with its links; the entries are in src/worlds/worlds.json."
+      },
+      "room": {
+        "q": "How do I find a room at the University of Auckland?",
+        "a": "Open the University of Auckland's map and type the room code, such as 303-G23, in the search. The map opens the building on the floor of the room. An address such as campusworldmodel.com/uoa/?room=303-G23 opens the room directly."
+      },
+      "sources": {
+        "q": "Where does the data come from?",
+        "a": "From public sources that anyone can open without signing in, such as OpenStreetMap and the elevation data of Toitū Te Whenua Land Information New Zealand (LINZ). About gives the sources of each map, with their dates and licences."
+      },
+      "official": {
+        "q": "Is this an official university map?",
+        "a": "No. No university made, endorsed or checks these maps. For official information, use the university's own website."
+      },
+      "mistake": {
+        "q": "What do I do when a map is wrong?",
+        "a": "Open an issue at github.com/pengqianhan/campus-world-model with the address of the map at the place that is wrong."
+      }
+    },
+    "schoolPage": {
+      "heading": "{school}: an unofficial 3D map",
+      "buildings": "Buildings on the map: {count}.",
+      "campuses": "Campuses: {campuses}.",
+      "allSchools": "Maps of every university in New Zealand, on Campus World Model",
+      "buildingList": "Every building on the map, campus by campus",
+      "imageAlt": "{site}: {school} on a 3D map",
+      "requirements": "Needs JavaScript and WebGL."
+    },
+    "buildings": {
+      "crumbsLabel": "Where this page is on the site",
+      "crumb": "Buildings",
+      "documentTitle": "Buildings · {site} (unofficial student project)",
+      "heading": "Buildings",
+      "description": "{count} buildings, campus by campus. {description}",
+      "lead": "The buildings on {site}, campus by campus. A building with learning spaces has a page of its floors and rooms; every building opens on the 3D map.",
+      "leadBuildings": "The buildings on {site}, campus by campus. Each one opens on the 3D map.",
+      "open3d": "Open on the 3D map",
+      "pageTitle": "{name} · {site} (unofficial student project)",
+      "pageDescription": "Floors and learning spaces of {name}, {campus}: {floors}, {rooms}. {description}",
+      "floorsTitle": "Floors and learning spaces",
+      "roomLink": "Open {code} on the 3D map",
+      "sourceText": "Name in the source: {text}",
+      "about": "Sources, licences and limits of this map"
+    },
+    "llms": {
+      "mapsTitle": "Maps",
+      "buildings": "Buildings",
+      "linksTitle": "Addresses that open a place on a map",
+      "linkBuilding": "https://campusworldmodel.com/uoa/?building=303 opens building 303 on the University of Auckland's map.",
+      "linkFloor": "https://campusworldmodel.com/uoa/?building=303&floor=G opens floor G of building 303.",
+      "linkRoom": "https://campusworldmodel.com/uoa/?room=303-G23 opens room 303-G23 on its floor.",
+      "moreTitle": "More",
+      "about": "About: the sources, licences, coverage and limits of each map",
+      "repo": "Source code on GitHub (MIT License)"
+    },
+    "schools": {
+      "uoa": {
+        "name": "University of Auckland",
+        "reo": "Waipapa Taumata Rau",
+        "city": "Auckland"
+      },
+      "aut": {
+        "name": "Auckland University of Technology",
+        "reo": "Te Wānanga Aronui o Tāmaki Makau Rau",
+        "city": "Auckland"
+      },
+      "vuw": {
+        "name": "Victoria University of Wellington",
+        "reo": "Te Herenga Waka",
+        "city": "Wellington"
+      },
+      "otago": {
+        "name": "University of Otago",
+        "reo": "Ōtākou Whakaihu Waka",
+        "city": "Dunedin and Christchurch"
+      },
+      "uc": {
+        "name": "University of Canterbury",
+        "reo": "Te Whare Wānanga o Waitaha",
+        "city": "Christchurch"
+      },
+      "massey": {
+        "name": "Massey University",
+        "reo": "Te Kunenga ki Pūrehuroa",
+        "city": "Palmerston North, Auckland and Wellington"
+      },
+      "waikato": {
+        "name": "The University of Waikato",
+        "city": "Hamilton"
+      },
+      "lincoln": {
+        "name": "Lincoln University",
+        "city": "Lincoln"
+      }
+    },
+    "worlds": {
+      "ownMark": "Map on this site",
+      "by": "By {name}",
+      "othersTitle": "Campus worlds made by others",
+      "inspirationList": "The idea of a list of campus worlds on a globe comes from a collection of 3D cities made with AI. The code, data and look here are this site's own.",
+      "flags": {
+        "game": "Game",
+        "multiplayer": "Multiplayer",
+        "classes": "Class times",
+        "wip": "Work in progress",
+        "heavy": "Slow to load; needs a strong graphics card"
+      },
+      "page": {
+        "crumb": "Campus worlds",
+        "documentTitle": "{title}: {place} · Campus World Model (unofficial)",
+        "description": "{title}: {about} Listed on Campus World Model, a collection of 3D campus worlds.",
+        "notOurs": "{title} is made by others, not by this site. Campus World Model links to it and says what it is. It is not affiliated with {school}.",
+        "play": "Play {title}",
+        "source": "Source code",
+        "screenshotAlt": "A screenshot of {title}",
+        "screenshotCredit": "Screenshot of {url}, taken on {date} by this site.",
+        "noScreenshot": "No screenshot. {why}",
+        "factsTitle": "Facts",
+        "school": "School",
+        "campus": "Campus",
+        "city": "City",
+        "country": "Country",
+        "by": "Made by",
+        "added": "On this list since",
+        "inspiredBy": "In its own words, it was inspired by {name}:",
+        "placeCredit": "Placed with OpenStreetMap Nominatim on {date}. © OpenStreetMap contributors, ODbL.",
+        "imageAlt": "Campus World Model: 3D campus worlds from around the world"
+      },
+      "globe": {
+        "label": "A globe with a pin for each campus world",
+        "caption": "Drag to turn the globe, and scroll or pinch to zoom. Point at a pin to see its campus, and click it to open it; where pins stand together, choose one. The tour visits each campus in the order it joined. The line shows where one project says another inspired it. Every campus is also in the list.",
+        "tour": "Tour the campuses",
+        "stop": "Stop the tour",
+        "group": "{count} campuses here",
+        "inspired": "Inspired by {from}"
+      },
+      "addNote": "Made a 3D world of a real university campus? It can join the list if it says it is unofficial and has a link to play it without signing in, or public source code.",
+      "addLink": "Suggest it on GitHub"
+    }
+  },
+  "venue": {
+    "title": "Campus Venue",
+    "short": "Venue",
+    "open": "Open Campus Venue",
+    "collapse": "Collapse",
+    "collapseLabel": "Collapse Venue panel",
+    "url": "Venue URL",
+    "nickname": "Nickname",
+    "visitor": "Visitor",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "disconnect": "Disconnect",
+    "you": "You:",
+    "room": "Room {room}",
+    "counts": "{online} online · {nearby} within {radius}m",
+    "nearbyLabel": "Nearby participants",
+    "emptyNearby": "No one within {radius}m yet.",
+    "mentionTitle": "Turn to face & mention @{name} ({distance}m {dir})",
+    "dir": {
+      "ahead": "ahead",
+      "right": "right",
+      "behind": "behind",
+      "left": "left"
+    },
+    "emptyLog": "Say hi to nearby humans & agents (within {radius}m).",
+    "emotesLabel": "Quick emotes",
+    "emoteTitle": "Emote: {label}",
+    "emote": {
+      "wave": "Wave",
+      "nod": "Nod",
+      "cheer": "Cheer",
+      "think": "Think",
+      "shrug": "Shrug"
+    },
+    "chatLabel": "Campus Venue chat message",
+    "chatPlaceholder": "Say within {radius}m… (@name to address)",
+    "send": "Send",
+    "agentBadge": "[Agent]",
+    "mcpToggle": "Connect your Agent (MCP)",
+    "mcpHint": "Run this in your terminal to add the live campus to Claude Code (no repo clone needed):",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "copyCommand": "Copy MCP command"
+  }
+}
