@@ -128,8 +128,8 @@ code (`landmark-from-code`), pushed and shown on the public map. Each is `landma
   of its own: `north-building` (北大楼), `east-building`, `great-hall`, `west-building`,
   `small-hall`, `history-museum`, `management-science`, `zhongshan`, `he-yingqin`, `pearl-buck`,
   `hopkins-nanjing`, `teaching-gulou`, `gulou-library`, `physics-gulou`, `mengminwei`, and
-  `yifu-gulou` (逸夫馆, `f4639ad`, drawn once its ten Commons photographs had arrived). Every deploy
-  through `physics-gulou` was green; `mengminwei`'s (`291abda`) was still running when this was
+  `yifu-gulou` (逸夫馆, `1dd1971`, drawn once its ten Commons photographs had arrived). Every deploy
+  through `physics-gulou` was green; `mengminwei`'s (`dc1c167`) was still running when this was
   written. Gulou has almost no photo sphere that shows a building, so most rest on one to four
   Commons photographs, four on one (`small-hall`, `teaching-gulou`, `gulou-library`,
   `physics-gulou`) and `mengminwei` on far views of its upper storeys: the seen face is drawn from the
@@ -146,7 +146,7 @@ code (`landmark-from-code`), pushed and shown on the public map. Each is `landma
   plain masses and its west gate is not drawn. `gulou-library`'s 2001 extension is not identified.
   `yifu-gulou`'s hall (its roof and far walls) is a guess, and its door is an anchor at the foot
   of the tower's name wall, as the hill's ground would bury the south blocks from the real entrance.
-- **Colours added (2026-12-14, `b160ee4`; the person asked):** fifteen materials in
+- **Colours added (2026-12-14, `4c8d063`; the person asked):** fifteen materials in
   `landmarks/kit/materials.js`, each named after what it is and noted with the building that asked
   for it (the commit's title says sixteen: fifteen is right): `renderButter`, `roofBlue`,
   `frameGreen` (`he-yingqin`), `renderLemon` (`zhongshan`), `paintTeal` (`history-museum`),
@@ -182,6 +182,16 @@ globe and the worlds made by others, which the app still links to); the acceptan
 which still name Auckland's places and which the workflow does not run.
 
 ### Decisions of the port (and why)
+
+- **This repository's history starts at an import commit (2026-12-16; the person asked).** The
+  original project's 1,353 commits were squashed into one commit, "Import Campus World Model",
+  which names the original repository, its commit `6b1d651` and the MIT licence; the port's own
+  commits follow it with their dates. The person wants only their own account among the
+  contributors: commits here carry no `Co-Authored-By` line. The credit to the original project
+  stays in `LICENSE`, `NOTICE` and the README. Commit numbers quoted in this section before that
+  date were rewritten to the new ones; numbers quoted lower down, in the original site's
+  sections, are the original repository's. The full earlier history is kept outside the
+  repository as a bundle beside the working copy.
 
 - **A building is the University's when its middle lies inside the grounds OpenStreetMap maps for
   the campus and it has a name.** No building carries an `operator` or a `ref`, so tags cannot say
